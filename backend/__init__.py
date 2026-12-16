@@ -1,0 +1,1 @@
+"""DermaAI FastAPI backend package."""

@@ -1,0 +1,1 @@
+"""DermaAI Streamlit frontend package."""

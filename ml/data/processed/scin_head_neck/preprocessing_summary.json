@@ -1,0 +1,53 @@
+{
+  "dataset": "Google SCIN Head-or-Neck Subset",
+  "license": "SCIN Data Use Public License",
+  "total_head_neck_cases": 737,
+  "total_image_records_audited": 1581,
+  "corrupted_or_missing_images": 0,
+  "exact_md5_duplicates_removed": 6,
+  "near_dhash_duplicates_flagged": 10,
+  "cleaned_images_retained": 1575,
+  "unique_cases_retained": 733,
+  "missing_condition_labels": 653,
+  "missing_fitzpatrick_self_reported": 715,
+  "preprocessing": {
+    "target_size": [
+      224,
+      224
+    ],
+    "color_space": "RGB",
+    "exif_auto_oriented": true,
+    "pixel_normalization": {
+      "scale": "0.0_to_1.0",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "planned_train_augmentations": [
+      "RandomHorizontalFlip(p=0.5)",
+      "RandomRotation(degrees=10)",
+      "ColorJitter(brightness=0.1, contrast=0.1) - hue/saturation kept fixed to preserve skin tone and redness"
+    ]
+  },
+  "splits": {
+    "random_seed": 42,
+    "grouping_keys": [
+      "case_id",
+      "dhash_hex"
+    ],
+    "train_images": 1101,
+    "train_cases": 513,
+    "val_images": 237,
+    "val_cases": 110,
+    "test_images": 237,
+    "test_cases": 110,
+    "case_id_leakage_verified_zero": true
+  }
+}

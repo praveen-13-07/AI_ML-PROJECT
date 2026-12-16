@@ -1,0 +1,147 @@
+{
+  "model_name": "mobilenet_v3_large",
+  "device_used": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "trainable_params_final": 2976757,
+  "total_params": 2976757,
+  "best_epoch": 6,
+  "best_val_loss": 0.98717,
+  "epochs_completed": 12,
+  "training_seconds": 111.83,
+  "checkpoint_path": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\saved_models\\mobilenet_v3_large_best.pt",
+  "config": {
+    "model_name": "mobilenet_v3_large",
+    "num_classes": 5,
+    "batch_size": 32,
+    "warmup_epochs": 3,
+    "finetune_epochs": 25,
+    "head_lr": 0.0003,
+    "backbone_lr": 5e-05,
+    "weight_decay": 0.01,
+    "patience": 6,
+    "dropout": 0.5,
+    "seed": 42
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "stage": "warmup_head",
+      "train_loss": 0.97156,
+      "val_loss": 1.00567,
+      "val_macro_f1": 0.3267,
+      "val_macro_roc_auc": 0.5006,
+      "val_macro_pr_auc": 0.3662,
+      "lr": 0.0003
+    },
+    {
+      "epoch": 2,
+      "stage": "warmup_head",
+      "train_loss": 0.96276,
+      "val_loss": 0.9949,
+      "val_macro_f1": 0.3366,
+      "val_macro_roc_auc": 0.5221,
+      "val_macro_pr_auc": 0.3608,
+      "lr": 0.0003
+    },
+    {
+      "epoch": 3,
+      "stage": "warmup_head",
+      "train_loss": 0.94733,
+      "val_loss": 0.99296,
+      "val_macro_f1": 0.3534,
+      "val_macro_roc_auc": 0.533,
+      "val_macro_pr_auc": 0.359,
+      "lr": 0.0003
+    },
+    {
+      "epoch": 4,
+      "stage": "finetune_all",
+      "train_loss": 0.93266,
+      "val_loss": 0.9955,
+      "val_macro_f1": 0.35,
+      "val_macro_roc_auc": 0.5407,
+      "val_macro_pr_auc": 0.3648,
+      "lr": 0.00015
+    },
+    {
+      "epoch": 5,
+      "stage": "finetune_all",
+      "train_loss": 0.91624,
+      "val_loss": 0.99447,
+      "val_macro_f1": 0.3701,
+      "val_macro_roc_auc": 0.552,
+      "val_macro_pr_auc": 0.3772,
+      "lr": 0.00015
+    },
+    {
+      "epoch": 6,
+      "stage": "finetune_all",
+      "train_loss": 0.89236,
+      "val_loss": 0.98717,
+      "val_macro_f1": 0.4067,
+      "val_macro_roc_auc": 0.5714,
+      "val_macro_pr_auc": 0.3967,
+      "lr": 0.00015
+    },
+    {
+      "epoch": 7,
+      "stage": "finetune_all",
+      "train_loss": 0.8637,
+      "val_loss": 0.98908,
+      "val_macro_f1": 0.3935,
+      "val_macro_roc_auc": 0.5753,
+      "val_macro_pr_auc": 0.4036,
+      "lr": 0.00015
+    },
+    {
+      "epoch": 8,
+      "stage": "finetune_all",
+      "train_loss": 0.83626,
+      "val_loss": 0.99606,
+      "val_macro_f1": 0.3879,
+      "val_macro_roc_auc": 0.5846,
+      "val_macro_pr_auc": 0.4155,
+      "lr": 0.00015
+    },
+    {
+      "epoch": 9,
+      "stage": "finetune_all",
+      "train_loss": 0.78809,
+      "val_loss": 1.00863,
+      "val_macro_f1": 0.415,
+      "val_macro_roc_auc": 0.5921,
+      "val_macro_pr_auc": 0.4254,
+      "lr": 7.5e-05
+    },
+    {
+      "epoch": 10,
+      "stage": "finetune_all",
+      "train_loss": 0.7645,
+      "val_loss": 1.01837,
+      "val_macro_f1": 0.4057,
+      "val_macro_roc_auc": 0.5951,
+      "val_macro_pr_auc": 0.4272,
+      "lr": 7.5e-05
+    },
+    {
+      "epoch": 11,
+      "stage": "finetune_all",
+      "train_loss": 0.73702,
+      "val_loss": 1.02222,
+      "val_macro_f1": 0.4055,
+      "val_macro_roc_auc": 0.5996,
+      "val_macro_pr_auc": 0.4324,
+      "lr": 7.5e-05
+    },
+    {
+      "epoch": 12,
+      "stage": "finetune_all",
+      "train_loss": 0.70801,
+      "val_loss": 1.03887,
+      "val_macro_f1": 0.4169,
+      "val_macro_roc_auc": 0.6029,
+      "val_macro_pr_auc": 0.4338,
+      "lr": 3.75e-05
+    }
+  ]
+}

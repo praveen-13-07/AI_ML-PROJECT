@@ -1,0 +1,2844 @@
+{
+  "best_model_selected_on_val": "mobilenet_v3_large",
+  "target_columns": [
+    "textures_raised_or_bumpy",
+    "textures_rough_or_flaky",
+    "textures_flat",
+    "textures_fluid_filled",
+    "symptom_darkening"
+  ],
+  "figures": {
+    "training_curves": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\training_curves.png",
+    "model_comparison_macro": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\model_comparison_macro.png",
+    "per_class_pr_roc_auc": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\per_class_pr_roc_auc.png",
+    "skin_tone_fairness": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\best_model_skin_tone_fairness.png"
+  },
+  "models": {
+    "custom_cnn": {
+      "best_epoch": 9,
+      "best_val_loss": 0.97106,
+      "train_loss_at_best_epoch": 0.94277,
+      "train_macro_roc_auc_eval": 0.587,
+      "val_at_0_5": {
+        "macro": {
+          "precision": 0.3636,
+          "recall": 0.4804,
+          "f1": 0.3217,
+          "roc_auc": 0.5577,
+          "pr_auc": 0.3779
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.5,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.8182,
+            "recall": 0.1525,
+            "f1": 0.2571,
+            "roc_auc": 0.4996,
+            "pr_auc": 0.7749,
+            "confusion_matrix": {
+              "tn": 54,
+              "fp": 6,
+              "fn": 150,
+              "tp": 27
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.5,
+            "support_positive": 71,
+            "support_negative": 166,
+            "precision": 0.3611,
+            "recall": 0.5493,
+            "f1": 0.4358,
+            "roc_auc": 0.5782,
+            "pr_auc": 0.37,
+            "confusion_matrix": {
+              "tn": 97,
+              "fp": 69,
+              "fn": 32,
+              "tp": 39
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.5,
+            "support_positive": 56,
+            "support_negative": 181,
+            "precision": 0.2683,
+            "recall": 0.5893,
+            "f1": 0.3687,
+            "roc_auc": 0.5584,
+            "pr_auc": 0.2604,
+            "confusion_matrix": {
+              "tn": 91,
+              "fp": 90,
+              "fn": 23,
+              "tp": 33
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 40,
+            "support_negative": 197,
+            "precision": 0.1954,
+            "recall": 0.425,
+            "f1": 0.2677,
+            "roc_auc": 0.5443,
+            "pr_auc": 0.2063,
+            "confusion_matrix": {
+              "tn": 127,
+              "fp": 70,
+              "fn": 23,
+              "tp": 17
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 35,
+            "support_negative": 202,
+            "precision": 0.1752,
+            "recall": 0.6857,
+            "f1": 0.2791,
+            "roc_auc": 0.6082,
+            "pr_auc": 0.2777,
+            "confusion_matrix": {
+              "tn": 89,
+              "fp": 113,
+              "fn": 11,
+              "tp": 24
+            }
+          }
+        }
+      },
+      "val_tuned_thresholds": {
+        "textures_raised_or_bumpy": 0.2,
+        "textures_rough_or_flaky": 0.2,
+        "textures_flat": 0.45,
+        "textures_fluid_filled": 0.2,
+        "symptom_darkening": 0.45
+      },
+      "test_at_0_5": {
+        "macro": {
+          "precision": 0.3908,
+          "recall": 0.4869,
+          "f1": 0.3161,
+          "roc_auc": 0.532,
+          "pr_auc": 0.3839
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.5,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 1.0,
+            "recall": 0.1638,
+            "f1": 0.2816,
+            "roc_auc": 0.549,
+            "pr_auc": 0.8173,
+            "confusion_matrix": {
+              "tn": 60,
+              "fp": 0,
+              "fn": 148,
+              "tp": 29
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.5,
+            "support_positive": 83,
+            "support_negative": 154,
+            "precision": 0.381,
+            "recall": 0.5783,
+            "f1": 0.4593,
+            "roc_auc": 0.5548,
+            "pr_auc": 0.4424,
+            "confusion_matrix": {
+              "tn": 76,
+              "fp": 78,
+              "fn": 35,
+              "tp": 48
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.5,
+            "support_positive": 46,
+            "support_negative": 191,
+            "precision": 0.217,
+            "recall": 0.5,
+            "f1": 0.3026,
+            "roc_auc": 0.5908,
+            "pr_auc": 0.2654,
+            "confusion_matrix": {
+              "tn": 108,
+              "fp": 83,
+              "fn": 23,
+              "tp": 23
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 49,
+            "support_negative": 188,
+            "precision": 0.193,
+            "recall": 0.449,
+            "f1": 0.2699,
+            "roc_auc": 0.4717,
+            "pr_auc": 0.1937,
+            "confusion_matrix": {
+              "tn": 96,
+              "fp": 92,
+              "fn": 27,
+              "tp": 22
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 39,
+            "support_negative": 198,
+            "precision": 0.1629,
+            "recall": 0.7436,
+            "f1": 0.2673,
+            "roc_auc": 0.4937,
+            "pr_auc": 0.2008,
+            "confusion_matrix": {
+              "tn": 49,
+              "fp": 149,
+              "fn": 10,
+              "tp": 29
+            }
+          }
+        }
+      },
+      "test_at_val_thresholds": {
+        "macro": {
+          "precision": 0.3387,
+          "recall": 0.9629,
+          "f1": 0.4712,
+          "roc_auc": 0.532,
+          "pr_auc": 0.3839
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.2,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.7468,
+            "recall": 1.0,
+            "f1": 0.8551,
+            "roc_auc": 0.549,
+            "pr_auc": 0.8173,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 60,
+              "fn": 0,
+              "tp": 177
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.2,
+            "support_positive": 83,
+            "support_negative": 154,
+            "precision": 0.3502,
+            "recall": 1.0,
+            "f1": 0.5188,
+            "roc_auc": 0.5548,
+            "pr_auc": 0.4424,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 154,
+              "fn": 0,
+              "tp": 83
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.45,
+            "support_positive": 46,
+            "support_negative": 191,
+            "precision": 0.224,
+            "recall": 0.8913,
+            "f1": 0.3581,
+            "roc_auc": 0.5908,
+            "pr_auc": 0.2654,
+            "confusion_matrix": {
+              "tn": 49,
+              "fp": 142,
+              "fn": 5,
+              "tp": 41
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.2,
+            "support_positive": 49,
+            "support_negative": 188,
+            "precision": 0.2068,
+            "recall": 1.0,
+            "f1": 0.3427,
+            "roc_auc": 0.4717,
+            "pr_auc": 0.1937,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 188,
+              "fn": 0,
+              "tp": 49
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.45,
+            "support_positive": 39,
+            "support_negative": 198,
+            "precision": 0.1659,
+            "recall": 0.9231,
+            "f1": 0.2812,
+            "roc_auc": 0.4937,
+            "pr_auc": 0.2008,
+            "confusion_matrix": {
+              "tn": 17,
+              "fp": 181,
+              "fn": 3,
+              "tp": 36
+            }
+          }
+        }
+      },
+      "test_subgroups_monk": {
+        "Darker (MST 5-8)": {
+          "n_samples": 38,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.5196,
+            "recall": 0.555,
+            "f1": 0.4415,
+            "roc_auc": 0.5798,
+            "pr_auc": 0.5632
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 28,
+              "support_negative": 10,
+              "precision": 1.0,
+              "recall": 0.1786,
+              "f1": 0.303,
+              "roc_auc": 0.4393,
+              "pr_auc": 0.76,
+              "confusion_matrix": {
+                "tn": 10,
+                "fp": 0,
+                "fn": 23,
+                "tp": 5
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 17,
+              "support_negative": 21,
+              "precision": 0.56,
+              "recall": 0.8235,
+              "f1": 0.6667,
+              "roc_auc": 0.7199,
+              "pr_auc": 0.7466,
+              "confusion_matrix": {
+                "tn": 10,
+                "fp": 11,
+                "fn": 3,
+                "tp": 14
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 27,
+              "precision": 0.5,
+              "recall": 0.4545,
+              "f1": 0.4762,
+              "roc_auc": 0.7677,
+              "pr_auc": 0.6136,
+              "confusion_matrix": {
+                "tn": 22,
+                "fp": 5,
+                "fn": 6,
+                "tp": 5
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 10,
+              "support_negative": 28,
+              "precision": 0.2381,
+              "recall": 0.5,
+              "f1": 0.3226,
+              "roc_auc": 0.4571,
+              "pr_auc": 0.2493,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 16,
+                "fn": 5,
+                "tp": 5
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 27,
+              "precision": 0.3,
+              "recall": 0.8182,
+              "f1": 0.439,
+              "roc_auc": 0.5152,
+              "pr_auc": 0.4464,
+              "confusion_matrix": {
+                "tn": 6,
+                "fp": 21,
+                "fn": 2,
+                "tp": 9
+              }
+            }
+          }
+        },
+        "Light (MST 1-2)": {
+          "n_samples": 120,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3311,
+            "recall": 0.4624,
+            "f1": 0.2472,
+            "roc_auc": 0.5205,
+            "pr_auc": 0.335
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 91,
+              "support_negative": 29,
+              "precision": 1.0,
+              "recall": 0.1648,
+              "f1": 0.283,
+              "roc_auc": 0.5764,
+              "pr_auc": 0.8361,
+              "confusion_matrix": {
+                "tn": 29,
+                "fp": 0,
+                "fn": 76,
+                "tp": 15
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 34,
+              "support_negative": 86,
+              "precision": 0.2923,
+              "recall": 0.5588,
+              "f1": 0.3838,
+              "roc_auc": 0.5458,
+              "pr_auc": 0.3651,
+              "confusion_matrix": {
+                "tn": 40,
+                "fp": 46,
+                "fn": 15,
+                "tp": 19
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 24,
+              "support_negative": 96,
+              "precision": 0.1724,
+              "recall": 0.4167,
+              "f1": 0.2439,
+              "roc_auc": 0.5095,
+              "pr_auc": 0.2535,
+              "confusion_matrix": {
+                "tn": 48,
+                "fp": 48,
+                "fn": 14,
+                "tp": 10
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 14,
+              "support_negative": 106,
+              "precision": 0.1212,
+              "recall": 0.5714,
+              "f1": 0.2,
+              "roc_auc": 0.6018,
+              "pr_auc": 0.152,
+              "confusion_matrix": {
+                "tn": 48,
+                "fp": 58,
+                "fn": 6,
+                "tp": 8
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 10,
+              "support_negative": 110,
+              "precision": 0.0698,
+              "recall": 0.6,
+              "f1": 0.125,
+              "roc_auc": 0.3691,
+              "pr_auc": 0.0682,
+              "confusion_matrix": {
+                "tn": 30,
+                "fp": 80,
+                "fn": 4,
+                "tp": 6
+              }
+            }
+          }
+        },
+        "Medium (MST 3-4)": {
+          "n_samples": 79,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.4373,
+            "recall": 0.4978,
+            "f1": 0.3465,
+            "roc_auc": 0.5417,
+            "pr_auc": 0.4311
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 58,
+              "support_negative": 21,
+              "precision": 1.0,
+              "recall": 0.1552,
+              "f1": 0.2687,
+              "roc_auc": 0.546,
+              "pr_auc": 0.8118,
+              "confusion_matrix": {
+                "tn": 21,
+                "fp": 0,
+                "fn": 49,
+                "tp": 9
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 32,
+              "support_negative": 47,
+              "precision": 0.4167,
+              "recall": 0.4688,
+              "f1": 0.4412,
+              "roc_auc": 0.4914,
+              "pr_auc": 0.4065,
+              "confusion_matrix": {
+                "tn": 26,
+                "fp": 21,
+                "fn": 17,
+                "tp": 15
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 68,
+              "precision": 0.2105,
+              "recall": 0.7273,
+              "f1": 0.3265,
+              "roc_auc": 0.7032,
+              "pr_auc": 0.2593,
+              "confusion_matrix": {
+                "tn": 38,
+                "fp": 30,
+                "fn": 3,
+                "tp": 8
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 25,
+              "support_negative": 54,
+              "precision": 0.3333,
+              "recall": 0.36,
+              "f1": 0.3462,
+              "roc_auc": 0.4481,
+              "pr_auc": 0.3258,
+              "confusion_matrix": {
+                "tn": 36,
+                "fp": 18,
+                "fn": 16,
+                "tp": 9
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 18,
+              "support_negative": 61,
+              "precision": 0.2258,
+              "recall": 0.7778,
+              "f1": 0.35,
+              "roc_auc": 0.52,
+              "pr_auc": 0.352,
+              "confusion_matrix": {
+                "tn": 13,
+                "fp": 48,
+                "fn": 4,
+                "tp": 14
+              }
+            }
+          }
+        }
+      },
+      "test_subgroups_fitzpatrick": {
+        "Dark (FST 5-6)": {
+          "n_samples": 22,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.5793,
+            "recall": 0.5971,
+            "f1": 0.5223,
+            "roc_auc": 0.6299,
+            "pr_auc": 0.6566
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 19,
+              "support_negative": 3,
+              "precision": 1.0,
+              "recall": 0.2632,
+              "f1": 0.4167,
+              "roc_auc": 0.614,
+              "pr_auc": 0.9356,
+              "confusion_matrix": {
+                "tn": 3,
+                "fp": 0,
+                "fn": 14,
+                "tp": 5
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 16,
+              "precision": 0.25,
+              "recall": 0.5,
+              "f1": 0.3333,
+              "roc_auc": 0.3854,
+              "pr_auc": 0.251,
+              "confusion_matrix": {
+                "tn": 7,
+                "fp": 9,
+                "fn": 3,
+                "tp": 3
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 16,
+              "precision": 0.5455,
+              "recall": 1.0,
+              "f1": 0.7059,
+              "roc_auc": 0.9792,
+              "pr_auc": 0.9583,
+              "confusion_matrix": {
+                "tn": 11,
+                "fp": 5,
+                "fn": 0,
+                "tp": 6
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 13,
+              "precision": 0.5556,
+              "recall": 0.5556,
+              "f1": 0.5556,
+              "roc_auc": 0.5983,
+              "pr_auc": 0.6127,
+              "confusion_matrix": {
+                "tn": 9,
+                "fp": 4,
+                "fn": 4,
+                "tp": 5
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 13,
+              "precision": 0.5455,
+              "recall": 0.6667,
+              "f1": 0.6,
+              "roc_auc": 0.5726,
+              "pr_auc": 0.5255,
+              "confusion_matrix": {
+                "tn": 8,
+                "fp": 5,
+                "fn": 3,
+                "tp": 6
+              }
+            }
+          }
+        },
+        "Light (FST 1-2)": {
+          "n_samples": 46,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3444,
+            "recall": 0.3846,
+            "f1": 0.2485,
+            "roc_auc": 0.4018,
+            "pr_auc": 0.3727
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 36,
+              "support_negative": 10,
+              "precision": 1.0,
+              "recall": 0.1944,
+              "f1": 0.3256,
+              "roc_auc": 0.5889,
+              "pr_auc": 0.8663,
+              "confusion_matrix": {
+                "tn": 10,
+                "fp": 0,
+                "fn": 29,
+                "tp": 7
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 26,
+              "support_negative": 20,
+              "precision": 0.3929,
+              "recall": 0.4231,
+              "f1": 0.4074,
+              "roc_auc": 0.2673,
+              "pr_auc": 0.5077,
+              "confusion_matrix": {
+                "tn": 3,
+                "fp": 17,
+                "fn": 15,
+                "tp": 11
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 8,
+              "support_negative": 38,
+              "precision": 0.1111,
+              "recall": 0.25,
+              "f1": 0.1538,
+              "roc_auc": 0.3914,
+              "pr_auc": 0.2374,
+              "confusion_matrix": {
+                "tn": 22,
+                "fp": 16,
+                "fn": 6,
+                "tp": 2
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 4,
+              "support_negative": 42,
+              "precision": 0.0667,
+              "recall": 0.5,
+              "f1": 0.1176,
+              "roc_auc": 0.5,
+              "pr_auc": 0.1091,
+              "confusion_matrix": {
+                "tn": 14,
+                "fp": 28,
+                "fn": 2,
+                "tp": 2
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 37,
+              "precision": 0.1515,
+              "recall": 0.5556,
+              "f1": 0.2381,
+              "roc_auc": 0.2613,
+              "pr_auc": 0.1432,
+              "confusion_matrix": {
+                "tn": 9,
+                "fp": 28,
+                "fn": 4,
+                "tp": 5
+              }
+            }
+          }
+        },
+        "Medium (FST 3-4)": {
+          "n_samples": 66,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3553,
+            "recall": 0.4459,
+            "f1": 0.2598,
+            "roc_auc": 0.5154,
+            "pr_auc": 0.3554
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 47,
+              "support_negative": 19,
+              "precision": 1.0,
+              "recall": 0.1489,
+              "f1": 0.2593,
+              "roc_auc": 0.5677,
+              "pr_auc": 0.7864,
+              "confusion_matrix": {
+                "tn": 19,
+                "fp": 0,
+                "fn": 40,
+                "tp": 7
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 19,
+              "support_negative": 47,
+              "precision": 0.3448,
+              "recall": 0.5263,
+              "f1": 0.4167,
+              "roc_auc": 0.5924,
+              "pr_auc": 0.4225,
+              "confusion_matrix": {
+                "tn": 28,
+                "fp": 19,
+                "fn": 9,
+                "tp": 10
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 55,
+              "precision": 0.129,
+              "recall": 0.3636,
+              "f1": 0.1905,
+              "roc_auc": 0.4083,
+              "pr_auc": 0.1444,
+              "confusion_matrix": {
+                "tn": 28,
+                "fp": 27,
+                "fn": 7,
+                "tp": 4
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 14,
+              "support_negative": 52,
+              "precision": 0.2083,
+              "recall": 0.3571,
+              "f1": 0.2632,
+              "roc_auc": 0.4863,
+              "pr_auc": 0.2327,
+              "confusion_matrix": {
+                "tn": 33,
+                "fp": 19,
+                "fn": 9,
+                "tp": 5
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 60,
+              "precision": 0.0943,
+              "recall": 0.8333,
+              "f1": 0.1695,
+              "roc_auc": 0.5222,
+              "pr_auc": 0.1908,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 48,
+                "fn": 1,
+                "tp": 5
+              }
+            }
+          }
+        },
+        "Unspecified": {
+          "n_samples": 103,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.4034,
+            "recall": 0.5457,
+            "f1": 0.3296,
+            "roc_auc": 0.5731,
+            "pr_auc": 0.4155
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 75,
+              "support_negative": 28,
+              "precision": 1.0,
+              "recall": 0.1333,
+              "f1": 0.2353,
+              "roc_auc": 0.4962,
+              "pr_auc": 0.7855,
+              "confusion_matrix": {
+                "tn": 28,
+                "fp": 0,
+                "fn": 65,
+                "tp": 10
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 32,
+              "support_negative": 71,
+              "precision": 0.4211,
+              "recall": 0.75,
+              "f1": 0.5393,
+              "roc_auc": 0.684,
+              "pr_auc": 0.556,
+              "confusion_matrix": {
+                "tn": 38,
+                "fp": 33,
+                "fn": 8,
+                "tp": 24
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 21,
+              "support_negative": 82,
+              "precision": 0.2391,
+              "recall": 0.5238,
+              "f1": 0.3284,
+              "roc_auc": 0.6562,
+              "pr_auc": 0.2928,
+              "confusion_matrix": {
+                "tn": 47,
+                "fp": 35,
+                "fn": 10,
+                "tp": 11
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 22,
+              "support_negative": 81,
+              "precision": 0.1961,
+              "recall": 0.4545,
+              "f1": 0.274,
+              "roc_auc": 0.4248,
+              "pr_auc": 0.1838,
+              "confusion_matrix": {
+                "tn": 40,
+                "fp": 41,
+                "fn": 12,
+                "tp": 10
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 15,
+              "support_negative": 88,
+              "precision": 0.1605,
+              "recall": 0.8667,
+              "f1": 0.2708,
+              "roc_auc": 0.6045,
+              "pr_auc": 0.2594,
+              "confusion_matrix": {
+                "tn": 20,
+                "fp": 68,
+                "fn": 2,
+                "tp": 13
+              }
+            }
+          }
+        }
+      },
+      "confusion_matrix_figure": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\custom_cnn_confusion_matrices.png"
+    },
+    "mobilenet_v3_large": {
+      "best_epoch": 6,
+      "best_val_loss": 0.98717,
+      "train_loss_at_best_epoch": 0.89236,
+      "train_macro_roc_auc_eval": 0.7752,
+      "val_at_0_5": {
+        "macro": {
+          "precision": 0.3963,
+          "recall": 0.4462,
+          "f1": 0.4042,
+          "roc_auc": 0.5715,
+          "pr_auc": 0.3975
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.5,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.7826,
+            "recall": 0.5085,
+            "f1": 0.6164,
+            "roc_auc": 0.546,
+            "pr_auc": 0.7993,
+            "confusion_matrix": {
+              "tn": 35,
+              "fp": 25,
+              "fn": 87,
+              "tp": 90
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.5,
+            "support_positive": 71,
+            "support_negative": 166,
+            "precision": 0.3261,
+            "recall": 0.4225,
+            "f1": 0.3681,
+            "roc_auc": 0.5552,
+            "pr_auc": 0.3989,
+            "confusion_matrix": {
+              "tn": 104,
+              "fp": 62,
+              "fn": 41,
+              "tp": 30
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.5,
+            "support_positive": 56,
+            "support_negative": 181,
+            "precision": 0.2358,
+            "recall": 0.4464,
+            "f1": 0.3086,
+            "roc_auc": 0.5108,
+            "pr_auc": 0.2464,
+            "confusion_matrix": {
+              "tn": 100,
+              "fp": 81,
+              "fn": 31,
+              "tp": 25
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 40,
+            "support_negative": 197,
+            "precision": 0.2881,
+            "recall": 0.425,
+            "f1": 0.3434,
+            "roc_auc": 0.6099,
+            "pr_auc": 0.2716,
+            "confusion_matrix": {
+              "tn": 155,
+              "fp": 42,
+              "fn": 23,
+              "tp": 17
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 35,
+            "support_negative": 202,
+            "precision": 0.3488,
+            "recall": 0.4286,
+            "f1": 0.3846,
+            "roc_auc": 0.6358,
+            "pr_auc": 0.2711,
+            "confusion_matrix": {
+              "tn": 174,
+              "fp": 28,
+              "fn": 20,
+              "tp": 15
+            }
+          }
+        }
+      },
+      "val_tuned_thresholds": {
+        "textures_raised_or_bumpy": 0.2,
+        "textures_rough_or_flaky": 0.4,
+        "textures_flat": 0.45,
+        "textures_fluid_filled": 0.5,
+        "symptom_darkening": 0.5
+      },
+      "test_at_0_5": {
+        "macro": {
+          "precision": 0.4017,
+          "recall": 0.4816,
+          "f1": 0.4176,
+          "roc_auc": 0.5939,
+          "pr_auc": 0.4136
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.5,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.8034,
+            "recall": 0.5311,
+            "f1": 0.6395,
+            "roc_auc": 0.5772,
+            "pr_auc": 0.815,
+            "confusion_matrix": {
+              "tn": 37,
+              "fp": 23,
+              "fn": 83,
+              "tp": 94
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.5,
+            "support_positive": 83,
+            "support_negative": 154,
+            "precision": 0.3824,
+            "recall": 0.4699,
+            "f1": 0.4216,
+            "roc_auc": 0.5538,
+            "pr_auc": 0.3915,
+            "confusion_matrix": {
+              "tn": 91,
+              "fp": 63,
+              "fn": 44,
+              "tp": 39
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.5,
+            "support_positive": 46,
+            "support_negative": 191,
+            "precision": 0.3299,
+            "recall": 0.6957,
+            "f1": 0.4476,
+            "roc_auc": 0.7282,
+            "pr_auc": 0.4206,
+            "confusion_matrix": {
+              "tn": 126,
+              "fp": 65,
+              "fn": 14,
+              "tp": 32
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 49,
+            "support_negative": 188,
+            "precision": 0.2623,
+            "recall": 0.3265,
+            "f1": 0.2909,
+            "roc_auc": 0.5263,
+            "pr_auc": 0.2437,
+            "confusion_matrix": {
+              "tn": 143,
+              "fp": 45,
+              "fn": 33,
+              "tp": 16
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 39,
+            "support_negative": 198,
+            "precision": 0.2308,
+            "recall": 0.3846,
+            "f1": 0.2885,
+            "roc_auc": 0.5839,
+            "pr_auc": 0.197,
+            "confusion_matrix": {
+              "tn": 148,
+              "fp": 50,
+              "fn": 24,
+              "tp": 15
+            }
+          }
+        }
+      },
+      "test_at_val_thresholds": {
+        "macro": {
+          "precision": 0.3713,
+          "recall": 0.7056,
+          "f1": 0.47,
+          "roc_auc": 0.5939,
+          "pr_auc": 0.4136
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.2,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.7468,
+            "recall": 1.0,
+            "f1": 0.8551,
+            "roc_auc": 0.5772,
+            "pr_auc": 0.815,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 60,
+              "fn": 0,
+              "tp": 177
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.4,
+            "support_positive": 83,
+            "support_negative": 154,
+            "precision": 0.3571,
+            "recall": 0.9036,
+            "f1": 0.5119,
+            "roc_auc": 0.5538,
+            "pr_auc": 0.3915,
+            "confusion_matrix": {
+              "tn": 19,
+              "fp": 135,
+              "fn": 8,
+              "tp": 75
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.45,
+            "support_positive": 46,
+            "support_negative": 191,
+            "precision": 0.2593,
+            "recall": 0.913,
+            "f1": 0.4038,
+            "roc_auc": 0.7282,
+            "pr_auc": 0.4206,
+            "confusion_matrix": {
+              "tn": 71,
+              "fp": 120,
+              "fn": 4,
+              "tp": 42
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 49,
+            "support_negative": 188,
+            "precision": 0.2623,
+            "recall": 0.3265,
+            "f1": 0.2909,
+            "roc_auc": 0.5263,
+            "pr_auc": 0.2437,
+            "confusion_matrix": {
+              "tn": 143,
+              "fp": 45,
+              "fn": 33,
+              "tp": 16
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 39,
+            "support_negative": 198,
+            "precision": 0.2308,
+            "recall": 0.3846,
+            "f1": 0.2885,
+            "roc_auc": 0.5839,
+            "pr_auc": 0.197,
+            "confusion_matrix": {
+              "tn": 148,
+              "fp": 50,
+              "fn": 24,
+              "tp": 15
+            }
+          }
+        }
+      },
+      "test_subgroups_monk": {
+        "Darker (MST 5-8)": {
+          "n_samples": 38,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.4556,
+            "recall": 0.5236,
+            "f1": 0.4665,
+            "roc_auc": 0.5503,
+            "pr_auc": 0.5073
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 28,
+              "support_negative": 10,
+              "precision": 0.5882,
+              "recall": 0.3571,
+              "f1": 0.4444,
+              "roc_auc": 0.2357,
+              "pr_auc": 0.6094,
+              "confusion_matrix": {
+                "tn": 3,
+                "fp": 7,
+                "fn": 18,
+                "tp": 10
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 17,
+              "support_negative": 21,
+              "precision": 0.5882,
+              "recall": 0.5882,
+              "f1": 0.5882,
+              "roc_auc": 0.6471,
+              "pr_auc": 0.601,
+              "confusion_matrix": {
+                "tn": 14,
+                "fp": 7,
+                "fn": 7,
+                "tp": 10
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 27,
+              "precision": 0.3333,
+              "recall": 0.3636,
+              "f1": 0.3478,
+              "roc_auc": 0.5522,
+              "pr_auc": 0.401,
+              "confusion_matrix": {
+                "tn": 19,
+                "fp": 8,
+                "fn": 7,
+                "tp": 4
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 10,
+              "support_negative": 28,
+              "precision": 0.3333,
+              "recall": 0.4,
+              "f1": 0.3636,
+              "roc_auc": 0.65,
+              "pr_auc": 0.5355,
+              "confusion_matrix": {
+                "tn": 20,
+                "fp": 8,
+                "fn": 6,
+                "tp": 4
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 27,
+              "precision": 0.4348,
+              "recall": 0.9091,
+              "f1": 0.5882,
+              "roc_auc": 0.6667,
+              "pr_auc": 0.3894,
+              "confusion_matrix": {
+                "tn": 14,
+                "fp": 13,
+                "fn": 1,
+                "tp": 10
+              }
+            }
+          }
+        },
+        "Light (MST 1-2)": {
+          "n_samples": 120,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3486,
+            "recall": 0.4758,
+            "f1": 0.3758,
+            "roc_auc": 0.6247,
+            "pr_auc": 0.4014
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 91,
+              "support_negative": 29,
+              "precision": 0.8226,
+              "recall": 0.5604,
+              "f1": 0.6667,
+              "roc_auc": 0.6446,
+              "pr_auc": 0.8487,
+              "confusion_matrix": {
+                "tn": 18,
+                "fp": 11,
+                "fn": 40,
+                "tp": 51
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 34,
+              "support_negative": 86,
+              "precision": 0.2941,
+              "recall": 0.4412,
+              "f1": 0.3529,
+              "roc_auc": 0.541,
+              "pr_auc": 0.3704,
+              "confusion_matrix": {
+                "tn": 50,
+                "fp": 36,
+                "fn": 19,
+                "tp": 15
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 24,
+              "support_negative": 96,
+              "precision": 0.3725,
+              "recall": 0.7917,
+              "f1": 0.5067,
+              "roc_auc": 0.7956,
+              "pr_auc": 0.5207,
+              "confusion_matrix": {
+                "tn": 64,
+                "fp": 32,
+                "fn": 5,
+                "tp": 19
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 14,
+              "support_negative": 106,
+              "precision": 0.1429,
+              "recall": 0.2857,
+              "f1": 0.1905,
+              "roc_auc": 0.5532,
+              "pr_auc": 0.157,
+              "confusion_matrix": {
+                "tn": 82,
+                "fp": 24,
+                "fn": 10,
+                "tp": 4
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 10,
+              "support_negative": 110,
+              "precision": 0.1111,
+              "recall": 0.3,
+              "f1": 0.1622,
+              "roc_auc": 0.5891,
+              "pr_auc": 0.1103,
+              "confusion_matrix": {
+                "tn": 86,
+                "fp": 24,
+                "fn": 7,
+                "tp": 3
+              }
+            }
+          }
+        },
+        "Medium (MST 3-4)": {
+          "n_samples": 79,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.4118,
+            "recall": 0.4512,
+            "f1": 0.3962,
+            "roc_auc": 0.5698,
+            "pr_auc": 0.4416
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 58,
+              "support_negative": 21,
+              "precision": 0.8684,
+              "recall": 0.569,
+              "f1": 0.6875,
+              "roc_auc": 0.6429,
+              "pr_auc": 0.8604,
+              "confusion_matrix": {
+                "tn": 16,
+                "fp": 5,
+                "fn": 25,
+                "tp": 33
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 32,
+              "support_negative": 47,
+              "precision": 0.4118,
+              "recall": 0.4375,
+              "f1": 0.4242,
+              "roc_auc": 0.5239,
+              "pr_auc": 0.3962,
+              "confusion_matrix": {
+                "tn": 27,
+                "fp": 20,
+                "fn": 18,
+                "tp": 14
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 68,
+              "precision": 0.2647,
+              "recall": 0.8182,
+              "f1": 0.4,
+              "roc_auc": 0.7553,
+              "pr_auc": 0.3991,
+              "confusion_matrix": {
+                "tn": 43,
+                "fp": 25,
+                "fn": 2,
+                "tp": 9
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 25,
+              "support_negative": 54,
+              "precision": 0.381,
+              "recall": 0.32,
+              "f1": 0.3478,
+              "roc_auc": 0.4689,
+              "pr_auc": 0.3416,
+              "confusion_matrix": {
+                "tn": 41,
+                "fp": 13,
+                "fn": 17,
+                "tp": 8
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 18,
+              "support_negative": 61,
+              "precision": 0.1333,
+              "recall": 0.1111,
+              "f1": 0.1212,
+              "roc_auc": 0.4581,
+              "pr_auc": 0.2106,
+              "confusion_matrix": {
+                "tn": 48,
+                "fp": 13,
+                "fn": 16,
+                "tp": 2
+              }
+            }
+          }
+        }
+      },
+      "test_subgroups_fitzpatrick": {
+        "Dark (FST 5-6)": {
+          "n_samples": 22,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.5131,
+            "recall": 0.4825,
+            "f1": 0.4586,
+            "roc_auc": 0.5863,
+            "pr_auc": 0.5414
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 19,
+              "support_negative": 3,
+              "precision": 0.9167,
+              "recall": 0.5789,
+              "f1": 0.7097,
+              "roc_auc": 0.6491,
+              "pr_auc": 0.9001,
+              "confusion_matrix": {
+                "tn": 2,
+                "fp": 1,
+                "fn": 8,
+                "tp": 11
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 16,
+              "precision": 0.4444,
+              "recall": 0.6667,
+              "f1": 0.5333,
+              "roc_auc": 0.5104,
+              "pr_auc": 0.3439,
+              "confusion_matrix": {
+                "tn": 11,
+                "fp": 5,
+                "fn": 2,
+                "tp": 4
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 16,
+              "precision": 0.4545,
+              "recall": 0.8333,
+              "f1": 0.5882,
+              "roc_auc": 0.7292,
+              "pr_auc": 0.4248,
+              "confusion_matrix": {
+                "tn": 10,
+                "fp": 6,
+                "fn": 1,
+                "tp": 5
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 13,
+              "precision": 0.75,
+              "recall": 0.3333,
+              "f1": 0.4615,
+              "roc_auc": 0.5556,
+              "pr_auc": 0.591,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 1,
+                "fn": 6,
+                "tp": 3
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 13,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "roc_auc": 0.4872,
+              "pr_auc": 0.4473,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 1,
+                "fn": 9,
+                "tp": 0
+              }
+            }
+          }
+        },
+        "Light (FST 1-2)": {
+          "n_samples": 46,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.4144,
+            "recall": 0.4096,
+            "f1": 0.3729,
+            "roc_auc": 0.5222,
+            "pr_auc": 0.4225
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 36,
+              "support_negative": 10,
+              "precision": 0.8824,
+              "recall": 0.4167,
+              "f1": 0.566,
+              "roc_auc": 0.5917,
+              "pr_auc": 0.8631,
+              "confusion_matrix": {
+                "tn": 8,
+                "fp": 2,
+                "fn": 21,
+                "tp": 15
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 26,
+              "support_negative": 20,
+              "precision": 0.55,
+              "recall": 0.4231,
+              "f1": 0.4783,
+              "roc_auc": 0.4442,
+              "pr_auc": 0.5727,
+              "confusion_matrix": {
+                "tn": 11,
+                "fp": 9,
+                "fn": 15,
+                "tp": 11
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 8,
+              "support_negative": 38,
+              "precision": 0.3125,
+              "recall": 0.625,
+              "f1": 0.4167,
+              "roc_auc": 0.6743,
+              "pr_auc": 0.3569,
+              "confusion_matrix": {
+                "tn": 27,
+                "fp": 11,
+                "fn": 3,
+                "tp": 5
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 4,
+              "support_negative": 42,
+              "precision": 0.0769,
+              "recall": 0.25,
+              "f1": 0.1176,
+              "roc_auc": 0.3452,
+              "pr_auc": 0.0841,
+              "confusion_matrix": {
+                "tn": 30,
+                "fp": 12,
+                "fn": 3,
+                "tp": 1
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 37,
+              "precision": 0.25,
+              "recall": 0.3333,
+              "f1": 0.2857,
+              "roc_auc": 0.5556,
+              "pr_auc": 0.2357,
+              "confusion_matrix": {
+                "tn": 28,
+                "fp": 9,
+                "fn": 6,
+                "tp": 3
+              }
+            }
+          }
+        },
+        "Medium (FST 3-4)": {
+          "n_samples": 66,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3425,
+            "recall": 0.469,
+            "f1": 0.3685,
+            "roc_auc": 0.6411,
+            "pr_auc": 0.4385
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 47,
+              "support_negative": 19,
+              "precision": 0.8571,
+              "recall": 0.6383,
+              "f1": 0.7317,
+              "roc_auc": 0.7111,
+              "pr_auc": 0.8623,
+              "confusion_matrix": {
+                "tn": 14,
+                "fp": 5,
+                "fn": 17,
+                "tp": 30
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 19,
+              "support_negative": 47,
+              "precision": 0.3143,
+              "recall": 0.5789,
+              "f1": 0.4074,
+              "roc_auc": 0.551,
+              "pr_auc": 0.3035,
+              "confusion_matrix": {
+                "tn": 23,
+                "fp": 24,
+                "fn": 8,
+                "tp": 11
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 55,
+              "precision": 0.3103,
+              "recall": 0.8182,
+              "f1": 0.45,
+              "roc_auc": 0.8529,
+              "pr_auc": 0.6555,
+              "confusion_matrix": {
+                "tn": 35,
+                "fp": 20,
+                "fn": 2,
+                "tp": 9
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 14,
+              "support_negative": 52,
+              "precision": 0.1538,
+              "recall": 0.1429,
+              "f1": 0.1481,
+              "roc_auc": 0.4931,
+              "pr_auc": 0.216,
+              "confusion_matrix": {
+                "tn": 41,
+                "fp": 11,
+                "fn": 12,
+                "tp": 2
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 60,
+              "precision": 0.0769,
+              "recall": 0.1667,
+              "f1": 0.1053,
+              "roc_auc": 0.5972,
+              "pr_auc": 0.155,
+              "confusion_matrix": {
+                "tn": 48,
+                "fp": 12,
+                "fn": 5,
+                "tp": 1
+              }
+            }
+          }
+        },
+        "Unspecified": {
+          "n_samples": 103,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3962,
+            "recall": 0.544,
+            "f1": 0.4339,
+            "roc_auc": 0.6081,
+            "pr_auc": 0.4428
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 75,
+              "support_negative": 28,
+              "precision": 0.717,
+              "recall": 0.5067,
+              "f1": 0.5938,
+              "roc_auc": 0.4814,
+              "pr_auc": 0.7552,
+              "confusion_matrix": {
+                "tn": 13,
+                "fp": 15,
+                "fn": 37,
+                "tp": 38
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 32,
+              "support_negative": 71,
+              "precision": 0.3421,
+              "recall": 0.4062,
+              "f1": 0.3714,
+              "roc_auc": 0.5955,
+              "pr_auc": 0.3991,
+              "confusion_matrix": {
+                "tn": 46,
+                "fp": 25,
+                "fn": 19,
+                "tp": 13
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 21,
+              "support_negative": 82,
+              "precision": 0.3171,
+              "recall": 0.619,
+              "f1": 0.4194,
+              "roc_auc": 0.676,
+              "pr_auc": 0.3607,
+              "confusion_matrix": {
+                "tn": 54,
+                "fp": 28,
+                "fn": 8,
+                "tp": 13
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 22,
+              "support_negative": 81,
+              "precision": 0.3226,
+              "recall": 0.4545,
+              "f1": 0.3774,
+              "roc_auc": 0.6094,
+              "pr_auc": 0.4739,
+              "confusion_matrix": {
+                "tn": 60,
+                "fp": 21,
+                "fn": 12,
+                "tp": 10
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 15,
+              "support_negative": 88,
+              "precision": 0.2821,
+              "recall": 0.7333,
+              "f1": 0.4074,
+              "roc_auc": 0.678,
+              "pr_auc": 0.225,
+              "confusion_matrix": {
+                "tn": 60,
+                "fp": 28,
+                "fn": 4,
+                "tp": 11
+              }
+            }
+          }
+        }
+      },
+      "confusion_matrix_figure": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\mobilenet_v3_large_confusion_matrices.png"
+    },
+    "efficientnet_b0": {
+      "best_epoch": 6,
+      "best_val_loss": 0.99442,
+      "train_loss_at_best_epoch": 0.8808,
+      "train_macro_roc_auc_eval": 0.8062,
+      "val_at_0_5": {
+        "macro": {
+          "precision": 0.3589,
+          "recall": 0.4254,
+          "f1": 0.3622,
+          "roc_auc": 0.5585,
+          "pr_auc": 0.3733
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.5,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.7664,
+            "recall": 0.4633,
+            "f1": 0.5775,
+            "roc_auc": 0.5456,
+            "pr_auc": 0.7807,
+            "confusion_matrix": {
+              "tn": 35,
+              "fp": 25,
+              "fn": 95,
+              "tp": 82
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.5,
+            "support_positive": 71,
+            "support_negative": 166,
+            "precision": 0.3333,
+            "recall": 0.2958,
+            "f1": 0.3134,
+            "roc_auc": 0.5421,
+            "pr_auc": 0.3518,
+            "confusion_matrix": {
+              "tn": 124,
+              "fp": 42,
+              "fn": 50,
+              "tp": 21
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.5,
+            "support_positive": 56,
+            "support_negative": 181,
+            "precision": 0.2277,
+            "recall": 0.4107,
+            "f1": 0.293,
+            "roc_auc": 0.4831,
+            "pr_auc": 0.2365,
+            "confusion_matrix": {
+              "tn": 103,
+              "fp": 78,
+              "fn": 33,
+              "tp": 23
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 40,
+            "support_negative": 197,
+            "precision": 0.2247,
+            "recall": 0.5,
+            "f1": 0.3101,
+            "roc_auc": 0.5937,
+            "pr_auc": 0.2433,
+            "confusion_matrix": {
+              "tn": 128,
+              "fp": 69,
+              "fn": 20,
+              "tp": 20
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 35,
+            "support_negative": 202,
+            "precision": 0.2424,
+            "recall": 0.4571,
+            "f1": 0.3168,
+            "roc_auc": 0.628,
+            "pr_auc": 0.254,
+            "confusion_matrix": {
+              "tn": 152,
+              "fp": 50,
+              "fn": 19,
+              "tp": 16
+            }
+          }
+        }
+      },
+      "val_tuned_thresholds": {
+        "textures_raised_or_bumpy": 0.2,
+        "textures_rough_or_flaky": 0.3,
+        "textures_flat": 0.25,
+        "textures_fluid_filled": 0.4,
+        "symptom_darkening": 0.5
+      },
+      "test_at_0_5": {
+        "macro": {
+          "precision": 0.3337,
+          "recall": 0.3488,
+          "f1": 0.3194,
+          "roc_auc": 0.5167,
+          "pr_auc": 0.3533
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.5,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.7358,
+            "recall": 0.4407,
+            "f1": 0.5512,
+            "roc_auc": 0.521,
+            "pr_auc": 0.7767,
+            "confusion_matrix": {
+              "tn": 32,
+              "fp": 28,
+              "fn": 99,
+              "tp": 78
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.5,
+            "support_positive": 83,
+            "support_negative": 154,
+            "precision": 0.3382,
+            "recall": 0.2771,
+            "f1": 0.3046,
+            "roc_auc": 0.5065,
+            "pr_auc": 0.3727,
+            "confusion_matrix": {
+              "tn": 109,
+              "fp": 45,
+              "fn": 60,
+              "tp": 23
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.5,
+            "support_positive": 46,
+            "support_negative": 191,
+            "precision": 0.2212,
+            "recall": 0.5,
+            "f1": 0.3067,
+            "roc_auc": 0.531,
+            "pr_auc": 0.2279,
+            "confusion_matrix": {
+              "tn": 110,
+              "fp": 81,
+              "fn": 23,
+              "tp": 23
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.5,
+            "support_positive": 49,
+            "support_negative": 188,
+            "precision": 0.2179,
+            "recall": 0.3469,
+            "f1": 0.2677,
+            "roc_auc": 0.4759,
+            "pr_auc": 0.2084,
+            "confusion_matrix": {
+              "tn": 127,
+              "fp": 61,
+              "fn": 32,
+              "tp": 17
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 39,
+            "support_negative": 198,
+            "precision": 0.1556,
+            "recall": 0.1795,
+            "f1": 0.1667,
+            "roc_auc": 0.5491,
+            "pr_auc": 0.1809,
+            "confusion_matrix": {
+              "tn": 160,
+              "fp": 38,
+              "fn": 32,
+              "tp": 7
+            }
+          }
+        }
+      },
+      "test_at_val_thresholds": {
+        "macro": {
+          "precision": 0.3246,
+          "recall": 0.7703,
+          "f1": 0.4289,
+          "roc_auc": 0.5167,
+          "pr_auc": 0.3533
+        },
+        "per_class": {
+          "textures_raised_or_bumpy": {
+            "threshold": 0.2,
+            "support_positive": 177,
+            "support_negative": 60,
+            "precision": 0.7468,
+            "recall": 1.0,
+            "f1": 0.8551,
+            "roc_auc": 0.521,
+            "pr_auc": 0.7767,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 60,
+              "fn": 0,
+              "tp": 177
+            }
+          },
+          "textures_rough_or_flaky": {
+            "threshold": 0.3,
+            "support_positive": 83,
+            "support_negative": 154,
+            "precision": 0.3517,
+            "recall": 1.0,
+            "f1": 0.5204,
+            "roc_auc": 0.5065,
+            "pr_auc": 0.3727,
+            "confusion_matrix": {
+              "tn": 1,
+              "fp": 153,
+              "fn": 0,
+              "tp": 83
+            }
+          },
+          "textures_flat": {
+            "threshold": 0.25,
+            "support_positive": 46,
+            "support_negative": 191,
+            "precision": 0.1907,
+            "recall": 0.9783,
+            "f1": 0.3191,
+            "roc_auc": 0.531,
+            "pr_auc": 0.2279,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 191,
+              "fn": 1,
+              "tp": 45
+            }
+          },
+          "textures_fluid_filled": {
+            "threshold": 0.4,
+            "support_positive": 49,
+            "support_negative": 188,
+            "precision": 0.178,
+            "recall": 0.6939,
+            "f1": 0.2833,
+            "roc_auc": 0.4759,
+            "pr_auc": 0.2084,
+            "confusion_matrix": {
+              "tn": 31,
+              "fp": 157,
+              "fn": 15,
+              "tp": 34
+            }
+          },
+          "symptom_darkening": {
+            "threshold": 0.5,
+            "support_positive": 39,
+            "support_negative": 198,
+            "precision": 0.1556,
+            "recall": 0.1795,
+            "f1": 0.1667,
+            "roc_auc": 0.5491,
+            "pr_auc": 0.1809,
+            "confusion_matrix": {
+              "tn": 160,
+              "fp": 38,
+              "fn": 32,
+              "tp": 7
+            }
+          }
+        }
+      },
+      "test_subgroups_monk": {
+        "Darker (MST 5-8)": {
+          "n_samples": 38,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.4522,
+            "recall": 0.3534,
+            "f1": 0.3687,
+            "roc_auc": 0.5589,
+            "pr_auc": 0.4822
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 28,
+              "support_negative": 10,
+              "precision": 0.6667,
+              "recall": 0.2143,
+              "f1": 0.3243,
+              "roc_auc": 0.5357,
+              "pr_auc": 0.7203,
+              "confusion_matrix": {
+                "tn": 7,
+                "fp": 3,
+                "fn": 22,
+                "tp": 6
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 17,
+              "support_negative": 21,
+              "precision": 0.5455,
+              "recall": 0.3529,
+              "f1": 0.4286,
+              "roc_auc": 0.563,
+              "pr_auc": 0.5973,
+              "confusion_matrix": {
+                "tn": 16,
+                "fp": 5,
+                "fn": 11,
+                "tp": 6
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 27,
+              "precision": 0.2632,
+              "recall": 0.4545,
+              "f1": 0.3333,
+              "roc_auc": 0.431,
+              "pr_auc": 0.302,
+              "confusion_matrix": {
+                "tn": 13,
+                "fp": 14,
+                "fn": 6,
+                "tp": 5
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 10,
+              "support_negative": 28,
+              "precision": 0.2857,
+              "recall": 0.2,
+              "f1": 0.2353,
+              "roc_auc": 0.5714,
+              "pr_auc": 0.3884,
+              "confusion_matrix": {
+                "tn": 23,
+                "fp": 5,
+                "fn": 8,
+                "tp": 2
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 27,
+              "precision": 0.5,
+              "recall": 0.5455,
+              "f1": 0.5217,
+              "roc_auc": 0.6936,
+              "pr_auc": 0.403,
+              "confusion_matrix": {
+                "tn": 21,
+                "fp": 6,
+                "fn": 5,
+                "tp": 6
+              }
+            }
+          }
+        },
+        "Light (MST 1-2)": {
+          "n_samples": 120,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.2494,
+            "recall": 0.2851,
+            "f1": 0.2364,
+            "roc_auc": 0.4565,
+            "pr_auc": 0.3035
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 91,
+              "support_negative": 29,
+              "precision": 0.7736,
+              "recall": 0.4505,
+              "f1": 0.5694,
+              "roc_auc": 0.5623,
+              "pr_auc": 0.827,
+              "confusion_matrix": {
+                "tn": 17,
+                "fp": 12,
+                "fn": 50,
+                "tp": 41
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 34,
+              "support_negative": 86,
+              "precision": 0.129,
+              "recall": 0.1176,
+              "f1": 0.1231,
+              "roc_auc": 0.3502,
+              "pr_auc": 0.2181,
+              "confusion_matrix": {
+                "tn": 59,
+                "fp": 27,
+                "fn": 30,
+                "tp": 4
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 24,
+              "support_negative": 96,
+              "precision": 0.2222,
+              "recall": 0.5,
+              "f1": 0.3077,
+              "roc_auc": 0.5551,
+              "pr_auc": 0.2725,
+              "confusion_matrix": {
+                "tn": 54,
+                "fp": 42,
+                "fn": 12,
+                "tp": 12
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 14,
+              "support_negative": 106,
+              "precision": 0.122,
+              "recall": 0.3571,
+              "f1": 0.1818,
+              "roc_auc": 0.4838,
+              "pr_auc": 0.1354,
+              "confusion_matrix": {
+                "tn": 70,
+                "fp": 36,
+                "fn": 9,
+                "tp": 5
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 10,
+              "support_negative": 110,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "roc_auc": 0.3309,
+              "pr_auc": 0.0645,
+              "confusion_matrix": {
+                "tn": 88,
+                "fp": 22,
+                "fn": 10,
+                "tp": 0
+              }
+            }
+          }
+        },
+        "Medium (MST 3-4)": {
+          "n_samples": 79,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3645,
+            "recall": 0.3883,
+            "f1": 0.3549,
+            "roc_auc": 0.532,
+            "pr_auc": 0.3973
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 58,
+              "support_negative": 21,
+              "precision": 0.7045,
+              "recall": 0.5345,
+              "f1": 0.6078,
+              "roc_auc": 0.4598,
+              "pr_auc": 0.7367,
+              "confusion_matrix": {
+                "tn": 8,
+                "fp": 13,
+                "fn": 27,
+                "tp": 31
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 32,
+              "support_negative": 47,
+              "precision": 0.5,
+              "recall": 0.4062,
+              "f1": 0.4483,
+              "roc_auc": 0.6529,
+              "pr_auc": 0.4944,
+              "confusion_matrix": {
+                "tn": 34,
+                "fp": 13,
+                "fn": 19,
+                "tp": 13
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 68,
+              "precision": 0.1935,
+              "recall": 0.5455,
+              "f1": 0.2857,
+              "roc_auc": 0.5374,
+              "pr_auc": 0.1809,
+              "confusion_matrix": {
+                "tn": 43,
+                "fp": 25,
+                "fn": 5,
+                "tp": 6
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 25,
+              "support_negative": 54,
+              "precision": 0.3333,
+              "recall": 0.4,
+              "f1": 0.3636,
+              "roc_auc": 0.4326,
+              "pr_auc": 0.3102,
+              "confusion_matrix": {
+                "tn": 34,
+                "fp": 20,
+                "fn": 15,
+                "tp": 10
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 18,
+              "support_negative": 61,
+              "precision": 0.0909,
+              "recall": 0.0556,
+              "f1": 0.069,
+              "roc_auc": 0.5774,
+              "pr_auc": 0.2645,
+              "confusion_matrix": {
+                "tn": 51,
+                "fp": 10,
+                "fn": 17,
+                "tp": 1
+              }
+            }
+          }
+        }
+      },
+      "test_subgroups_fitzpatrick": {
+        "Dark (FST 5-6)": {
+          "n_samples": 22,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.5262,
+            "recall": 0.3965,
+            "f1": 0.4058,
+            "roc_auc": 0.5647,
+            "pr_auc": 0.5754
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 19,
+              "support_negative": 3,
+              "precision": 0.75,
+              "recall": 0.3158,
+              "f1": 0.4444,
+              "roc_auc": 0.3158,
+              "pr_auc": 0.8463,
+              "confusion_matrix": {
+                "tn": 1,
+                "fp": 2,
+                "fn": 13,
+                "tp": 6
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 16,
+              "precision": 0.3333,
+              "recall": 0.3333,
+              "f1": 0.3333,
+              "roc_auc": 0.5833,
+              "pr_auc": 0.3634,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 4,
+                "fn": 4,
+                "tp": 2
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 16,
+              "precision": 0.3333,
+              "recall": 0.6667,
+              "f1": 0.4444,
+              "roc_auc": 0.5312,
+              "pr_auc": 0.3143,
+              "confusion_matrix": {
+                "tn": 8,
+                "fp": 8,
+                "fn": 2,
+                "tp": 4
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 13,
+              "precision": 0.7143,
+              "recall": 0.5556,
+              "f1": 0.625,
+              "roc_auc": 0.7179,
+              "pr_auc": 0.7235,
+              "confusion_matrix": {
+                "tn": 11,
+                "fp": 2,
+                "fn": 4,
+                "tp": 5
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 13,
+              "precision": 0.5,
+              "recall": 0.1111,
+              "f1": 0.1818,
+              "roc_auc": 0.6752,
+              "pr_auc": 0.6297,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 1,
+                "fn": 8,
+                "tp": 1
+              }
+            }
+          }
+        },
+        "Light (FST 1-2)": {
+          "n_samples": 46,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.2524,
+            "recall": 0.2024,
+            "f1": 0.2045,
+            "roc_auc": 0.3292,
+            "pr_auc": 0.3298
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 36,
+              "support_negative": 10,
+              "precision": 0.7273,
+              "recall": 0.4444,
+              "f1": 0.5517,
+              "roc_auc": 0.4444,
+              "pr_auc": 0.8247,
+              "confusion_matrix": {
+                "tn": 4,
+                "fp": 6,
+                "fn": 20,
+                "tp": 16
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 26,
+              "support_negative": 20,
+              "precision": 0.3846,
+              "recall": 0.1923,
+              "f1": 0.2564,
+              "roc_auc": 0.3038,
+              "pr_auc": 0.4538,
+              "confusion_matrix": {
+                "tn": 12,
+                "fp": 8,
+                "fn": 21,
+                "tp": 5
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 8,
+              "support_negative": 38,
+              "precision": 0.15,
+              "recall": 0.375,
+              "f1": 0.2143,
+              "roc_auc": 0.3684,
+              "pr_auc": 0.152,
+              "confusion_matrix": {
+                "tn": 21,
+                "fp": 17,
+                "fn": 5,
+                "tp": 3
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 4,
+              "support_negative": 42,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "roc_auc": 0.2202,
+              "pr_auc": 0.0672,
+              "confusion_matrix": {
+                "tn": 27,
+                "fp": 15,
+                "fn": 4,
+                "tp": 0
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 9,
+              "support_negative": 37,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "roc_auc": 0.3093,
+              "pr_auc": 0.1511,
+              "confusion_matrix": {
+                "tn": 31,
+                "fp": 6,
+                "fn": 9,
+                "tp": 0
+              }
+            }
+          }
+        },
+        "Medium (FST 3-4)": {
+          "n_samples": 66,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.2983,
+            "recall": 0.37,
+            "f1": 0.3151,
+            "roc_auc": 0.5305,
+            "pr_auc": 0.3558
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 47,
+              "support_negative": 19,
+              "precision": 0.75,
+              "recall": 0.5745,
+              "f1": 0.6506,
+              "roc_auc": 0.5957,
+              "pr_auc": 0.7911,
+              "confusion_matrix": {
+                "tn": 10,
+                "fp": 9,
+                "fn": 20,
+                "tp": 27
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 19,
+              "support_negative": 47,
+              "precision": 0.2917,
+              "recall": 0.3684,
+              "f1": 0.3256,
+              "roc_auc": 0.5487,
+              "pr_auc": 0.3088,
+              "confusion_matrix": {
+                "tn": 30,
+                "fp": 17,
+                "fn": 12,
+                "tp": 7
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 11,
+              "support_negative": 55,
+              "precision": 0.2273,
+              "recall": 0.4545,
+              "f1": 0.303,
+              "roc_auc": 0.6066,
+              "pr_auc": 0.2815,
+              "confusion_matrix": {
+                "tn": 38,
+                "fp": 17,
+                "fn": 6,
+                "tp": 5
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 14,
+              "support_negative": 52,
+              "precision": 0.16,
+              "recall": 0.2857,
+              "f1": 0.2051,
+              "roc_auc": 0.3874,
+              "pr_auc": 0.2711,
+              "confusion_matrix": {
+                "tn": 31,
+                "fp": 21,
+                "fn": 10,
+                "tp": 4
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 6,
+              "support_negative": 60,
+              "precision": 0.0625,
+              "recall": 0.1667,
+              "f1": 0.0909,
+              "roc_auc": 0.5139,
+              "pr_auc": 0.1266,
+              "confusion_matrix": {
+                "tn": 45,
+                "fp": 15,
+                "fn": 5,
+                "tp": 1
+              }
+            }
+          }
+        },
+        "Unspecified": {
+          "n_samples": 103,
+          "status": "evaluated",
+          "macro": {
+            "precision": 0.3602,
+            "recall": 0.3777,
+            "f1": 0.3419,
+            "roc_auc": 0.5669,
+            "pr_auc": 0.3819
+          },
+          "per_class": {
+            "textures_raised_or_bumpy": {
+              "threshold": 0.5,
+              "support_positive": 75,
+              "support_negative": 28,
+              "precision": 0.725,
+              "recall": 0.3867,
+              "f1": 0.5043,
+              "roc_auc": 0.52,
+              "pr_auc": 0.7442,
+              "confusion_matrix": {
+                "tn": 17,
+                "fp": 11,
+                "fn": 46,
+                "tp": 29
+              }
+            },
+            "textures_rough_or_flaky": {
+              "threshold": 0.5,
+              "support_positive": 32,
+              "support_negative": 71,
+              "precision": 0.36,
+              "recall": 0.2812,
+              "f1": 0.3158,
+              "roc_auc": 0.5678,
+              "pr_auc": 0.4359,
+              "confusion_matrix": {
+                "tn": 55,
+                "fp": 16,
+                "fn": 23,
+                "tp": 9
+              }
+            },
+            "textures_flat": {
+              "threshold": 0.5,
+              "support_positive": 21,
+              "support_negative": 82,
+              "precision": 0.22,
+              "recall": 0.5238,
+              "f1": 0.3099,
+              "roc_auc": 0.5308,
+              "pr_auc": 0.2675,
+              "confusion_matrix": {
+                "tn": 43,
+                "fp": 39,
+                "fn": 10,
+                "tp": 11
+              }
+            },
+            "textures_fluid_filled": {
+              "threshold": 0.5,
+              "support_positive": 22,
+              "support_negative": 81,
+              "precision": 0.2581,
+              "recall": 0.3636,
+              "f1": 0.3019,
+              "roc_auc": 0.5331,
+              "pr_auc": 0.2389,
+              "confusion_matrix": {
+                "tn": 58,
+                "fp": 23,
+                "fn": 14,
+                "tp": 8
+              }
+            },
+            "symptom_darkening": {
+              "threshold": 0.5,
+              "support_positive": 15,
+              "support_negative": 88,
+              "precision": 0.2381,
+              "recall": 0.3333,
+              "f1": 0.2778,
+              "roc_auc": 0.6826,
+              "pr_auc": 0.2229,
+              "confusion_matrix": {
+                "tn": 72,
+                "fp": 16,
+                "fn": 10,
+                "tp": 5
+              }
+            }
+          }
+        }
+      },
+      "confusion_matrix_figure": "C:\\Users\\Praveen\\OneDrive\\Documents\\Anti gravity\\AI_ML PROJECT\\ml\\evaluation\\figures\\efficientnet_b0_confusion_matrices.png"
+    }
+  }
+}
