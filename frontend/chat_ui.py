@@ -15,6 +15,7 @@ from frontend.components import (
     handle_api_error,
     render_skeleton_chat_reply,
 )
+from frontend.electric_border import render_electric_chat_border
 
 
 DEFAULT_SUGGESTIONS = [
@@ -201,6 +202,7 @@ def render_chatbot_page(api_base_url: str) -> None:
     user_input = st.chat_input(
         "Ask about your skin analysis, routine, or ingredients..."
     )
+    render_electric_chat_border()
     prompt_to_send = queued_prompt or user_input
 
     if prompt_to_send:

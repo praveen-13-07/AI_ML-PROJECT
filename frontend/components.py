@@ -15,6 +15,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from frontend.api_client import APIError, DermaAPIClient
+from frontend.glossy_cards import GLOSSY_CARDS_CSS
 import utils.currency as _currency_module
 
 # Reload utils.currency if a long-running Streamlit session cached an older copy before edits.
@@ -361,15 +362,84 @@ section[data-testid="stSidebar"] {
     color: var(--derma-ink) !important;
 }
 
+section[data-testid="stSidebar"]:has(.derma-sidebar-custom-marker) {
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 270px !important;
+    overflow-x: hidden !important;
+    transition: width 280ms cubic-bezier(0.23, 1, 0.32, 1),
+                min-width 280ms cubic-bezier(0.23, 1, 0.32, 1),
+                max-width 280ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+section[data-testid="stSidebar"].derma-sidebar-is-collapsed {
+    width: 66px !important;
+    min-width: 66px !important;
+    max-width: 66px !important;
+}
+
+section[data-testid="stSidebar"]:has(.derma-sidebar-custom-marker) > div,
+section[data-testid="stSidebar"]:has(.derma-sidebar-custom-marker) [data-testid="stSidebarContent"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+section[data-testid="stSidebar"]:has(.derma-sidebar-custom-marker) [data-testid="stSidebarHeader"],
+[data-testid="stSidebarResizeHandle"] {
+    display: none !important;
+}
+
 section[data-testid="stSidebar"] > div {
     background-color: var(--derma-white) !important;
 }
 
 [data-testid="stSidebarUserContent"] {
-    padding-top: 0.75rem !important;
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
-    padding-bottom: 1rem !important;
+    padding-top: 0.6rem !important;
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    padding-bottom: 0.85rem !important;
+}
+
+section[data-testid="stSidebar"].derma-sidebar-is-collapsed [data-testid="stSidebarUserContent"] {
+    padding: 0.6rem 0.4rem 0.85rem 0.4rem !important;
+    overflow-x: hidden !important;
+}
+
+section[data-testid="stSidebar"]:has(.derma-sidebar-custom-marker) [data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {
+    min-height: calc(100vh - 1.5rem) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.35rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.derma-sidebar-marker-only) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.derma-sidebar-footer-anchor) {
+    margin-top: auto !important;
+    padding-top: 0.55rem !important;
+    border-top: 1px solid var(--derma-border) !important;
+}
+
+.derma-footer-collapsed {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.1rem;
+}
+
+section[data-testid="stSidebar"].derma-sidebar-is-collapsed .derma-footer-expanded {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"].derma-sidebar-is-collapsed .derma-footer-collapsed {
+    display: flex !important;
 }
 
 section[data-testid="stSidebar"] p,
@@ -1487,6 +1557,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
 }
 </style>"""
     st.markdown(css, unsafe_allow_html=True)
+    st.markdown(f"<style>{GLOSSY_CARDS_CSS}</style>", unsafe_allow_html=True)
 
 
 def render_brand_logo(compact: bool = False) -> None:

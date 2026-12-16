@@ -11,6 +11,7 @@ from frontend.components import (
     format_attribute_name,
     format_product_price,
     get_api_client,
+    get_image_data_uri,
     handle_api_error,
     render_auth_gate,
     render_circular_score_rings,
@@ -23,6 +24,7 @@ from frontend.components import (
     render_scin_bar_chart,
     render_skeleton_dashboard,
 )
+from frontend.falling_text import render_falling_welcome_banner
 from utils.currency import format_budget_label
 
 
@@ -56,11 +58,11 @@ def render_dashboard_page() -> None:
         st.toast(flash_msg)
 
     greeting = f"Welcome back, {user.get('full_name') or user.get('username')}"
-    render_page_header(
-        "Your Skin Ritual",
-        greeting,
-        "Your personalized skin attribute overview, allergy-safe formulations, and daily AM/PM plan.",
-        image_filename="hero_model.jpg",
+    render_falling_welcome_banner(
+        eyebrow="YOUR SKIN RITUAL",
+        title=greeting,
+        subtitle="Your personalized skin attribute overview, allergy-safe formulations, and daily AM/PM plan.",
+        image_uri=get_image_data_uri("hero_model.jpg"),
     )
     render_cosmetic_disclaimer()
 

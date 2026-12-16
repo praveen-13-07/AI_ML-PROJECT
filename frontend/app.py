@@ -14,12 +14,14 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from frontend.api_client import APIError, DermaAPIClient  # noqa: E402
+from frontend.branched_menu import render_branched_menu_nav, resolve_active_key  # noqa: E402
 from frontend.components import (  # noqa: E402
     clear_auth_session,
     inject_public_layout_css,
     inject_theme_css,
     render_brand_logo,
 )
+from frontend.glossy_cards import install_glossy_card_hover  # noqa: E402
 from frontend.views.ai_chatbot import render_ai_chatbot_page  # noqa: E402
 from frontend.views.analysis_results import render_analysis_results_page  # noqa: E402
 from frontend.views.auth import render_login_page, render_signup_page  # noqa: E402
@@ -43,6 +45,7 @@ def _init_session_state() -> None:
     st.session_state.setdefault("auth_mode", "login")
     st.session_state.setdefault("page_refs", {})
     st.session_state.setdefault("public_page_refs", {})
+    st.session_state.setdefault("sidebar_collapsed", False)
     st.session_state["_multipage_router"] = True
 
 
@@ -99,27 +102,71 @@ def _sync_auth_cookie() -> None:
     )
 
 
-def _render_sidebar_auth() -> None:
-    """Render the signed-in sidebar account badge cleanly without inline auth forms."""
-    with st.sidebar:
-        user = st.session_state.get("auth_user")
-        token = st.session_state.get("auth_token")
-        if not (token and user):
-            return
+def _render_sidebar_footer() -> None:
+    """Render both expanded and collapsed bottom branding + profile sections controlled purely via CSS."""
+    user = st.session_state.get("auth_user")
+    token = st.session_state.get("auth_token")
 
-        st.divider()
+    expanded_brand = (
+        '<div class="derma-brand-wrap">'
+        '<div class="derma-brand-mark" aria-hidden="true">'
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M12 3C12 3 17.5 9.4 17.5 13.8C17.5 16.9 15.0 19.5 12 19.5C9.0 19.5 6.5 16.9 6.5 13.8C6.5 9.4 12 3 12 3Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="12" cy="14" r="1.5" fill="#D6B75C"/>'
+        '</svg>'
+        '</div>'
+        '<div>'
+        '<div class="derma-brand-wordmark" style="font-size:1.35rem;">dermaAI</div>'
+        '<div class="derma-brand-sub">Skin Intelligence</div>'
+        '</div>'
+        '</div>'
+    )
+    compact_brand = (
+        '<div class="derma-brand-mark" title="dermaAI · Skin Intelligence" aria-label="dermaAI">'
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M12 3C12 3 17.5 9.4 17.5 13.8C17.5 16.9 15.0 19.5 12 19.5C9.0 19.5 6.5 16.9 6.5 13.8C6.5 9.4 12 3 12 3Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="12" cy="14" r="1.5" fill="#D6B75C"/>'
+        '</svg>'
+        '</div>'
+    )
+
+    expanded_profile = ""
+    compact_avatar = ""
+    if token and user:
         raw_name = user.get("full_name") or user.get("username") or "Member"
         display_name = html.escape(raw_name)
         username = html.escape(user.get("username") or "")
         initials = html.escape(_user_initials(raw_name))
-        st.html(
-            f'<div class="derma-user-pill">'
+        safe_title = html.escape(f"{raw_name} (@{username})")
+        expanded_profile = (
+            f'<div class="derma-user-pill" style="margin-top:0.35rem;padding:0.5rem 0.65rem;">'
             f'<div class="derma-user-avatar">{initials}</div>'
             f'<div style="min-width:0;">'
-            f'<div style="font-size:0.9rem;font-weight:700;color:#150604;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{display_name}</div>'
-            f'<div style="font-size:0.76rem;color:#6C5850;">@{username}</div>'
+            f'<div style="font-size:0.86rem;font-weight:700;color:#150604;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{display_name}</div>'
+            f'<div style="font-size:0.74rem;color:#6C5850;">@{username}</div>'
             f'</div></div>'
         )
+        compact_avatar = f'<div class="derma-user-avatar" title="{safe_title}">{initials}</div>'
+
+    st.html(
+        f'<div class="derma-sidebar-footer-anchor">'
+        f'<div class="derma-footer-expanded">{expanded_brand}{expanded_profile}</div>'
+        f'<div class="derma-footer-collapsed">{compact_brand}{compact_avatar}</div>'
+        f'</div>'
+    )
+
+
+def _render_custom_sidebar(current_url_path: str) -> str | None:
+    """Render the client-side collapsible BranchedMenu sidebar with zero rerun on toggle."""
+    active_key = resolve_active_key(current_url_path)
+    selected_route: str | None = None
+
+    with st.sidebar:
+        st.html('<span class="derma-sidebar-custom-marker derma-sidebar-marker-only" style="display:none;"></span>')
+        selected_route = render_branched_menu_nav(active_key)
+        _render_sidebar_footer()
+
+    return selected_route
 
 
 def _render_authenticated_header_bar(current_url_path: str) -> None:
@@ -205,6 +252,7 @@ def main() -> None:
             st.switch_page(public_pages[0])
         nav.run()
         _sync_auth_cookie()
+        install_glossy_card_hover()
         return
 
     # --- Authenticated DermaAI Studio Navigation (All Existing Features Preserved) ---
@@ -294,19 +342,22 @@ def main() -> None:
         "settings": authenticated_pages["Account"][0],
     }
 
-    with st.sidebar:
-        render_brand_logo(compact=True)
-
-    nav = st.navigation(authenticated_pages)
+    nav = st.navigation(authenticated_pages, position="hidden")
     current_path = getattr(nav, "url_path", "dashboard")
     if st.session_state.pop("_just_authenticated", False) and current_path != "dashboard":
         st.switch_page(authenticated_pages["Discover"][0])
 
-    _render_sidebar_auth()
+    selected_route = _render_custom_sidebar(current_path)
+    if selected_route:
+        target_page = st.session_state["page_refs"].get(selected_route)
+        if target_page is not None and selected_route != resolve_active_key(current_path):
+            st.switch_page(target_page)
+
     _render_authenticated_header_bar(current_path)
     nav.run()
 
     _sync_auth_cookie()
+    install_glossy_card_hover()
 
 
 if __name__ == "__main__":

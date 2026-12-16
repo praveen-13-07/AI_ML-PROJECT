@@ -10,6 +10,7 @@ from frontend.components import (
     inject_scroll_reveal_observer,
     render_public_navbar,
 )
+from frontend.waves_bg import render_waves_background
 
 
 def _navigate_public(target_key: str) -> None:
@@ -318,3 +319,4 @@ def render_landing_page() -> None:
         _scroll_to_about()
 
     inject_scroll_reveal_observer()
+    render_waves_background()
