@@ -14,9 +14,9 @@ from frontend.components import (
     handle_api_error,
     render_auth_gate,
     render_cosmetic_disclaimer,
-    render_page_header,
     render_skeleton_routine,
 )
+from frontend.falling_text import render_falling_welcome_banner
 from utils.currency import extract_item_price_inr, format_inr
 
 
@@ -84,11 +84,12 @@ def _render_routine_column(title: str, steps: list[dict], client) -> None:
 
 def render_skincare_routine_page() -> None:
     """Generate, view, and customize AM and PM skincare routines."""
-    render_page_header(
-        "Rituals & Care",
-        "AM & PM Skincare Routine",
-        "Balanced morning and evening regimens checked for active ingredient compatibility.",
-        image_filename="product_night_treatment.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Rituals & Care",
+        title="AM & PM Skincare Routine",
+        subtitle="Balanced morning and evening regimens checked for active ingredient compatibility.",
+        image_uri=get_image_data_uri("banners/banner_skincare_routine.jpg"),
+        key="derma_banner_skincare_routine",
     )
     render_cosmetic_disclaimer()
 

@@ -255,6 +255,153 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     overflow-x: clip !important;
 }
 
+.stApp {
+    background-image:
+        radial-gradient(58% 46% at 10% 6%, rgba(247, 232, 229, 0.92) 0%, rgba(247, 232, 229, 0) 68%),
+        radial-gradient(54% 44% at 92% 10%, rgba(241, 217, 214, 0.78) 0%, rgba(241, 217, 214, 0) 66%),
+        radial-gradient(48% 40% at 52% 24%, rgba(232, 201, 195, 0.34) 0%, rgba(232, 201, 195, 0) 70%),
+        radial-gradient(60% 52% at 88% 88%, rgba(247, 232, 229, 0.68) 0%, rgba(247, 232, 229, 0) 68%),
+        radial-gradient(52% 46% at 8% 84%, rgba(241, 217, 214, 0.52) 0%, rgba(241, 217, 214, 0) 65%),
+        linear-gradient(155deg, #FBF5F0 0%, #F7E8E5 48%, #FBF5F0 78%, #F1D9D6 100%) !important;
+}
+
+/* Subtle fixed ambient background decorations (strictly behind content, never intercepts input) */
+[data-testid="stElementContainer"]:has(.derma-ambient-bg-layer) {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+}
+.derma-ambient-bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+.derma-ambient-wave {
+    position: absolute;
+    left: -4%;
+    width: 108%;
+    pointer-events: none;
+    opacity: 0.62;
+}
+.derma-ambient-wave-top {
+    top: -14px;
+}
+.derma-ambient-wave-bottom {
+    bottom: -18px;
+}
+.derma-ambient-orb {
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+    filter: blur(48px);
+}
+.derma-ambient-orb-sage {
+    top: 12%;
+    right: -70px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(232, 201, 195, 0.34) 0%, rgba(232, 201, 195, 0) 72%);
+}
+.derma-ambient-orb-blush {
+    bottom: 14%;
+    left: -65px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(241, 217, 214, 0.42) 0%, rgba(241, 217, 214, 0) 72%);
+}
+.derma-ambient-sunlight {
+    position: absolute;
+    top: -120px;
+    left: 22%;
+    width: 58vw;
+    height: 420px;
+    background: radial-gradient(ellipse at center, rgba(255, 250, 246, 0.62) 0%, rgba(251, 245, 240, 0) 70%);
+    pointer-events: none;
+}
+.derma-ambient-leaf {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+}
+.derma-ambient-shadow {
+    position: absolute;
+    pointer-events: none;
+    filter: blur(7px);
+}
+.derma-ambient-shadow-1 {
+    top: -12px;
+    right: -18px;
+    opacity: 0.14;
+}
+.derma-ambient-shadow-2 {
+    bottom: 2%;
+    left: -22px;
+    opacity: 0.11;
+}
+.derma-ambient-petal {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+}
+.derma-ambient-petal-1 {
+    top: 19%;
+    right: 6%;
+    opacity: 0.36;
+    animation: dermaBotanicalDriftA 13s ease-in-out infinite;
+}
+.derma-ambient-petal-2 {
+    top: 62%;
+    left: 3.5%;
+    opacity: 0.28;
+    animation: dermaBotanicalDriftB 15s ease-in-out infinite;
+}
+.derma-ambient-petal-3 {
+    bottom: 16%;
+    right: 9%;
+    opacity: 0.25;
+    animation: dermaBotanicalDriftC 17s ease-in-out infinite;
+}
+.derma-ambient-drop {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+}
+.derma-ambient-drop-1 {
+    top: 34%;
+    right: 2.8%;
+    opacity: 0.5;
+    animation: dermaBotanicalDriftB 14.5s ease-in-out infinite;
+}
+.derma-ambient-drop-2 {
+    bottom: 30%;
+    left: 2.2%;
+    opacity: 0.42;
+    animation: dermaBotanicalDriftA 16.5s ease-in-out infinite;
+}
+.derma-ambient-leaf-1 {
+    top: 16%;
+    right: 2.5%;
+    opacity: 0.085;
+    animation: dermaBotanicalDriftA 14s ease-in-out infinite;
+}
+.derma-ambient-leaf-2 {
+    bottom: 12%;
+    left: 2%;
+    opacity: 0.075;
+    animation: dermaBotanicalDriftB 16s ease-in-out infinite;
+}
+.derma-ambient-leaf-3 {
+    top: 56%;
+    right: 1.5%;
+    opacity: 0.065;
+    animation: dermaBotanicalDriftC 18s ease-in-out infinite;
+}
+
 [data-testid="stMainBlockContainer"],
 [data-testid="stVerticalBlock"],
 [data-testid="stHorizontalBlock"],
@@ -961,13 +1108,33 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     0% { opacity: 0; transform: translateY(10px); }
     100% { opacity: 1; transform: translateY(0); }
 }
+@keyframes dermaNavDropIn {
+    0% { opacity: 0; transform: translateY(-12px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes dermaBadgePop {
+    0% { opacity: 0; transform: translateY(10px) scale(0.94); filter: blur(5px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes dermaBlurRise {
+    0% { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
 @keyframes dermaTextReveal {
-    0% { opacity: 0; transform: translateY(18px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0% { opacity: 0; transform: translateY(14px); filter: blur(5px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes dermaBtnScaleIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.93); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dermaCardPopIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.93); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes dermaHeroSlowZoom {
-    0% { transform: scale(1.09); opacity: 0.85; }
-    100% { transform: scale(1.0); opacity: 1; }
+    0% { transform: scale(1.08); opacity: 0.78; filter: blur(4px); }
+    100% { transform: scale(1.0); opacity: 1; filter: blur(0); }
 }
 @keyframes dermaFloatSerum {
     0%, 100% { transform: translateY(0px); }
@@ -976,6 +1143,18 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
 @keyframes dermaFloatMoisturizer {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(8px); }
+}
+@keyframes dermaBotanicalDriftA {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+    50% { transform: translate3d(8px, -14px, 0) rotate(2deg); }
+}
+@keyframes dermaBotanicalDriftB {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg); }
+    50% { transform: translate3d(-10px, 12px, 0) rotate(5deg); }
+}
+@keyframes dermaBotanicalDriftC {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); }
+    50% { transform: translate3d(6px, 10px, 0) rotate(-8deg); }
 }
 @keyframes dermaScannerBar {
     0% { top: 8%; opacity: 0; }
@@ -1003,6 +1182,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     max-width: none !important;
     align-items: center !important;
     box-shadow: 0 4px 20px rgba(21, 6, 4, 0.04) !important;
+    animation: dermaNavDropIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) [data-testid="stElementContainer"] {
     margin-bottom: 0 !important;
@@ -1060,7 +1240,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     letter-spacing: 0.11em;
     text-transform: uppercase;
     margin-bottom: 1.05rem;
-    animation: dermaTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    animation: dermaBadgePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 .lux-hero-title {
     font-family: 'Cormorant Garamond', Georgia, serif !important;
@@ -1070,7 +1250,19 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     letter-spacing: -0.02em !important;
     color: var(--derma-ink) !important;
     margin: 0 0 1.05rem 0 !important;
-    animation: dermaTextReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.lux-title-line {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+}
+.lux-tl-1 {
+    animation: dermaBlurRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.lux-tl-2 {
+    animation: dermaBlurRise 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.lux-tl-3 {
+    animation: dermaBlurRise 0.84s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 .lux-hero-title em {
     font-style: italic;
@@ -1083,14 +1275,25 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     color: var(--derma-muted) !important;
     max-width: 500px;
     margin: 0 0 1.35rem 0;
-    animation: dermaTextReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    animation: dermaTextReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+/* Hero button entrance & tactile feedback (dimensions/colors/labels unchanged) */
+[data-testid="stColumn"]:has(.lux-hero-eyebrow) [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(1) button {
+    animation: dermaBtnScaleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+}
+[data-testid="stColumn"]:has(.lux-hero-eyebrow) [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2) button {
+    animation: dermaBtnScaleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both;
+}
+[data-testid="stColumn"]:has(.lux-hero-eyebrow) [data-testid="stHorizontalBlock"] button:active,
+[data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) button:active {
+    transform: scale(0.97) translateY(0) !important;
 }
 .lux-hero-trust-row {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
     margin-top: 1.1rem;
-    animation: dermaTextReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+    animation: dermaTextReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
 }
 .lux-trust-pill {
     display: inline-flex;
@@ -1144,7 +1347,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     border-radius: 18px;
     padding: 0.65rem;
     box-shadow: 0 14px 32px rgba(21, 6, 4, 0.14);
-    animation: dermaFloatSerum 5.5s ease-in-out infinite;
+    animation: dermaCardPopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both, dermaFloatSerum 5.5s ease-in-out 1.08s infinite;
     z-index: 3;
 }
 .lux-float-card-moisturizer {
@@ -1162,7 +1365,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     align-items: center;
     gap: 0.65rem;
     box-shadow: 0 14px 32px rgba(21, 6, 4, 0.16);
-    animation: dermaFloatMoisturizer 6.2s ease-in-out infinite;
+    animation: dermaCardPopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both, dermaFloatMoisturizer 6.2s ease-in-out 1.18s infinite;
     z-index: 3;
 }
 .lux-float-thumb {
@@ -1211,7 +1414,40 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     font-weight: 700;
     letter-spacing: 0.04em;
     box-shadow: 0 8px 20px rgba(21, 6, 4, 0.16);
+    animation: dermaBadgePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
     z-index: 3;
+}
+
+/* Subtle floating botanical background silhouettes (decorative, pointer-events: none) */
+.derma-botanical-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.derma-botanical-el {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+}
+.derma-botanical-a {
+    top: 14%;
+    left: -18px;
+    opacity: 0.12;
+    animation: dermaBotanicalDriftA 11s ease-in-out infinite;
+}
+.derma-botanical-b {
+    top: 52%;
+    right: -14px;
+    opacity: 0.11;
+    animation: dermaBotanicalDriftB 13.5s ease-in-out infinite;
+}
+.derma-botanical-c {
+    bottom: 8%;
+    left: 6%;
+    opacity: 0.09;
+    animation: dermaBotanicalDriftC 15s ease-in-out infinite;
 }
 
 /* Scroll-triggered section reveals */
@@ -1540,24 +1776,91 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
 
 @media (prefers-reduced-motion: reduce) {
     .derma-route-animate,
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor),
     .lux-hero-eyebrow,
     .lux-hero-title,
+    .lux-title-line,
     .lux-hero-desc,
     .lux-hero-trust-row,
     .lux-hero-photo,
     .lux-float-card-serum,
     .lux-float-card-moisturizer,
+    .lux-hero-badge-pill,
     .lux-ai-scan-beam,
-    .derma-reveal {
+    .derma-botanical-el,
+    .derma-ambient-leaf,
+    .derma-ambient-petal,
+    .derma-ambient-drop,
+    .derma-reveal,
+    [data-testid="stColumn"]:has(.lux-hero-eyebrow) [data-testid="stHorizontalBlock"] button {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
     }
 }
 </style>"""
     st.markdown(css, unsafe_allow_html=True)
     st.markdown(f"<style>{GLOSSY_CARDS_CSS}</style>", unsafe_allow_html=True)
+
+
+def render_ambient_page_decor() -> None:
+    """Render subtle cream, blush, wave, petal, serum-drop, and botanical shadow accents behind content."""
+    st.html(
+        '<div class="derma-ambient-bg-layer" aria-hidden="true">'
+        '<div class="derma-ambient-sunlight"></div>'
+        '<div class="derma-ambient-orb derma-ambient-orb-sage"></div>'
+        '<div class="derma-ambient-orb derma-ambient-orb-blush"></div>'
+        # Soft flowing blush & cream wave ribbons
+        '<svg class="derma-ambient-wave derma-ambient-wave-top" viewBox="0 0 1440 190" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M0 94C250 32 490 148 780 86C1060 28 1240 112 1440 58V0H0V94Z" fill="rgba(241,217,214,0.48)"/>'
+        '<path d="M0 124C290 62 540 156 850 96C1120 44 1290 120 1440 82" stroke="rgba(232,201,195,0.68)" stroke-width="1.35" fill="none"/>'
+        '</svg>'
+        '<svg class="derma-ambient-wave derma-ambient-wave-bottom" viewBox="0 0 1440 190" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M0 108C270 50 530 152 840 94C1130 40 1290 118 1440 72V190H0V108Z" fill="rgba(247,232,229,0.58)"/>'
+        '<path d="M0 84C310 138 590 40 890 98C1150 146 1310 74 1440 98" stroke="rgba(232,201,195,0.52)" stroke-width="1.2" fill="none"/>'
+        '</svg>'
+        # Soft blurred botanical shadows
+        '<svg class="derma-ambient-shadow derma-ambient-shadow-1" width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M210 10C156 34 114 78 88 134C144 112 188 68 210 10Z" fill="#C9A39B"/>'
+        '<path d="M180 6C142 36 108 66 76 92C116 86 156 58 180 6Z" fill="#D4B2AA"/>'
+        '</svg>'
+        '<svg class="derma-ambient-shadow derma-ambient-shadow-2" width="190" height="190" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M10 210C58 178 104 134 134 78C78 104 34 150 10 210Z" fill="#C9A39B"/>'
+        '</svg>'
+        # Delicate floating flower petals
+        '<svg class="derma-ambient-petal derma-ambient-petal-1" width="46" height="32" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M3 18C9 4 28 1 43 11C38 26 19 31 3 18Z" fill="#E8C9C3"/>'
+        '</svg>'
+        '<svg class="derma-ambient-petal derma-ambient-petal-2" width="38" height="28" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M4 16C11 3 30 2 42 14C34 27 16 29 4 16Z" fill="#F1D9D6"/>'
+        '</svg>'
+        '<svg class="derma-ambient-petal derma-ambient-petal-3" width="32" height="24" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M4 17C12 5 29 3 41 12C35 25 18 29 4 17Z" fill="#E8C9C3"/>'
+        '</svg>'
+        # Minimal transparent serum-drop accents
+        '<svg class="derma-ambient-drop derma-ambient-drop-1" width="28" height="38" viewBox="0 0 28 38" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M14 2C14 2 25 16.5 25 24.5C25 30.85 20.08 36 14 36C7.92 36 3 30.85 3 24.5C3 16.5 14 2 14 2Z" fill="rgba(255,255,255,0.34)" stroke="rgba(232,201,195,0.65)" stroke-width="1.1"/>'
+        '<path d="M9.5 23.5C9.5 20.5 11.2 17.6 13 15.2" stroke="rgba(255,255,255,0.85)" stroke-width="1.4" stroke-linecap="round"/>'
+        '</svg>'
+        '<svg class="derma-ambient-drop derma-ambient-drop-2" width="22" height="30" viewBox="0 0 28 38" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M14 2C14 2 25 16.5 25 24.5C25 30.85 20.08 36 14 36C7.92 36 3 30.85 3 24.5C3 16.5 14 2 14 2Z" fill="rgba(255,255,255,0.28)" stroke="rgba(212,154,147,0.48)" stroke-width="1.05"/>'
+        '<path d="M9.5 23.5C9.5 20.5 11.2 17.6 13 15.2" stroke="rgba(255,255,255,0.78)" stroke-width="1.3" stroke-linecap="round"/>'
+        '</svg>'
+        # Whisper-soft botanical silhouettes
+        '<svg class="derma-ambient-leaf derma-ambient-leaf-1" width="128" height="128" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M22 98C34 62 62 34 98 22C86 58 58 86 22 98Z" fill="#5E8068"/>'
+        '<path d="M22 98L98 22" stroke="#FBF5F0" stroke-width="1.5" stroke-linecap="round"/>'
+        '</svg>'
+        '<svg class="derma-ambient-leaf derma-ambient-leaf-2" width="112" height="112" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M60 18C60 18 92 52 92 75C92 92.7 77.7 107 60 107C42.3 107 28 92.7 28 75C28 52 60 18 60 18Z" fill="#D49A93"/>'
+        '</svg>'
+        '<svg class="derma-ambient-leaf derma-ambient-leaf-3" width="88" height="88" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M18 82C36 48 68 32 104 30C88 64 56 84 18 82Z" fill="#5E8068"/>'
+        '</svg>'
+        '</div>'
+    )
 
 
 def render_brand_logo(compact: bool = False) -> None:

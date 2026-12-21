@@ -17,9 +17,9 @@ from frontend.components import (
     handle_api_error,
     render_auth_gate,
     render_cosmetic_disclaimer,
-    render_page_header,
     render_skeleton_progress_tracker,
 )
+from frontend.falling_text import render_falling_welcome_banner
 
 
 _POSITIVE_ATTRIBUTES = {"textures_flat", "flat"}
@@ -881,11 +881,12 @@ def _render_scan_history_timeline(
 
 def render_progress_tracker_page() -> None:
     """Visualize historical skin attribute progress in a clear, skincare-friendly dashboard."""
-    render_page_header(
-        "Skin Studio",
-        "Progress Tracker",
-        "See how your skin is changing over time in clear, everyday skincare terms.",
-        image_filename="skin_texture_macro.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Skin Studio",
+        title="Progress Tracker",
+        subtitle="See how your skin is changing over time in clear, everyday skincare terms.",
+        image_uri=get_image_data_uri("banners/banner_progress_tracker.jpg"),
+        key="derma_banner_progress_tracker",
     )
     render_cosmetic_disclaimer()
 

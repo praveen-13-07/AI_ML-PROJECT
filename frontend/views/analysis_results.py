@@ -9,6 +9,7 @@ from frontend.components import (
     format_attribute_name,
     format_product_price,
     get_api_client,
+    get_image_data_uri,
     handle_api_error,
     render_ai_care_recommendations,
     render_attribute_sliders_card,
@@ -16,10 +17,10 @@ from frontend.components import (
     render_circular_score_rings,
     render_cosmetic_disclaimer,
     render_interactive_facial_scanner,
-    render_page_header,
     render_product_showcase_card,
     render_skeleton_analysis_report,
 )
+from frontend.falling_text import render_falling_welcome_banner
 
 
 def _switch_to(ref_key: str) -> None:
@@ -30,11 +31,12 @@ def _switch_to(ref_key: str) -> None:
 
 def render_analysis_results_page() -> None:
     """Render the visual Skin Intelligence Report with score rings, facial card, and products."""
-    render_page_header(
-        "Comprehensive Skin Report",
-        "Your Skin Intelligence Report",
-        "Visual breakdown of your observable skin attributes, care priorities, and matched formulas.",
-        image_filename="editorial_cream_model.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Comprehensive Skin Report",
+        title="Your Skin Intelligence Report",
+        subtitle="Visual breakdown of your observable skin attributes, care priorities, and matched formulas.",
+        image_uri=get_image_data_uri("banners/banner_analysis_results.jpg"),
+        key="derma_banner_analysis_results",
     )
     render_cosmetic_disclaimer()
 

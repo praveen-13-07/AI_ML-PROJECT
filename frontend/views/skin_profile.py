@@ -7,12 +7,13 @@ import streamlit as st
 from frontend.api_client import APIError
 from frontend.components import (
     get_api_client,
+    get_image_data_uri,
     handle_api_error,
     render_auth_gate,
     render_cosmetic_disclaimer,
-    render_page_header,
     render_skeleton_profile,
 )
+from frontend.falling_text import render_falling_welcome_banner
 from utils.currency import format_budget_label
 
 
@@ -38,11 +39,12 @@ PRODUCT_CATEGORIES = [
 
 def render_skin_profile_page() -> None:
     """Collect skin questionnaire answers, allergies, sensitivities, and budget preferences."""
-    render_page_header(
-        "Rituals & Care",
-        "Skin Profile & Preferences",
-        "Tailor your skin questionnaire, declared allergens, and daily budget preferences.",
-        image_filename="editorial_cream_model.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Rituals & Care",
+        title="Skin Profile & Preferences",
+        subtitle="Tailor your skin questionnaire, declared allergens, and daily budget preferences.",
+        image_uri=get_image_data_uri("banners/banner_skin_profile.jpg"),
+        key="derma_banner_skin_profile",
     )
     render_cosmetic_disclaimer()
 

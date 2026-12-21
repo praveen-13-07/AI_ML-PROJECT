@@ -707,9 +707,10 @@ def render_falling_welcome_banner(
     title: str,
     subtitle: str,
     image_uri: str,
+    key: str = "derma_dashboard_welcome_banner",
     **overrides: Any,
 ) -> None:
-    """Render the dashboard welcome banner with React Bits FallingText physics on all 3 text elements."""
+    """Render a page header banner with React Bits FallingText physics on all 3 text elements."""
     config = {**DEFAULT_FALLING_TEXT_CONFIG, **overrides}
     payload = {
         "eyebrow": eyebrow,
@@ -720,7 +721,7 @@ def render_falling_welcome_banner(
     }
     _FALLING_BANNER_COMPONENT(
         data=payload,
-        key="derma_dashboard_welcome_banner",
+        key=key,
         width="stretch",
         height="content",
     )

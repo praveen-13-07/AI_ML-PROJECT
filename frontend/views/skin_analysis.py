@@ -20,10 +20,10 @@ from frontend.components import (
     render_auth_gate,
     render_cosmetic_disclaimer,
     render_interactive_facial_scanner,
-    render_page_header,
     render_scin_bar_chart,
     render_skeleton_analysis_report,
 )
+from frontend.falling_text import render_falling_welcome_banner
 
 
 def _detect_face_box_normalized(raw_bytes: bytes) -> tuple[float, float, float, float] | None:
@@ -73,11 +73,12 @@ def _encode_session_thumbnail(raw_bytes: bytes, max_width: int = 520) -> str:
 
 def render_skin_analysis_page() -> None:
     """Allow authenticated users to upload a facial image and run skin attribute analysis."""
-    render_page_header(
-        "Skin Studio",
-        "Facial Skin Analysis",
-        "Evaluate five observable surface texture and tone attributes from natural daylight photography.",
-        image_filename="skin_texture_macro.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Skin Studio",
+        title="Facial Skin Analysis",
+        subtitle="Evaluate five observable surface texture and tone attributes from natural daylight photography.",
+        image_uri=get_image_data_uri("banners/banner_skin_analysis.jpg"),
+        key="derma_banner_skin_analysis",
     )
     render_cosmetic_disclaimer()
 

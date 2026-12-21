@@ -9,23 +9,25 @@ from frontend.components import (
     clean_user_facing_text,
     format_product_price,
     get_api_client,
+    get_image_data_uri,
     handle_api_error,
     render_auth_gate,
     render_cosmetic_disclaimer,
-    render_page_header,
     render_product_showcase_card,
     render_skeleton_product_cards,
 )
+from frontend.falling_text import render_falling_welcome_banner
 from utils.currency import format_budget_label, format_inr
 
 
 def render_recommendations_page() -> None:
     """Generate and inspect personalized recommendations matched to skin attributes, allergies, and INR budget."""
-    render_page_header(
-        "Rituals & Care",
-        "Recommended Products",
-        "Authentic Indian & dermatologist-trusted skincare matched to your skin profile, allergies, and INR budget.",
-        image_filename="product_serum.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Rituals & Care",
+        title="Recommended Products",
+        subtitle="Authentic Indian & dermatologist-trusted skincare matched to your skin profile, allergies, and INR budget.",
+        image_uri=get_image_data_uri("banners/banner_recommendations.jpg"),
+        key="derma_banner_recommendations",
     )
     render_cosmetic_disclaimer()
 

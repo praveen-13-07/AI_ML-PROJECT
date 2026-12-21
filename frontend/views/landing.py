@@ -10,6 +10,7 @@ from frontend.components import (
     inject_scroll_reveal_observer,
     render_public_navbar,
 )
+from frontend.skincare_carousel import render_skincare_carousel
 from frontend.waves_bg import render_waves_background
 
 
@@ -59,7 +60,11 @@ def _render_hero_section() -> None:
             st.html(
                 '<div class="derma-route-animate" style="padding:0.4rem 0.2rem;">'
                 '<span class="lux-hero-eyebrow">Botanical &amp; AI Skin Intelligence</span>'
-                '<h1 class="lux-hero-title">Experience the <em>Purest Form</em> of Skin Intelligence</h1>'
+                '<h1 class="lux-hero-title">'
+                '<span class="lux-title-line lux-tl-1">Experience the</span> '
+                '<em class="lux-title-line lux-tl-2">Purest Form</em> '
+                '<span class="lux-title-line lux-tl-3">of Skin Intelligence</span>'
+                '</h1>'
                 '<p class="lux-hero-desc">'
                 'Discover your skin, understand your needs and experience personalized skincare powered by AI.'
                 '</p>'
@@ -307,13 +312,33 @@ def _render_personalized_recommendations_section() -> None:
     )
 
 
+def _render_floating_botanicals() -> None:
+    """Render ultra-subtle floating botanical silhouettes behind homepage content."""
+    st.html(
+        '<div class="derma-botanical-layer" aria-hidden="true">'
+        '<svg class="derma-botanical-el derma-botanical-a" width="140" height="140" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M22 98C34 62 62 34 98 22C86 58 58 86 22 98Z" fill="#5E8068"/>'
+        '<path d="M22 98L98 22" stroke="#FAF7F2" stroke-width="1.6" stroke-linecap="round"/>'
+        '</svg>'
+        '<svg class="derma-botanical-el derma-botanical-b" width="118" height="118" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M60 16C60 16 94 52 94 76C94 94.8 78.8 110 60 110C41.2 110 26 94.8 26 76C26 52 60 16 60 16Z" fill="#D49A93"/>'
+        '</svg>'
+        '<svg class="derma-botanical-el derma-botanical-c" width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M18 82C36 48 68 32 104 30C88 64 56 84 18 82Z" fill="#5E8068"/>'
+        '</svg>'
+        '</div>'
+    )
+
+
 def render_landing_page() -> None:
     """Render the complete public, animated luxury skincare landing page."""
     render_public_navbar(active_page="home")
     _render_hero_section()
+    render_skincare_carousel()
     _render_about_section()
     _render_ai_analysis_intro()
     _render_personalized_recommendations_section()
+    _render_floating_botanicals()
 
     if st.session_state.pop("_scroll_to_about", False):
         _scroll_to_about()

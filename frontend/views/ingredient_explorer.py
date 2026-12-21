@@ -8,12 +8,13 @@ from frontend.api_client import APIError
 from frontend.components import (
     format_attribute_name,
     get_api_client,
+    get_image_data_uri,
     handle_api_error,
     render_auth_gate,
     render_cosmetic_disclaimer,
-    render_page_header,
     render_skeleton_product_cards,
 )
+from frontend.falling_text import render_falling_welcome_banner
 
 
 CONCERN_OPTIONS = {
@@ -28,11 +29,12 @@ CONCERN_OPTIONS = {
 
 def render_ingredient_explorer_page() -> None:
     """Search and explore curated skincare ingredients, benefits, and combination cautions."""
-    render_page_header(
-        "Rituals & Care",
-        "Ingredient Explorer",
-        "Explore active and barrier-supporting ingredients, usage notes, and pairing guidance.",
-        image_filename="product_moisturizer.jpg",
+    render_falling_welcome_banner(
+        eyebrow="Rituals & Care",
+        title="Ingredient Explorer",
+        subtitle="Explore active and barrier-supporting ingredients, usage notes, and pairing guidance.",
+        image_uri=get_image_data_uri("banners/banner_ingredient_explorer.jpg"),
+        key="derma_banner_ingredient_explorer",
     )
     render_cosmetic_disclaimer()
 

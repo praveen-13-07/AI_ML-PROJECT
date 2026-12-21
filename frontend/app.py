@@ -19,9 +19,11 @@ from frontend.components import (  # noqa: E402
     clear_auth_session,
     inject_public_layout_css,
     inject_theme_css,
+    render_ambient_page_decor,
     render_brand_logo,
 )
 from frontend.glossy_cards import install_glossy_card_hover  # noqa: E402
+from frontend.light_tunnel_bg import render_light_tunnel_background  # noqa: E402
 from frontend.views.ai_chatbot import render_ai_chatbot_page  # noqa: E402
 from frontend.views.analysis_results import render_analysis_results_page  # noqa: E402
 from frontend.views.auth import render_login_page, render_signup_page  # noqa: E402
@@ -252,6 +254,8 @@ def main() -> None:
             st.switch_page(public_pages[0])
         nav.run()
         _sync_auth_cookie()
+        if nav != public_pages[0] and current_path not in ("", "home"):
+            render_light_tunnel_background()
         install_glossy_card_hover()
         return
 
@@ -357,6 +361,8 @@ def main() -> None:
     nav.run()
 
     _sync_auth_cookie()
+    render_ambient_page_decor()
+    render_light_tunnel_background()
     install_glossy_card_hover()
 
 
