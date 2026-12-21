@@ -14,7 +14,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from frontend.api_client import APIError, DermaAPIClient  # noqa: E402
-from frontend.branched_menu import render_branched_menu_nav, resolve_active_key  # noqa: E402
+from frontend.top_nav import LOGOUT_ACTION, render_authenticated_top_nav  # noqa: E402
+from frontend.branched_menu import resolve_active_key  # noqa: E402
 from frontend.components import (  # noqa: E402
     clear_auth_session,
     inject_public_layout_css,
@@ -205,6 +206,37 @@ def _render_authenticated_header_bar(current_url_path: str) -> None:
                 st.rerun()
 
 
+def _render_authenticated_profile_popover() -> None:
+    """Render the existing circular profile popover pinned in the top-right slot of the horizontal nav bar."""
+    user = st.session_state.get("auth_user") or {}
+    raw_name = user.get("full_name") or user.get("username") or "Member"
+    initials = _user_initials(raw_name)
+    safe_name = html.escape(raw_name)
+    safe_username = html.escape(user.get("username") or "")
+    safe_email = html.escape(user.get("email") or "")
+
+    st.html('<span class="derma-avatar-popover-anchor" style="display:none;"></span>')
+    with st.popover(initials, help=raw_name, key="header_profile_popover"):
+        st.html(
+            f'<div style="padding:0.15rem 0 0.45rem 0;border-bottom:1px solid #EADDD6;margin-bottom:0.45rem;">'
+            f'<div style="font-size:0.94rem;font-weight:700;color:#150604;">{safe_name}</div>'
+            f'<div style="font-size:0.78rem;color:#655B57;">@{safe_username}'
+            f'{f" · {safe_email}" if safe_email else ""}</div>'
+            f'</div>'
+        )
+        if st.button("User Profile", key="header_menu_profile", use_container_width=True):
+            prof_ref = st.session_state.get("page_refs", {}).get("skin_profile")
+            if prof_ref is not None:
+                st.switch_page(prof_ref)
+        if st.button("Settings & Privacy", key="header_menu_settings", use_container_width=True):
+            settings_ref = st.session_state.get("page_refs", {}).get("settings")
+            if settings_ref is not None:
+                st.switch_page(settings_ref)
+        if st.button("Logout", key="header_menu_logout", type="primary", use_container_width=True):
+            clear_auth_session()
+            st.rerun()
+
+
 def main() -> None:
     """Configure page styling and enforce strict authentication-based routing."""
     st.set_page_config(
@@ -351,13 +383,16 @@ def main() -> None:
     if st.session_state.pop("_just_authenticated", False) and current_path != "dashboard":
         st.switch_page(authenticated_pages["Discover"][0])
 
-    selected_route = _render_custom_sidebar(current_path)
-    if selected_route:
+    selected_route = render_authenticated_top_nav(current_path)
+    if selected_route == LOGOUT_ACTION:
+        clear_auth_session()
+        st.rerun()
+    elif selected_route:
         target_page = st.session_state["page_refs"].get(selected_route)
         if target_page is not None and selected_route != resolve_active_key(current_path):
             st.switch_page(target_page)
 
-    _render_authenticated_header_bar(current_path)
+    _render_authenticated_profile_popover()
     nav.run()
 
     _sync_auth_cookie()
