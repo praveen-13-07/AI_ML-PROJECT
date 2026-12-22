@@ -228,7 +228,7 @@ def get_product_image_filename(category: str) -> str:
 def inject_theme_css() -> None:
     """Apply DermaAI's luxury skincare analytics theme, FaceTheory report styling, and skeleton shimmer."""
     css = """<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
     --derma-ivory: #FAF7F2;
@@ -482,18 +482,20 @@ header[data-testid="stHeader"] svg {
 }
 
 .stApp h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif !important;
-    font-size: 1.85rem !important;
-    font-weight: 700 !important;
+    font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 1.78rem !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.02em !important;
     line-height: 1.15 !important;
     color: var(--derma-ink) !important;
 }
 
 .stApp h3 {
+    font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif !important;
     font-size: 1.32rem !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.01em !important;
-    line-height: 1.25 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.24 !important;
     color: var(--derma-ink) !important;
 }
 
@@ -973,7 +975,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
 .nue-product-float-cat { position: absolute; top: 0.7rem; left: 0.7rem; background: rgba(250, 247, 242, 0.96); color: var(--derma-brown); border: 1px solid var(--derma-border); border-radius: 999px; padding: 0.22rem 0.65rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .nue-product-float-price { position: absolute; top: 0.7rem; right: 0.7rem; background: var(--derma-gold); color: var(--derma-ink); border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 700; }
 .nue-product-body { padding: 0.95rem 1.1rem 1.05rem 1.1rem; }
-.nue-product-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.24rem; font-weight: 700; color: var(--derma-ink); line-height: 1.2; margin: 0 0 0.25rem 0; word-break: break-word; }
+.nue-product-title { font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.012em; color: var(--derma-ink); line-height: 1.22; margin: 0 0 0.25rem 0; word-break: break-word; }
 .nue-product-meta { font-size: 0.78rem; color: var(--derma-terracotta); font-weight: 600; margin-bottom: 0.45rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .nue-product-rating { color: #6E5410; background: #FBF6E6; border: 1px solid #EBD794; border-radius: 999px; padding: 0.08rem 0.48rem; font-size: 0.72rem; font-weight: 700; }
 .nue-product-rationale { font-size: 0.84rem; color: var(--derma-ink); line-height: 1.45; margin-bottom: 0.55rem; }
@@ -984,15 +986,15 @@ button[data-testid="stBaseButton-secondary"]:hover {
 
 .derma-page-header { padding-bottom: 0.65rem; margin-bottom: 0.45rem; border-bottom: 1px solid var(--derma-border); }
 .derma-eyebrow { display: inline-block; color: var(--derma-terracotta); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.22rem; }
-.derma-page-title { margin: 0 0 0.22rem 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.2rem; font-weight: 700; color: var(--derma-ink); letter-spacing: -0.015em; line-height: 1.12; }
-.derma-page-sub { margin: 0; font-size: 0.96rem; color: var(--derma-muted); line-height: 1.45; }
+.derma-page-title { margin: 0 0 0.22rem 0; font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 2.35rem; font-weight: 400; color: #1C1612; letter-spacing: -0.025em; line-height: 1.08; }
+.derma-page-sub { margin: 0; font-size: 0.94rem; color: #564840; line-height: 1.54; }
 .derma-disclaimer { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-left: 3px solid var(--derma-gold); border-radius: 12px; padding: 0.55rem 0.95rem; color: var(--derma-muted); font-size: 0.84rem; line-height: 1.45; width: 100%; box-sizing: border-box; }
 .derma-disclaimer strong { color: var(--derma-ink); }
 .derma-notice-card { background-color: var(--derma-white); border: 1px solid var(--derma-beige); border-left: 3px solid var(--derma-terracotta); border-radius: 16px; padding: 1rem 1.2rem; color: var(--derma-ink); font-size: 0.94rem; line-height: 1.5; width: 100%; box-sizing: border-box; }
 
 .derma-metric { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-top: 3px solid var(--derma-terracotta); border-radius: 18px; padding: 1.05rem 1.2rem; box-shadow: 0 4px 16px rgba(102, 37, 23, 0.04); min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: 100%; min-width: 0; }
-.derma-metric-label { font-size: 0.74rem; font-weight: 700; color: var(--derma-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.derma-metric-value { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.72rem; font-weight: 700; color: var(--derma-ink); margin: 0.18rem 0; line-height: 1.14; word-break: break-word; }
+.derma-metric-label { font-size: 0.72rem; font-weight: 600; color: var(--derma-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.derma-metric-value { font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 1.78rem; font-weight: 400; letter-spacing: -0.02em; color: #1C1612; margin: 0.22rem 0; line-height: 1.14; word-break: break-word; }
 .derma-metric-helper { font-size: 0.82rem; color: var(--derma-muted); }
 
 /* Global top-right application header bar */

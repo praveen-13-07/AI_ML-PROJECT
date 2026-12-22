@@ -5,6 +5,7 @@ import html
 import streamlit as st
 import streamlit.components.v1 as components
 
+from frontend.circular_gallery import render_circular_gallery
 from frontend.components import (
     get_image_data_uri,
     inject_scroll_reveal_observer,
@@ -249,6 +250,24 @@ def _render_personalized_recommendations_section() -> None:
             "image": "product_night_treatment.jpg",
             "pill_cls": "derma-pill-tag",
         },
+        {
+            "category": "Sunscreen",
+            "title": "Mineral Cloud SPF 50 Fluid",
+            "subtitle": "Daily UV Barrier Shield",
+            "desc": "Sheer, non-chalky broad-spectrum protection with mineral zinc oxide and soothing glycerin.",
+            "tags": ["Zinc Oxide", "Glycerin"],
+            "image": "product_sunscreen.jpg",
+            "pill_cls": "derma-pill-sage",
+        },
+        {
+            "category": "Essence",
+            "title": "Hydro-Calm Barrier Essence",
+            "subtitle": "Replenishing Prep & Mist",
+            "desc": "Weightless humectant hydration that preps cleansed skin with hyaluronic acid and panthenol.",
+            "tags": ["Hyaluronic Acid", "Panthenol"],
+            "image": "carousel/carousel_07_product_photography.jpg",
+            "pill_cls": "derma-pill-accent",
+        },
     ]
 
     st.html(
@@ -263,8 +282,23 @@ def _render_personalized_recommendations_section() -> None:
         '</div>'
     )
 
+    gallery_items: list[dict[str, object]] = [
+        {
+            "image": get_image_data_uri(item["image"]),
+            "text": item["title"],
+            "category": item["category"],
+            "subtitle": item["subtitle"],
+            "description": item["desc"],
+            "tags": item["tags"],
+            "alt": f"{item['title']} — {item['category']}: {item['subtitle']}",
+        }
+        for item in curated_cards
+    ]
+    render_circular_gallery(gallery_items, key="derma_homepage_recommendations_gallery")
+
+    st.html('<div style="height:1.15rem;"></div>')
     cards_html: list[str] = []
-    for item in curated_cards:
+    for item in curated_cards[:4]:
         img_uri = get_image_data_uri(item["image"])
         tags_html = "".join(
             f'<span class="{item["pill_cls"]}">{html.escape(tag)}</span>'

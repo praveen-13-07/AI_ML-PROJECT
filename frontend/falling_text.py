@@ -26,7 +26,69 @@ DEFAULT_FALLING_TEXT_CONFIG: dict[str, Any] = {
     "wireframes": False,
 }
 
+# Per-page photograph-matched editorial banner palettes (seamless feathered full-banner design)
+PAGE_BANNER_THEMES: dict[str, dict[str, str]] = {
+    "derma_dashboard_welcome_banner": {
+        "bg": "#E6DCCE",
+        "border": "#D8CBB8",
+        "accent": "#6E4F3E",
+        "imgPos": "center 24%",
+    },
+    "derma_banner_ai_chatbot": {
+        "bg": "#E7DDD0",
+        "border": "#D8CBBA",
+        "accent": "#58705C",
+        "imgPos": "58% 48%",
+    },
+    "derma_banner_skin_analysis": {
+        "bg": "#ECDDD1",
+        "border": "#DECBC0",
+        "accent": "#8F5847",
+        "imgPos": "center 40%",
+    },
+    "derma_banner_analysis_results": {
+        "bg": "#EAE3D7",
+        "border": "#DBD1C2",
+        "accent": "#765E4B",
+        "imgPos": "58% 24%",
+    },
+    "derma_banner_progress_tracker": {
+        "bg": "#E8D8CC",
+        "border": "#DAC5B6",
+        "accent": "#885345",
+        "imgPos": "46% 42%",
+    },
+    "derma_banner_skin_profile": {
+        "bg": "#EDE0DA",
+        "border": "#DFCEC7",
+        "accent": "#945658",
+        "imgPos": "48% 30%",
+    },
+    "derma_banner_recommendations": {
+        "bg": "#E4E5DD",
+        "border": "#D1D4C7",
+        "accent": "#4D6B56",
+        "imgPos": "center 30%",
+    },
+    "derma_banner_skincare_routine": {
+        "bg": "#ECDCD8",
+        "border": "#DFC9C3",
+        "accent": "#974B4E",
+        "imgPos": "52% 46%",
+    },
+    "derma_banner_ingredient_explorer": {
+        "bg": "#E3E8DC",
+        "border": "#CED6C4",
+        "accent": "#46684C",
+        "imgPos": "center 48%",
+    },
+}
+
+_DEFAULT_BANNER_THEME = PAGE_BANNER_THEMES["derma_dashboard_welcome_banner"]
+
 _FALLING_BANNER_HTML = """<div class="nue-page-banner">
+  <img class="nue-page-banner-img" alt="" />
+  <div class="nue-page-banner-scrim" aria-hidden="true"></div>
   <div class="nue-page-banner-copy" data-falling-stage>
     <div class="falling-text falling-text--banner derma-eyebrow" data-ft-block="eyebrow" data-trigger="hover">
       <div class="falling-text__text"></div>
@@ -38,7 +100,6 @@ _FALLING_BANNER_HTML = """<div class="nue-page-banner">
       <div class="falling-text__text"></div>
     </div>
   </div>
-  <img class="nue-page-banner-img" alt="" />
 </div>"""
 
 _FALLING_BANNER_CSS = """
@@ -49,32 +110,58 @@ _FALLING_BANNER_CSS = """
 }
 
 .nue-page-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 1.15rem;
+  position: relative;
+  display: flex;
   align-items: center;
-  background-color: #FFFFFF;
-  border: 1px solid #E5D9C8;
+  min-height: clamp(292px, 21vw, 320px);
+  background: radial-gradient(75% 120% at 14% 18%, color-mix(in srgb, var(--ft-bg, #E6DCCE) 88%, #FFFFFF) 0%, var(--ft-bg, #E6DCCE) 62%, color-mix(in srgb, var(--ft-bg, #E6DCCE) 96%, #000000) 100%);
+  border: 1px solid var(--ft-border, #D8CBB8);
   border-radius: 22px;
   overflow: hidden;
-  margin-bottom: 0.35rem;
-  box-shadow: 0 6px 22px rgba(102, 37, 23, 0.04);
+  margin-bottom: 0.45rem;
+  box-shadow: 0 10px 30px rgba(84, 58, 42, 0.055);
   width: 100%;
   box-sizing: border-box;
 }
 
-@media (max-width: 800px) {
-  .nue-page-banner {
-    grid-template-columns: 1fr;
-  }
+/* Seamless feathered editorial photograph filling right banner area into matched tone */
+.nue-page-banner-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(52%, 740px);
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--ft-img-pos, center 24%);
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.8) 30%, #000 46%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.8) 30%, #000 46%, #000 100%);
+}
+
+.nue-page-banner-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ft-bg, #E6DCCE) 100%, transparent) 0%,
+    color-mix(in srgb, var(--ft-bg, #E6DCCE) 96%, transparent) 44%,
+    color-mix(in srgb, var(--ft-bg, #E6DCCE) 64%, transparent) 54%,
+    color-mix(in srgb, var(--ft-bg, #E6DCCE) 16%, transparent) 64%,
+    transparent 74%
+  );
 }
 
 .nue-page-banner-copy {
   position: relative;
-  padding: 1.25rem 1.65rem;
+  z-index: 2;
+  padding: 2.5rem 2.75rem;
   min-width: 0;
-  height: 100%;
-  min-height: 158px;
+  width: min(64%, 720px);
+  min-height: clamp(292px, 21vw, 320px);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -82,45 +169,66 @@ _FALLING_BANNER_CSS = """
   overflow: hidden;
 }
 
-.nue-page-banner-img {
-  width: 100%;
-  min-height: 158px;
-  height: 100%;
-  align-self: stretch;
-  object-fit: cover;
-  object-position: center 24%;
-  display: block;
-}
-
-/* Preserved original DermaAI typography */
+/* Refined editorial serif & crisp sans typography matching reference */
 .derma-eyebrow {
-  color: #B84C4C;
+  color: var(--ft-accent, #6E4F3E);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   line-height: 1.35;
-  margin: 0 0 0.22rem 0;
+  margin: 0 0 0.45rem 0;
+  opacity: 0.92;
 }
 
 .derma-page-title {
-  margin: 0 0 0.22rem 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: #150604;
-  letter-spacing: -0.015em;
-  line-height: 1.12;
+  margin: 0 0 0.5rem 0;
+  font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.15rem, 3.25vw, 2.85rem);
+  font-weight: 400;
+  color: #1C1612;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
 }
 
 .derma-page-sub {
   margin: 0;
+  max-width: 520px;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.93rem;
   font-weight: 400;
-  color: #6C5850;
-  line-height: 1.45;
+  color: #564840;
+  line-height: 1.56;
+}
+
+@media (max-width: 800px) {
+  .nue-page-banner {
+    min-height: 228px;
+  }
+  .nue-page-banner-img {
+    width: 100%;
+    opacity: 0.52;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.65) 55%, #000 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.65) 55%, #000 100%);
+  }
+  .nue-page-banner-scrim {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ft-bg, #E6DCCE) 92%, transparent) 0%,
+      color-mix(in srgb, var(--ft-bg, #E6DCCE) 76%, transparent) 62%,
+      color-mix(in srgb, var(--ft-bg, #E6DCCE) 42%, transparent) 100%
+    );
+  }
+  .nue-page-banner-copy {
+    width: 100%;
+    max-width: 100%;
+    min-height: 228px;
+    padding: 1.75rem 1.45rem;
+  }
+  .derma-page-title {
+    font-size: clamp(1.85rem, 6vw, 2.25rem);
+  }
 }
 
 /* React Bits FallingText CSS (adapted cleanly for left-aligned banner blocks) */
@@ -218,8 +326,16 @@ const instanceStore = new WeakMap();
 export default function(component) {
   const { data, parentElement } = component;
   const stage = parentElement.querySelector('[data-falling-stage]');
+  const banner = parentElement.querySelector('.nue-page-banner');
   const img = parentElement.querySelector('.nue-page-banner-img');
   if (!stage || !img || !data) return;
+
+  if (banner && data.theme) {
+    if (data.theme.bg) banner.style.setProperty('--ft-bg', data.theme.bg);
+    if (data.theme.border) banner.style.setProperty('--ft-border', data.theme.border);
+    if (data.theme.accent) banner.style.setProperty('--ft-accent', data.theme.accent);
+    if (data.theme.imgPos) banner.style.setProperty('--ft-img-pos', data.theme.imgPos);
+  }
 
   const eyebrowEl = stage.querySelector('[data-ft-block="eyebrow"]');
   const titleEl = stage.querySelector('[data-ft-block="title"]');
@@ -712,12 +828,14 @@ def render_falling_welcome_banner(
 ) -> None:
     """Render a page header banner with React Bits FallingText physics on all 3 text elements."""
     config = {**DEFAULT_FALLING_TEXT_CONFIG, **overrides}
+    theme = PAGE_BANNER_THEMES.get(key, _DEFAULT_BANNER_THEME)
     payload = {
         "eyebrow": eyebrow,
         "title": title,
         "subtitle": subtitle,
         "imageUri": image_uri,
         "config": config,
+        "theme": theme,
     }
     _FALLING_BANNER_COMPONENT(
         data=payload,
