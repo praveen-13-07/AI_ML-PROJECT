@@ -200,7 +200,9 @@ def test_real_scin_image_inference_persistence_history_and_deletion(isolated_cli
     test_df = pd.read_csv(proc_dir / "test.csv")
     face_rows = test_df[test_df["detected_faces_count"] >= 1]
     assert not face_rows.empty
-    sample_path = Path(str(face_rows.iloc[0]["raw_path"]))
+    sample_path = PROJECT_ROOT / "ml" / "data" / "raw" / "scin" / str(
+        face_rows.iloc[0]["relative_raw_path"]
+    )
 
     with sample_path.open("rb") as f:
         img_bytes = f.read()

@@ -1,7 +1,7 @@
 """FastAPI application for DermaAI (Phase 4).
 
 Connects:
-- SQLite database initialization and health checks
+- Database initialization and health checks (SQLite local / PostgreSQL production)
 - Trained Phase 3 PyTorch predictor (`ml/inference/predictor.py`)
 - Authentication, Profile, Skin Analysis, and Recommendation API routes
 - Global error handling for invalid images and database failures
@@ -48,6 +48,7 @@ def _load_predictor(saved_models_dir: Path) -> tuple[SkinAnalyzerPredictor | Non
 def create_app(saved_models_dir: Path | None = None) -> FastAPI:
     """Create and configure the DermaAI FastAPI application."""
     settings = get_settings()
+    settings.validate_production_security()
     models_dir = saved_models_dir or (PROJECT_ROOT / "ml" / "saved_models")
 
     @asynccontextmanager
@@ -94,12 +95,7 @@ def create_app(saved_models_dir: Path | None = None) -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:8501",
-            "http://127.0.0.1:8501",
-            "http://localhost:8502",
-            "http://127.0.0.1:8502",
-        ],
+        allow_origins=settings.cors_origins_list,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -126,7 +122,7 @@ def create_app(saved_models_dir: Path | None = None) -> FastAPI:
             "app": settings.app_name,
             "version": app.version,
             "environment": settings.environment,
-            "phase": "Phase 4 - Backend & SQLite Integration",
+            "phase": "Phase 8 - Integrated Backend API",
             "disclaimer": COSMETIC_DISCLAIMER,
         }
 
@@ -136,7 +132,7 @@ def create_app(saved_models_dir: Path | None = None) -> FastAPI:
         loaded_predictor = getattr(request.app.state, "predictor", None)
         db_ok = check_db_health(db)
         if loaded_predictor is not None:
-            note = "Backend, SQLite database, and Phase 3 ML model are ready."
+            note = "Backend, database, and Phase 3 ML model are ready."
             model_name = loaded_predictor.model_name
             device = str(loaded_predictor.device)
         else:

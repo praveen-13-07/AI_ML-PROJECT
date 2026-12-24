@@ -239,8 +239,8 @@ class LLMClient:
                 "issue": "unsupported_model",
                 "message": (
                     f"Unsupported LLM_MODEL='{self.model}' for provider 'gemini'. "
-                    "Use a supported Gemini model such as 'gemini-2.0-flash', 'gemini-2.5-flash', "
-                    "'gemini-2.5-pro', or 'gemini-1.5-flash'."
+                    "Use a supported Gemini model such as 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', "
+                    "'gemini-2.5-flash', 'gemini-2.5-flash-lite', or 'gemini-2.5-pro'."
                 ),
             }
         return {

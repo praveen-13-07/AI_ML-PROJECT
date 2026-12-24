@@ -1,4 +1,4 @@
-"""SQLite database engine, session factory, and schema initialization/migration."""
+"""Database engine, session factory, and schema initialization/migration (SQLite & PostgreSQL)."""
 
 from collections.abc import Generator
 
@@ -21,12 +21,34 @@ def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record) -> None:
     cursor.close()
 
 
+def normalize_database_url(database_url: str) -> str:
+    """Normalize PostgreSQL URLs to SQLAlchemy's `psycopg` v3 dialect.
+
+    Converts legacy `postgres://` and generic `postgresql://` URLs (commonly
+    provided by Render, Neon, Supabase, and Railway) to `postgresql+psycopg://`
+    so they work with `psycopg[binary]` without requiring `psycopg2`.
+    """
+    url = database_url.strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://") :]
+    return url
+
+
 def create_db_engine(database_url: str | None = None) -> Engine:
-    """Create a SQLAlchemy Engine configured for SQLite (or a custom URL)."""
-    url = database_url or get_settings().database_url
-    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
-    engine = create_engine(url, connect_args=connect_args, future=True)
-    if url.startswith("sqlite"):
+    """Create a SQLAlchemy Engine configured for SQLite or PostgreSQL."""
+    raw_url = database_url or get_settings().database_url
+    url = normalize_database_url(raw_url)
+    is_sqlite = url.startswith("sqlite")
+    connect_args = {"check_same_thread": False} if is_sqlite else {}
+    engine = create_engine(
+        url,
+        connect_args=connect_args,
+        pool_pre_ping=True,
+        future=True,
+    )
+    if is_sqlite:
         event.listen(engine, "connect", _enable_sqlite_foreign_keys)
     return engine
 

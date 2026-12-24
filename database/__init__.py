@@ -1,1 +1,1 @@
-"""SQLite and SQLAlchemy database package."""
+"""SQLAlchemy database package (SQLite local / PostgreSQL production)."""

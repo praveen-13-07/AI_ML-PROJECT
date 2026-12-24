@@ -92,7 +92,10 @@ def test_llm_rate_limit_and_gemini_client_parsing() -> None:
     """Verify LLMClient handles 429 rate limits and parses Gemini responses cleanly."""
     rate_transport = _PromptCapturingTransport(status_code=429)
     rate_client = LLMClient(
-        provider="openai", openai_api_key="sk-test-123", transport=rate_transport
+        provider="openai",
+        model="gpt-4o-mini",
+        openai_api_key="sk-test-123",
+        transport=rate_transport,
     )
     with pytest.raises(LLMProviderError) as exc_info:
         rate_client.generate_reply("system", [{"role": "user", "content": "hi"}])
@@ -111,7 +114,7 @@ def test_llm_rate_limit_and_gemini_client_parsing() -> None:
 
     gem_client = LLMClient(
         provider="gemini",
-        model="gemini-2.0-flash",
+        model="gemini-2.5-flash",
         gemini_api_key="gem-test-123",
         transport=_GeminiMockTransport(),
     )
@@ -302,6 +305,7 @@ def test_chat_status_and_distinct_provider_error_codes(chatbot_client) -> None:
 
     app.state.llm_client = LLMClient(
         provider="openai",
+        model="gpt-4o-mini",
         openai_api_key="sk-invalid-secret-xyz999",
         transport=_StaticErrorTransport(401, {"error": {"message": "Incorrect API key: sk-invalid-secret-xyz999"}}),
     )
@@ -312,6 +316,7 @@ def test_chat_status_and_distinct_provider_error_codes(chatbot_client) -> None:
     # 4. Insufficient quota / billing error -> 402
     app.state.llm_client = LLMClient(
         provider="openai",
+        model="gpt-4o-mini",
         openai_api_key="sk-quota-123",
         transport=_StaticErrorTransport(429, {"error": {"code": "insufficient_quota", "message": "You exceeded your current quota."}}),
     )
@@ -321,6 +326,7 @@ def test_chat_status_and_distinct_provider_error_codes(chatbot_client) -> None:
     # 5. Rate limit without quota exhaustion -> 429
     app.state.llm_client = LLMClient(
         provider="openai",
+        model="gpt-4o-mini",
         openai_api_key="sk-rate-123",
         transport=_StaticErrorTransport(429, {"error": {"code": "rate_limit_exceeded", "message": "Rate limit reached."}}),
     )
@@ -330,6 +336,7 @@ def test_chat_status_and_distinct_provider_error_codes(chatbot_client) -> None:
     # 6. Network failure -> 502
     app.state.llm_client = LLMClient(
         provider="openai",
+        model="gpt-4o-mini",
         openai_api_key="sk-net-123",
         transport=_StaticErrorTransport(0, raise_err=httpx.ConnectError("DNS failure")),
     )
@@ -489,7 +496,7 @@ def test_gemini_e2e_chat_and_runtime_status_diagnostics(chatbot_client) -> None:
     class _GeminiSuccessTransport(httpx.BaseTransport):
         def handle_request(self, request: httpx.Request) -> httpx.Response:
             assert "x-goog-api-key" in request.headers
-            assert "gemini-2.0-flash:generateContent" in str(request.url)
+            assert "gemini-2.5-flash:generateContent" in str(request.url)
             return httpx.Response(
                 200,
                 json={
@@ -501,7 +508,7 @@ def test_gemini_e2e_chat_and_runtime_status_diagnostics(chatbot_client) -> None:
 
     app.state.llm_client = LLMClient(
         provider="gemini",
-        model="gemini-2.0-flash",
+        model="gemini-2.5-flash",
         gemini_api_key="AIzaDummyTestKey123456",
         transport=_GeminiSuccessTransport(),
     )
@@ -513,7 +520,7 @@ def test_gemini_e2e_chat_and_runtime_status_diagnostics(chatbot_client) -> None:
     chat_ok = client.post("/api/chat", headers=headers, json={"message": "Explain niacinamide for me."})
     assert chat_ok.status_code == 200
     assert chat_ok.json()["provider"] == "gemini"
-    assert chat_ok.json()["model"] == "gemini-2.0-flash"
+    assert chat_ok.json()["model"] == "gemini-2.5-flash"
     assert client.get("/api/chat/history", headers=headers).json()["total"] == 2
 
     # Invalid Gemini API key (HTTP 400 with API_KEY_INVALID detail) -> 502 + runtime_ok=False auth_error
@@ -530,7 +537,7 @@ def test_gemini_e2e_chat_and_runtime_status_diagnostics(chatbot_client) -> None:
 
     app.state.llm_client = LLMClient(
         provider="gemini",
-        model="gemini-2.0-flash",
+        model="gemini-2.5-flash",
         gemini_api_key="AIzaInvalidKeyForTest999",
         transport=_StaticTransport(
             400,
@@ -555,7 +562,7 @@ def test_gemini_e2e_chat_and_runtime_status_diagnostics(chatbot_client) -> None:
     # Quota exceeded (429 RESOURCE_EXHAUSTED) -> 402 + runtime_ok=False quota_error
     app.state.llm_client = LLMClient(
         provider="gemini",
-        model="gemini-2.0-flash",
+        model="gemini-2.5-flash",
         gemini_api_key="AIzaQuotaKeyForTest999",
         transport=_StaticTransport(
             429,
@@ -569,7 +576,7 @@ def test_gemini_e2e_chat_and_runtime_status_diagnostics(chatbot_client) -> None:
     # Network error -> 502 + runtime_ok=False network_error
     app.state.llm_client = LLMClient(
         provider="gemini",
-        model="gemini-2.0-flash",
+        model="gemini-2.5-flash",
         gemini_api_key="AIzaNetKeyForTest999",
         transport=_StaticTransport(0, err=httpx.ConnectError("Connection refused")),
     )

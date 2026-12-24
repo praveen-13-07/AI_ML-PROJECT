@@ -1,7 +1,7 @@
 {
   "best_model_name": "mobilenet_v3_large",
   "selection_criterion": "Highest validation macro PR-AUC (with lowest val_loss tie-breaker); test split never used for selection.",
-  "checkpoint_path": "C:/Users/Praveen/OneDrive/Documents/Anti gravity/AI_ML PROJECT/ml/saved_models/mobilenet_v3_large_best.pt",
+  "checkpoint_path": "mobilenet_v3_large_best.pt",
   "target_columns": [
     "textures_raised_or_bumpy",
     "textures_rough_or_flaky",

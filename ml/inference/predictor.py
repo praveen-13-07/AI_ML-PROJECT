@@ -51,7 +51,12 @@ class SkinAnalyzerPredictor:
         self.val_thresholds: dict[str, float] = dict(self.config.get("val_tuned_thresholds", {}))
         self.limitations: list[str] = list(self.config.get("limitations", []))
 
-        checkpoint_path = Path(self.config["checkpoint_path"])
+        raw_checkpoint_path = Path(self.config["checkpoint_path"])
+        checkpoint_path = (
+            raw_checkpoint_path
+            if raw_checkpoint_path.is_file()
+            else saved_models_dir / raw_checkpoint_path.name
+        )
         if not checkpoint_path.is_file():
             # Fallback relative resolution inside `saved_models_dir`
             checkpoint_path = saved_models_dir / f"{self.model_name}_best.pt"

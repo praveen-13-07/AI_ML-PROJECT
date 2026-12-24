@@ -183,7 +183,7 @@ def evaluate_all_models(
     best_config = {
         "best_model_name": best_model_name,
         "selection_criterion": "Highest validation macro PR-AUC (with lowest val_loss tie-breaker); test split never used for selection.",
-        "checkpoint_path": str((saved_models_dir / f"{best_model_name}_best.pt").as_posix()),
+        "checkpoint_path": f"{best_model_name}_best.pt",
         "target_columns": SCIN_TARGET_COLUMNS,
         "image_size": IMAGE_SIZE,
         "normalization": {"mean": IMAGENET_MEAN, "std": IMAGENET_STD},

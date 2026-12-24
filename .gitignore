@@ -192,6 +192,7 @@ dist/
 
 # Local database
 dermaai.db
+*.db
 # IDE settings
 .vscode/
 .idea/
@@ -210,3 +211,14 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Large ML datasets (keep scripts in ml/data/, ignore downloaded/processed data)
+ml/data/raw/
+ml/data/processed/
+
+# Unused training checkpoints (keep production mobilenet_v3_large_best.pt)
+ml/saved_models/efficientnet_b0_best.pt
+ml/saved_models/custom_cnn_best.pt
+
+# User uploads
+uploads/

@@ -1,0 +1,39 @@
+# Environments & VCS
+.git/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local database & uploads
+dermaai.db
+uploads/
+
+# Non-backend directories
+frontend/
+tests/
+docs/
+dermaai/
+.streamlit/
+
+# Training datasets, notebooks, evaluation plots, and unused checkpoints
+ml/data/
+ml/notebooks/
+ml/evaluation/
+ml/models/dataset.py
+ml/models/trainer.py
+ml/models/train_pipeline.py
+ml/saved_models/efficientnet_b0_best.pt
+ml/saved_models/custom_cnn_best.pt
+ml/saved_models/*_history.json
+
+# Docs & miscellaneous
+README.md
+main.py
+requirements.txt

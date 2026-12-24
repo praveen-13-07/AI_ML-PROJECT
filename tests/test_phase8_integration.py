@@ -125,8 +125,9 @@ def test_complete_15_step_user_journey(e2e_env) -> None:
     face_rows = test_df[test_df["detected_faces_count"] >= 1]
     assert len(face_rows) >= 2
 
-    img1_path = Path(str(face_rows.iloc[0]["raw_path"]))
-    img2_path = Path(str(face_rows.iloc[1]["raw_path"]))
+    raw_scin_dir = PROJECT_ROOT / "ml" / "data" / "raw" / "scin"
+    img1_path = raw_scin_dir / str(face_rows.iloc[0]["relative_raw_path"])
+    img2_path = raw_scin_dir / str(face_rows.iloc[1]["relative_raw_path"])
 
     a1 = client.post(
         "/api/analyze",
@@ -245,7 +246,9 @@ def test_security_hashing_sqli_path_traversal_and_gitignore(e2e_env) -> None:
     headers = {"Authorization": f"Bearer {reg.json()['access_token']}"}
     proc_dir = PROJECT_ROOT / "ml" / "data" / "processed" / "scin_head_neck"
     test_df = pd.read_csv(proc_dir / "test.csv")
-    sample_path = Path(str(test_df[test_df["detected_faces_count"] >= 1].iloc[0]["raw_path"]))
+    sample_path = PROJECT_ROOT / "ml" / "data" / "raw" / "scin" / str(
+        test_df[test_df["detected_faces_count"] >= 1].iloc[0]["relative_raw_path"]
+    )
 
     resp = client.post(
         "/api/analyze",

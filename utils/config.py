@@ -18,6 +18,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # Resolve the project root directory (parent of `utils/`) and absolute `.env` path.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = (PROJECT_ROOT / ".env").resolve()
+DEFAULT_SECRET_KEY = "change_this_to_a_long_random_secret_string"
 
 
 def read_env_file_values(env_file: Path = ENV_FILE) -> dict[str, str]:
@@ -53,6 +54,10 @@ class Settings(BaseSettings):
     backend_host: str = "127.0.0.1"
     backend_port: int = 8000
     api_base_url: str = "http://127.0.0.1:8000"
+    cors_allowed_origins: str = (
+        "http://localhost:8501,http://127.0.0.1:8501,"
+        "http://localhost:8502,http://127.0.0.1:8502"
+    )
 
     # Database configuration
     database_url: str = f"sqlite:///{(PROJECT_ROOT / 'dermaai.db').as_posix()}"
@@ -71,13 +76,36 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 30.0
 
     # Security key (used in Phase 4)
-    secret_key: str = "change_this_to_a_long_random_secret_string"
+    secret_key: str = DEFAULT_SECRET_KEY
 
     model_config = SettingsConfigDict(
         env_file=str(ENV_FILE),
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        """Parse comma-separated CORS origins from `CORS_ALLOWED_ORIGINS`."""
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.cors_allowed_origins.split(",")
+            if origin.strip()
+        ]
+
+    def validate_production_security(self) -> None:
+        """Fail fast when running in production with a missing or default `SECRET_KEY`.
+
+        Never includes secret values in exception messages or logs.
+        """
+        if self.environment.strip().lower() != "production":
+            return
+        key = self.secret_key.strip()
+        if not key or key == DEFAULT_SECRET_KEY or len(key) < 16:
+            raise RuntimeError(
+                "Invalid production security configuration: SECRET_KEY must be set to a "
+                "non-default random value of at least 16 characters when ENVIRONMENT=production."
+            )
 
     @model_validator(mode="after")
     def _fallback_empty_env_vars_to_dotenv(self) -> "Settings":
