@@ -231,6 +231,45 @@ _FALLING_BANNER_CSS = """
   }
 }
 
+@media (max-width: 480px) {
+  .nue-page-banner {
+    min-height: 192px;
+    border-radius: 18px;
+  }
+  .nue-page-banner-copy {
+    min-height: 192px;
+    padding: 1.35rem 1.1rem;
+  }
+  .derma-page-title {
+    font-size: clamp(1.5rem, 6.8vw, 1.9rem);
+    overflow-wrap: break-word;
+  }
+  .derma-page-sub {
+    font-size: 0.85rem;
+    line-height: 1.48;
+  }
+  .falling-text--banner {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 374px) {
+  .nue-page-banner {
+    min-height: 176px;
+  }
+  .nue-page-banner-copy {
+    min-height: 176px;
+    padding: 1.15rem 0.9rem;
+  }
+  .derma-page-title {
+    font-size: 1.42rem;
+  }
+  .derma-page-sub {
+    font-size: 0.82rem;
+  }
+}
+
 /* React Bits FallingText CSS (adapted cleanly for left-aligned banner blocks) */
 .falling-text {
   position: relative;

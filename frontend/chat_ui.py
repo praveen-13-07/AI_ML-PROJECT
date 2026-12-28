@@ -337,7 +337,42 @@ _CHAT_UI_CSS = """<style>
     box-sizing: border-box;
 }
 
+/* Welcome card responsive grid (matches existing desktop styling) */
+.derma-chat-welcome-card {
+    background: rgba(255, 252, 250, 0.96);
+    border: 1px solid #EADDD6;
+    border-radius: 22px;
+    padding: 1.6rem 1.8rem;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 1.25rem;
+    align-items: center;
+    margin: 0.35rem 0 0.65rem 0;
+    box-sizing: border-box;
+    box-shadow: 0 6px 22px rgba(102, 37, 23, 0.045);
+}
+.derma-chat-welcome-media {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 170px;
+}
+.derma-chat-welcome-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 @media (max-width: 720px) {
+    .derma-chat-welcome-card {
+        grid-template-columns: 1fr;
+        padding: 1.15rem 1.05rem;
+        gap: 0.9rem;
+        border-radius: 18px;
+    }
+    .derma-chat-welcome-media {
+        height: 155px;
+    }
     .derma-user-row {
         gap: 9px;
     }
@@ -363,6 +398,25 @@ _CHAT_UI_CSS = """<style>
     }
     .derma-msg-avatar--ai {
         left: -42px !important;
+    }
+}
+@media (max-width: 480px) {
+    .stApp:has(.derma-chat-ui-marker) .block-container {
+        padding-bottom: 7rem !important;
+    }
+    .derma-user-bubble {
+        max-width: 86%;
+        padding: 0.52rem 0.78rem 0.58rem 0.78rem;
+    }
+    .derma-user-text,
+    .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] p,
+    .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] li {
+        font-size: 0.9rem !important;
+    }
+    .stApp:has(.derma-chat-ui-marker) [data-testid="stChatInput"] {
+        max-width: calc(100vw - 1.2rem) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 }
 
@@ -523,15 +577,15 @@ def _render_beauty_chat_welcome(subtitle: str) -> None:
     hero_uri = get_image_data_uri("editorial_cream_model.jpg")
     st.html(
         f'<div class="derma-chat-shell-max">'
-        f'<div style="background:rgba(255,252,250,0.96);border:1px solid #EADDD6;border-radius:22px;padding:1.6rem 1.8rem;display:grid;grid-template-columns:1.35fr 0.85fr;gap:1.25rem;align-items:center;margin:0.35rem 0 0.65rem 0;box-sizing:border-box;box-shadow:0 6px 22px rgba(102,37,23,0.045);">'
+        f'<div class="derma-chat-welcome-card">'
         f'<div>'
         f'<span class="nue-gold-pill">Beauty Concierge</span>'
         f'<h2 style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:2rem;font-weight:700;color:#150604;margin:0.15rem 0 0.4rem 0;line-height:1.12;">'
         f'Ask anything about your <em style="color:#B84C4C;">skin ritual</em></h2>'
         f'<p style="font-size:0.9rem;color:#6C5850;line-height:1.5;margin:0;">{html.escape(subtitle)}</p>'
         f'</div>'
-        f'<div style="border-radius:16px;overflow:hidden;height:170px;">'
-        f'<img src="{hero_uri}" alt="Skincare editorial portrait" style="width:100%;height:100%;object-fit:cover;display:block;" />'
+        f'<div class="derma-chat-welcome-media">'
+        f'<img src="{hero_uri}" alt="Skincare editorial portrait" />'
         f'</div></div></div>'
     )
 

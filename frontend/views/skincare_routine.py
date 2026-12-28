@@ -44,12 +44,12 @@ def _render_routine_column(title: str, steps: list[dict], client) -> None:
                 )
 
             st.html(
-                f'<div style="display:flex;gap:0.9rem;align-items:center;margin-bottom:0.45rem;">'
-                f'<img src="{img_uri}" alt="{safe_cat}" style="width:72px;height:72px;border-radius:12px;object-fit:contain;background:#FFFFFF;padding:4px;border:1px solid #E5D9C8;flex-shrink:0;" />'
+                f'<div class="derma-routine-step-head" style="display:flex;gap:0.9rem;align-items:center;margin-bottom:0.45rem;">'
+                f'<img class="derma-routine-step-img" src="{img_uri}" alt="{safe_cat}" style="width:72px;height:72px;border-radius:12px;object-fit:contain;background:#FFFFFF;padding:4px;border:1px solid #E5D9C8;flex-shrink:0;" />'
                 f'<div style="min-width:0;">'
                 f'<span class="derma-pill-tag">Step {step["step_order"]} · {safe_cat}{modified_tag}</span>'
-                f'<div style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:1.25rem;font-weight:700;color:#150604;line-height:1.15;margin-top:0.2rem;">{safe_name}</div>'
-                f'<div style="font-size:0.78rem;color:#6C5850;margin-top:0.15rem;">{safe_brand}{size_txt} · {price_txt}{link_html}</div>'
+                f'<div class="derma-routine-step-name" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:1.25rem;font-weight:700;color:#150604;line-height:1.15;margin-top:0.2rem;overflow-wrap:break-word;">{safe_name}</div>'
+                f'<div style="font-size:0.78rem;color:#6C5850;margin-top:0.15rem;overflow-wrap:break-word;">{safe_brand}{size_txt} · {price_txt}{link_html}</div>'
                 f'</div></div>'
             )
             st.write(clean_user_facing_text(step["explanation"]))

@@ -1776,6 +1776,362 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     }
 }
 
+@media (max-width: 1023px) {
+    .lux-about-card,
+    .lux-ai-steps-card {
+        padding: 1.5rem 1.45rem;
+    }
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+@media (max-width: 767px) {
+    /* Stack Streamlit multi-column rows cleanly on mobile (Streamlit keeps flex-nowrap in newer builds) */
+    [data-testid="stHorizontalBlock"]:not(:has(.derma-public-nav-anchor)):not(:has(.derma-global-header-anchor)):not(:has(.derma-metric)) {
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        gap: 0.7rem !important;
+    }
+    [data-testid="stHorizontalBlock"]:not(:has(.derma-public-nav-anchor)):not(:has(.derma-global-header-anchor)):not(:has(.derma-metric)) > [data-testid="stColumn"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+    /* Keep 4-up metric rows readable as 2x2 on large phones (641px-767px) */
+    [data-testid="stHorizontalBlock"]:has(.derma-metric) {
+        flex-wrap: wrap !important;
+        gap: 0.65rem !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-metric) > [data-testid="stColumn"] {
+        flex: 1 1 calc(50% - 0.5rem) !important;
+        min-width: 140px !important;
+        max-width: 100% !important;
+    }
+    /* Public navbar: clean 2-row compact mobile layout with full untruncated button labels */
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) {
+        position: relative !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.45rem !important;
+        padding: 0.55rem 0.75rem !important;
+        margin: -0.75rem -0.9rem 0.85rem -0.9rem !important;
+        width: calc(100% + 1.8rem) !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) > [data-testid="stColumn"]:has(.derma-public-nav-anchor) {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) > [data-testid="stColumn"]:not(:has(.derma-public-nav-anchor)) {
+        flex: 1 1 0% !important;
+        width: auto !important;
+        min-width: 72px !important;
+        max-width: none !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) [data-testid="stHorizontalBlock"] {
+        flex-direction: row !important;
+        gap: 0 !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:not(:has(button)) {
+        display: none !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:has(button) {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) button {
+        padding: 0.36rem 0.6rem !important;
+        font-size: 0.82rem !important;
+        min-height: 36px !important;
+        white-space: nowrap !important;
+    }
+    .derma-page-title {
+        font-size: 1.95rem;
+    }
+    .derma-disclaimer,
+    .derma-notice-card {
+        font-size: 0.86rem;
+        padding: 0.72rem 0.9rem;
+    }
+    .ft-report-card {
+        padding: 1.05rem 1rem;
+    }
+    .nue-hero-left {
+        padding: 1.65rem 1.4rem;
+        min-height: 300px;
+    }
+    .nue-hero-h1 {
+        font-size: 2.05rem;
+    }
+    .nue-hero-h1 em {
+        font-size: 2.3rem;
+    }
+    .nue-manifesto {
+        padding: 1.25rem 1.1rem;
+    }
+    .nue-manifesto-text {
+        font-size: 1.15rem;
+    }
+    .nue-manifesto-text em {
+        font-size: 1.35rem;
+    }
+    .lux-about-card,
+    .lux-ai-steps-card {
+        padding: 1.35rem 1.15rem;
+        border-radius: 20px;
+    }
+    .lux-ai-preview,
+    .lux-ai-preview img {
+        min-height: 300px;
+    }
+    .lux-ai-overlay-card {
+        bottom: 0.75rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        padding: 0.75rem 0.85rem;
+        gap: 0.5rem;
+        border-radius: 14px;
+    }
+    .lux-cta-banner {
+        padding: 1.75rem 1.35rem;
+        border-radius: 22px;
+    }
+    .nue-page-banner-copy {
+        padding: 1.05rem 1.1rem;
+    }
+    .nue-product-body {
+        padding: 0.85rem 0.95rem 0.95rem;
+    }
+    .derma-metric {
+        padding: 0.9rem 1rem;
+        min-height: 98px;
+    }
+    .derma-metric-value {
+        font-size: 1.55rem;
+    }
+    /* Prevent long code/URLs or tables from forcing horizontal page scroll */
+    .stApp pre,
+    .stApp code {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    [data-testid="stHorizontalBlock"] button {
+        white-space: normal;
+        line-height: 1.25;
+    }
+}
+@media (max-width: 640px) {
+    /* Keep auth form columns clean and spacious */
+    [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) {
+        margin: 0.15rem auto 0.75rem auto !important;
+        padding: 1rem 0.85rem !important;
+        border-radius: 18px !important;
+    }
+    .derma-auth-title {
+        font-size: 1.5rem;
+    }
+}
+@media (max-width: 480px) {
+    [data-testid="stHorizontalBlock"]:has(.derma-metric) > [data-testid="stColumn"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+    .lux-hero-shell {
+        padding: 1.15rem 0.95rem;
+        border-radius: 20px;
+    }
+    .lux-hero-title {
+        font-size: clamp(1.9rem, 8.2vw, 2.35rem) !important;
+    }
+    .lux-hero-desc {
+        font-size: 0.93rem;
+        line-height: 1.55;
+        margin-bottom: 1rem;
+    }
+    .lux-hero-visual,
+    .lux-hero-photo {
+        min-height: 360px;
+        height: 360px;
+        border-radius: 18px;
+    }
+    /* Reposition pill to top-left on small phones so floating cards never overlap */
+    .lux-hero-badge-pill {
+        top: 0.65rem;
+        left: 0.65rem;
+        right: auto;
+        bottom: auto;
+        max-width: calc(100% - 148px);
+        padding: 0.28rem 0.65rem;
+        font-size: 0.65rem;
+        line-height: 1.2;
+    }
+    .lux-float-card-serum {
+        width: 126px;
+        top: 0.65rem;
+        right: 0.65rem;
+        padding: 0.5rem;
+        border-radius: 14px;
+    }
+    .lux-float-thumb {
+        height: 58px;
+        margin-bottom: 0.3rem;
+    }
+    .lux-float-card-moisturizer {
+        width: calc(100% - 1.3rem);
+        max-width: 244px;
+        bottom: 0.65rem;
+        left: 0.65rem;
+        padding: 0.55rem;
+        gap: 0.5rem;
+        border-radius: 14px;
+    }
+    .lux-float-mini-thumb {
+        width: 46px;
+        height: 46px;
+    }
+    .lux-float-title {
+        font-size: 0.95rem;
+    }
+    .lux-float-sub {
+        font-size: 0.64rem;
+    }
+    .lux-trust-pill {
+        font-size: 0.71rem;
+        padding: 0.28rem 0.68rem;
+    }
+    .lux-cta-banner {
+        padding: 1.45rem 1.05rem;
+        border-radius: 20px;
+    }
+    .derma-auth-hero-card,
+    .derma-auth-hero-img {
+        min-height: 230px;
+        height: 230px;
+    }
+    .derma-auth-hero-overlay {
+        padding: 1.1rem 1rem;
+    }
+    .derma-auth-hero-title {
+        font-size: 1.32rem;
+    }
+    .derma-auth-hero-desc {
+        font-size: 0.82rem;
+    }
+    .derma-page-title {
+        font-size: 1.72rem;
+    }
+    .nue-hero-left {
+        min-height: auto;
+        padding: 1.35rem 1.15rem;
+    }
+    .nue-hero-h1 {
+        font-size: 1.85rem;
+    }
+    .nue-hero-h1 em {
+        font-size: 2.1rem;
+    }
+    .nue-floating-card {
+        width: 152px;
+        max-width: 52%;
+        padding: 0.55rem;
+    }
+    .nue-collage-inset {
+        width: 84px;
+        height: 84px;
+    }
+    .ft-face-img {
+        height: 250px;
+    }
+    .ft-rings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+    .ft-ring-item {
+        min-height: 122px;
+        padding: 0.65rem 0.4rem;
+    }
+    .ft-ring-outer {
+        width: 62px;
+        height: 62px;
+    }
+    .ft-ring-inner {
+        width: 48px;
+        height: 48px;
+        font-size: 0.84rem;
+    }
+    .derma-routine-step-img {
+        width: 56px !important;
+        height: 56px !important;
+    }
+    .derma-routine-step-name {
+        font-size: 1.12rem !important;
+    }
+}
+@media (max-width: 374px) {
+    .block-container {
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+    }
+    .lux-hero-shell {
+        padding: 1rem 0.8rem;
+    }
+    .lux-hero-visual,
+    .lux-hero-photo {
+        min-height: 340px;
+        height: 340px;
+    }
+    .lux-hero-badge-pill {
+        max-width: calc(100% - 134px);
+    }
+    .lux-float-card-serum {
+        width: 112px;
+        padding: 0.42rem;
+    }
+    .lux-float-thumb {
+        height: 50px;
+    }
+    .lux-float-card-moisturizer {
+        max-width: 224px;
+        padding: 0.48rem;
+    }
+    .lux-float-title {
+        font-size: 0.88rem;
+    }
+    .lux-float-sub {
+        font-size: 0.61rem;
+    }
+    .derma-pill-tag,
+    .derma-pill-accent,
+    .derma-pill-gold,
+    .derma-pill-sage {
+        font-size: 0.69rem;
+        padding: 0.14rem 0.5rem;
+    }
+    .ft-ring-outer {
+        width: 56px;
+        height: 56px;
+    }
+    .ft-ring-inner {
+        width: 43px;
+        height: 43px;
+        font-size: 0.78rem;
+    }
+    [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) {
+        padding: 0.45rem 0.55rem !important;
+        margin: -0.75rem -0.65rem 0.75rem -0.65rem !important;
+        width: calc(100% + 1.3rem) !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .derma-route-animate,
     [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor),
@@ -2683,6 +3039,14 @@ html, body {{
 @keyframes markerPulse {{
     0%, 100% {{ transform: scale(0.95); opacity: 0.30; }}
     50% {{ transform: scale(1.22); opacity: 0.50; }}
+}}
+@media (max-width: 420px) {{
+    .scanner-shell {{ padding: 10px; border-radius: 14px; }}
+    .viewport {{ height: 295px; }}
+    .legend-row {{ font-size: 10.5px; gap: 6px; }}
+    .insp-title {{ font-size: 13px; }}
+    .insp-score {{ font-size: 16px; }}
+    .privacy-sub {{ max-width: 100%; font-size: 11px; }}
 }}
 @media (prefers-reduced-motion: reduce) {{
     .face-boundary.animate, .scan-beam.animate, .marker-btn.animate, .marker-halo {{

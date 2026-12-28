@@ -114,6 +114,15 @@ _AUTHENTICATED_LAYOUT_CSS = """<style>
         right: 66px !important;
     }
 }
+@media (max-width: 400px) {
+    .stApp:has(.derma-topnav-page-marker) .block-container {
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+    }
+    .stApp:has(.derma-topnav-page-marker) [data-testid="stElementContainer"]:has(.derma-avatar-popover-anchor) + [data-testid="stElementContainer"] {
+        right: 58px !important;
+    }
+}
 </style>"""
 
 _TOP_NAV_HTML = """<div class="tn-root">
@@ -570,7 +579,9 @@ _TOP_NAV_CSS = """
   left: 0;
   right: 0;
   max-height: calc(100vh - 74px);
+  max-height: calc(100dvh - 74px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--tn-bg);
   border-bottom: 1px solid var(--tn-border);
   box-shadow: 0 22px 48px rgba(102, 37, 23, 0.14);
@@ -714,6 +725,28 @@ _TOP_NAV_CSS = """
   .tn-inner {
     grid-template-columns: auto auto;
     justify-content: space-between;
+  }
+}
+@media (max-width: 400px) {
+  .tn-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .tn-brand {
+    gap: 8px;
+  }
+  .tn-brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .tn-brand-name {
+    font-size: 1.28rem;
+  }
+  .tn-brand-sub {
+    display: none;
+  }
+  .tn-right {
+    gap: 6px;
   }
 }
 
