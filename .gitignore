@@ -222,3 +222,6 @@ ml/saved_models/custom_cnn_best.pt
 
 # User uploads
 uploads/
+
+# Streamlit secrets
+.streamlit/secrets.toml

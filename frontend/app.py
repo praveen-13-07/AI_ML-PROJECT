@@ -39,8 +39,24 @@ from frontend.views.skin_profile import render_skin_profile_page  # noqa: E402
 from frontend.views.skincare_routine import render_skincare_routine_page  # noqa: E402
 
 
+def _resolve_api_base_url() -> str:
+    """Resolve the FastAPI base URL from env vars, Streamlit secrets, or localhost fallback."""
+    env_url = (os.getenv("DERMAAI_API_URL") or "").strip().rstrip("/")
+    if env_url:
+        return env_url
+
+    try:
+        secret_url = str(st.secrets.get("DERMAAI_API_URL", "") or "").strip().rstrip("/")
+        if secret_url:
+            return secret_url
+    except Exception:
+        pass
+
+    return "http://127.0.0.1:8000"
+
+
 def _init_session_state() -> None:
-    default_api = os.getenv("DERMAAI_API_URL", "http://127.0.0.1:8000")
+    default_api = _resolve_api_base_url()
     st.session_state.setdefault("api_base_url", default_api)
     st.session_state.setdefault("auth_token", None)
     st.session_state.setdefault("auth_user", None)

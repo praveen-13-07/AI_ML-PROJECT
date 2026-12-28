@@ -21,4 +21,4 @@ using a clean white, soft pastel pink, lavender, and subtle purple theme.
   10. `settings.py` — Profile settings, consent toggle, image/analysis deletion, and logout
 
 ## Security Boundary
-Frontend code reads only `API_BASE_URL` and communicates strictly with FastAPI over HTTP. It never accesses SQLite directly or imports LLM/backend secrets.
+Frontend code reads only `DERMAAI_API_URL` (from environment variables or Streamlit secrets, defaulting to `http://127.0.0.1:8000` locally) and communicates strictly with FastAPI over HTTP. It never accesses SQLite directly or imports LLM/backend secrets.
