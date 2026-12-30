@@ -38,8 +38,7 @@ _WAVES_PAGE_CSS = """<style>
     padding: 0 !important;
     height: 0 !important;
 }
-.stApp:has(.derma-landing-bg-marker) [data-testid="stElementContainer"]:has(.stBidiComponent),
-.stApp:has(.derma-landing-bg-marker) [data-testid="stElementContainer"]:has([data-testid="stBidiComponent"]) {
+[data-testid="stElementContainer"]:has(.derma-landing-bg-marker) + [data-testid="stElementContainer"] {
     position: fixed !important;
     width: 0 !important;
     height: 0 !important;

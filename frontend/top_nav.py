@@ -177,25 +177,25 @@ _TOP_NAV_CSS = """
 }
 
 .tn-root {
-  --tn-bg: #FFFCFA;
-  --tn-bg-translucent: rgba(255, 252, 250, 0.94);
-  --tn-active-bg: #F7E5E5;
-  --tn-active-fg: #B94F58;
-  --tn-fg: #655B57;
-  --tn-ink: #150604;
-  --tn-border: #EADDD6;
-  --tn-hover-bg: #FBF5F0;
-  --tn-terracotta: #B84C4C;
-  --tn-brown: #662517;
+  --tn-bg: #FBF8F3;
+  --tn-bg-translucent: rgba(251, 248, 243, 0.94);
+  --tn-active-bg: #F2E4E0;
+  --tn-active-fg: #A95E55;
+  --tn-fg: #65534B;
+  --tn-ink: #40302B;
+  --tn-border: #DCCBC0;
+  --tn-hover-bg: #EEE3D9;
+  --tn-terracotta: #A95E55;
+  --tn-brown: #40302B;
 
   /* GooeyNav warm ivory, blush & rose luxury theme tokens */
-  --gn-frame: rgba(247, 236, 231, 0.72);
-  --gn-frame-edge: rgba(184, 76, 76, 0.12);
-  --gn-frame-highlight: rgba(255, 255, 255, 0.92);
-  --gn-frame-shadow: 0 12px 30px -18px rgba(102, 37, 23, 0.28), 0 4px 12px -8px rgba(102, 37, 23, 0.14);
-  --gn-ink: #150604;
-  --gn-muted: #655B57;
-  --gn-pill: #B84C4C;
+  --gn-frame: rgba(238, 227, 217, 0.72);
+  --gn-frame-edge: rgba(169, 94, 85, 0.14);
+  --gn-frame-highlight: rgba(251, 248, 243, 0.92);
+  --gn-frame-shadow: 0 12px 30px -18px rgba(64, 48, 43, 0.24), 0 4px 12px -8px rgba(64, 48, 43, 0.12);
+  --gn-ink: #40302B;
+  --gn-muted: #65534B;
+  --gn-pill: #A95E55;
   --gn-active-ink: #FFFFFF;
 
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -947,8 +947,8 @@ const createGooeyEngine = (stage, canvas, list, overlay, fallback, config) => {
     gooeyness: config.gooeyness ?? 0.5,
     wobble: config.wobble ?? 0.5,
     hoverEffect: config.hoverEffect !== false,
-    pillRgb: parseColor(config.color || '#B84C4C'),
-    tints: (config.colors || ['#B84C4C', '#C96868', '#D49A93']).map(parseColor),
+    pillRgb: parseColor(config.color || '#A95E55'),
+    tints: (config.colors || ['#A95E55', '#B9786E', '#C99B91']).map(parseColor),
     hoverRgb: parseColor(config.hoverColor || 'rgba(184, 76, 76, 0.08)'),
     shadow: config.shadow ?? 0.22,
   };
@@ -1621,8 +1621,8 @@ export default function(component) {
 
   // Boot React Bits GooeyNav WebGL2 engine with terracotta-rose & blush liquid droplets
   const engine = createGooeyEngine(stage, canvas, list, overlay, fallback, {
-    color: '#B84C4C',
-    colors: ['#B84C4C', '#C96868', '#D49A93'],
+    color: '#A95E55',
+    colors: ['#A95E55', '#B9786E', '#C99B91'],
     hoverColor: 'rgba(184, 76, 76, 0.08)',
     shadow: 0.22,
     particleCount: 15,

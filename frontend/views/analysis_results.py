@@ -82,7 +82,7 @@ def render_analysis_results_page() -> None:
         (i for i, lbl in enumerate(labels) if option_map[lbl] == default_id), 0
     )
 
-    col_sel, col_meta = st.columns([1.4, 1], vertical_alignment="bottom")
+    col_sel, col_meta = st.columns([1.4, 1], gap="medium", vertical_alignment="bottom")
     with col_sel:
         selected_label = st.selectbox("Select scan report", labels, index=default_idx)
     selected_id = option_map[selected_label]
@@ -122,8 +122,11 @@ def render_analysis_results_page() -> None:
         if p.get("is_detected") and p["concern_name"] != "textures_flat"
     ]
 
-    # --- Hero Visual Dashboard: Interactive AI Facial Scanner (Left) + Skin Overview & Attribute Breakdown (Right) ---
-    col_face, col_report = st.columns([1.0, 1.25], vertical_alignment="top")
+    # --- Full-Width Skin Overview Score Rings ---
+    render_circular_score_rings(predictions)
+
+    # --- Balanced Visual Row: Interactive AI Facial Scanner (Left) + Attribute Breakdown (Right) ---
+    col_face, col_report = st.columns([1.0, 1.15], gap="medium", vertical_alignment="center")
 
     with col_face:
         session_imgs = st.session_state.get("analysis_images") or {}
@@ -140,7 +143,6 @@ def render_analysis_results_page() -> None:
         )
 
     with col_report:
-        render_circular_score_rings(predictions)
         render_attribute_sliders_card(predictions)
 
     # --- AI Care Recommendations ---
@@ -150,7 +152,7 @@ def render_analysis_results_page() -> None:
     display_products = rec_items[:3] if rec_items else catalog_fallback
     if display_products:
         st.markdown("### Recommended Products for Your Skin")
-        p_cols = st.columns(min(len(display_products), 3))
+        p_cols = st.columns(min(len(display_products), 3), gap="medium")
         for col, item in zip(p_cols, display_products):
             with col:
                 title = item.get("title") or item.get("product_name") or item.get("name") or "Recommended Formula"
@@ -176,7 +178,7 @@ def render_analysis_results_page() -> None:
                     product_url=item.get("product_url") or "",
                 )
 
-    c_act1, c_act2 = st.columns(2)
+    c_act1, c_act2 = st.columns(2, gap="medium")
     with c_act1:
         if st.button("View Personalized Recommendations", type="primary", use_container_width=True):
             _switch_to("recommendations")

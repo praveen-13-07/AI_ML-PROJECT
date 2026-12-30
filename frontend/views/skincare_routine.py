@@ -40,16 +40,16 @@ def _render_routine_column(title: str, steps: list[dict], client) -> None:
             if step.get("product_url") and str(step["product_url"]).startswith(("http://", "https://")):
                 link_html = (
                     f' · <a href="{html.escape(str(step["product_url"]), quote=True)}" '
-                    f'target="_blank" rel="noopener noreferrer" style="color:#B84C4C;font-weight:600;text-decoration:none;">View &#8599;</a>'
+                    f'target="_blank" rel="noopener noreferrer" style="color:#8F4840;font-weight:600;text-decoration:none;">View &#8599;</a>'
                 )
 
             st.html(
                 f'<div class="derma-routine-step-head" style="display:flex;gap:0.9rem;align-items:center;margin-bottom:0.45rem;">'
-                f'<img class="derma-routine-step-img" src="{img_uri}" alt="{safe_cat}" style="width:72px;height:72px;border-radius:12px;object-fit:contain;background:#FFFFFF;padding:4px;border:1px solid #E5D9C8;flex-shrink:0;" />'
+                f'<img class="derma-routine-step-img" src="{img_uri}" alt="{safe_cat}" style="width:72px;height:72px;border-radius:12px;object-fit:contain;background:#FFFFFF;padding:4px;border:1px solid #DCCBC0;flex-shrink:0;" />'
                 f'<div style="min-width:0;">'
                 f'<span class="derma-pill-tag">Step {step["step_order"]} · {safe_cat}{modified_tag}</span>'
-                f'<div class="derma-routine-step-name" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:1.25rem;font-weight:700;color:#150604;line-height:1.15;margin-top:0.2rem;overflow-wrap:break-word;">{safe_name}</div>'
-                f'<div style="font-size:0.78rem;color:#6C5850;margin-top:0.15rem;overflow-wrap:break-word;">{safe_brand}{size_txt} · {price_txt}{link_html}</div>'
+                f'<div class="derma-routine-step-name" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:1.25rem;font-weight:700;color:#40302B;line-height:1.15;margin-top:0.2rem;overflow-wrap:break-word;">{safe_name}</div>'
+                f'<div style="font-size:0.78rem;color:#65534B;margin-top:0.15rem;overflow-wrap:break-word;">{safe_brand}{size_txt} · {price_txt}{link_html}</div>'
                 f'</div></div>'
             )
             st.write(clean_user_facing_text(step["explanation"]))

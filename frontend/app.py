@@ -20,11 +20,10 @@ from frontend.components import (  # noqa: E402
     clear_auth_session,
     inject_public_layout_css,
     inject_theme_css,
-    render_ambient_page_decor,
     render_brand_logo,
 )
 from frontend.glossy_cards import install_glossy_card_hover  # noqa: E402
-from frontend.light_tunnel_bg import render_light_tunnel_background  # noqa: E402
+from frontend.waves_bg import render_waves_background  # noqa: E402
 from frontend.views.ai_chatbot import render_ai_chatbot_page  # noqa: E402
 from frontend.views.analysis_results import render_analysis_results_page  # noqa: E402
 from frontend.views.auth import render_login_page, render_signup_page  # noqa: E402
@@ -161,8 +160,8 @@ def _render_sidebar_footer() -> None:
             f'<div class="derma-user-pill" style="margin-top:0.35rem;padding:0.5rem 0.65rem;">'
             f'<div class="derma-user-avatar">{initials}</div>'
             f'<div style="min-width:0;">'
-            f'<div style="font-size:0.86rem;font-weight:700;color:#150604;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{display_name}</div>'
-            f'<div style="font-size:0.74rem;color:#6C5850;">@{username}</div>'
+            f'<div style="font-size:0.86rem;font-weight:700;color:#40302B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{display_name}</div>'
+            f'<div style="font-size:0.74rem;color:#65534B;">@{username}</div>'
             f'</div></div>'
         )
         compact_avatar = f'<div class="derma-user-avatar" title="{safe_title}">{initials}</div>'
@@ -207,9 +206,9 @@ def _render_authenticated_header_bar(current_url_path: str) -> None:
         st.html('<span class="derma-avatar-popover-anchor" style="display:none;"></span>')
         with st.popover(initials, help=raw_name, key="header_profile_popover"):
             st.html(
-                f'<div style="padding:0.15rem 0 0.45rem 0;border-bottom:1px solid #E5D9C8;margin-bottom:0.45rem;">'
-                f'<div style="font-size:0.94rem;font-weight:700;color:#150604;">{safe_name}</div>'
-                f'<div style="font-size:0.78rem;color:#6C5850;">@{safe_username}'
+                f'<div style="padding:0.15rem 0 0.45rem 0;border-bottom:1px solid #DCCBC0;margin-bottom:0.45rem;">'
+                f'<div style="font-size:0.94rem;font-weight:700;color:#40302B;">{safe_name}</div>'
+                f'<div style="font-size:0.78rem;color:#65534B;">@{safe_username}'
                 f'{f" · {safe_email}" if safe_email else ""}</div>'
                 f'</div>'
             )
@@ -234,9 +233,9 @@ def _render_authenticated_profile_popover() -> None:
     st.html('<span class="derma-avatar-popover-anchor" style="display:none;"></span>')
     with st.popover(initials, help=raw_name, key="header_profile_popover"):
         st.html(
-            f'<div style="padding:0.15rem 0 0.45rem 0;border-bottom:1px solid #EADDD6;margin-bottom:0.45rem;">'
-            f'<div style="font-size:0.94rem;font-weight:700;color:#150604;">{safe_name}</div>'
-            f'<div style="font-size:0.78rem;color:#655B57;">@{safe_username}'
+            f'<div style="padding:0.15rem 0 0.45rem 0;border-bottom:1px solid #DCCBC0;margin-bottom:0.45rem;">'
+            f'<div style="font-size:0.94rem;font-weight:700;color:#40302B;">{safe_name}</div>'
+            f'<div style="font-size:0.78rem;color:#65534B;">@{safe_username}'
             f'{f" · {safe_email}" if safe_email else ""}</div>'
             f'</div>'
         )
@@ -303,7 +302,7 @@ def main() -> None:
         nav.run()
         _sync_auth_cookie()
         if nav != public_pages[0] and current_path not in ("", "home"):
-            render_light_tunnel_background()
+            render_waves_background()
         install_glossy_card_hover()
         return
 
@@ -412,8 +411,7 @@ def main() -> None:
     nav.run()
 
     _sync_auth_cookie()
-    render_ambient_page_decor()
-    render_light_tunnel_background()
+    render_waves_background()
     install_glossy_card_hover()
 
 

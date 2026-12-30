@@ -11,6 +11,7 @@ from frontend.components import (
     inject_scroll_reveal_observer,
     render_public_navbar,
 )
+from frontend.magic_bento import install_magic_bento_cards
 from frontend.skincare_carousel import render_skincare_carousel
 from frontend.waves_bg import render_waves_background
 
@@ -296,33 +297,6 @@ def _render_personalized_recommendations_section() -> None:
     ]
     render_circular_gallery(gallery_items, key="derma_homepage_recommendations_gallery")
 
-    st.html('<div style="height:1.15rem;"></div>')
-    cards_html: list[str] = []
-    for item in curated_cards[:4]:
-        img_uri = get_image_data_uri(item["image"])
-        tags_html = "".join(
-            f'<span class="{item["pill_cls"]}">{html.escape(tag)}</span>'
-            for tag in item["tags"]
-        )
-        cards_html.append(
-            f'<div class="lux-prod-card">'
-            f'<div class="lux-prod-media">'
-            f'<img src="{img_uri}" alt="{html.escape(item["title"])}" />'
-            f'<span class="nue-product-float-cat">{html.escape(item["category"])}</span>'
-            f'</div>'
-            f'<div class="lux-prod-body">'
-            f'<div>'
-            f'<h3 class="nue-product-title">{html.escape(item["title"])}</h3>'
-            f'<div class="nue-product-meta">{html.escape(item["subtitle"])}</div>'
-            f'<div class="nue-product-rationale">{html.escape(item["desc"])}</div>'
-            f'</div>'
-            f'<div>{tags_html}</div>'
-            f'</div>'
-            f'</div>'
-        )
-
-    st.html(f'<div class="lux-product-grid derma-reveal">{"".join(cards_html)}</div>')
-
     st.html('<div style="height:0.95rem;"></div>')
     st.html(
         '<div class="lux-cta-banner derma-reveal">'
@@ -378,4 +352,5 @@ def render_landing_page() -> None:
         _scroll_to_about()
 
     inject_scroll_reveal_observer()
+    install_magic_bento_cards()
     render_waves_background()
