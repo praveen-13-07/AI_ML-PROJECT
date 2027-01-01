@@ -153,13 +153,13 @@ _CHAT_UI_CSS = """<style>
     overflow: hidden;
     flex-shrink: 0;
     margin-top: 2px;
-    background: linear-gradient(135deg, #B84C4C 0%, #662517 100%);
+    background: linear-gradient(135deg, #A95E55 0%, #40302B 100%);
     color: #FFFFFF;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    box-shadow: 0 4px 12px rgba(102, 37, 23, 0.16);
-    border: 2px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(64, 48, 43, 0.16);
+    border: 2px solid #FBF8F3;
     box-sizing: border-box;
 }
 .derma-user-avatar img {
@@ -177,16 +177,16 @@ _CHAT_UI_CSS = """<style>
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] {
     width: fit-content !important;
     max-width: min(86%, 760px) !important;
-    background: rgba(255, 252, 250, 0.96) !important;
-    border: 1px solid #EADDD6 !important;
+    background: rgba(251, 248, 243, 0.98) !important;
+    border: 1px solid #DCCBC0 !important;
     border-radius: 6px 20px 20px 20px !important;
     padding: 0.88rem 1.15rem !important;
-    box-shadow: 0 6px 20px rgba(102, 37, 23, 0.045) !important;
-    color: #1E1715 !important;
+    box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065) !important;
+    color: #40302B !important;
 }
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] p,
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] li {
-    color: #241C19 !important;
+    color: #382A26 !important;
     font-size: 0.94rem !important;
     line-height: 1.64 !important;
     overflow-wrap: break-word !important;
@@ -196,7 +196,7 @@ _CHAT_UI_CSS = """<style>
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] h3,
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] h4 {
     font-family: 'Cormorant Garamond', Georgia, serif !important;
-    color: #150604 !important;
+    color: #40302B !important;
     margin: 0.45rem 0 0.25rem 0 !important;
     line-height: 1.2 !important;
 }
@@ -206,23 +206,23 @@ _CHAT_UI_CSS = """<style>
     margin: 0.25rem 0 !important;
 }
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] strong {
-    color: #150604 !important;
+    color: #40302B !important;
 }
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] a {
-    color: #B84C4C !important;
+    color: #8F4840 !important;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] code {
-    background: #F6EFE9 !important;
-    color: #662517 !important;
+    background: #EEE3D9 !important;
+    color: #40302B !important;
     padding: 0.1rem 0.35rem !important;
     border-radius: 6px !important;
     font-size: 0.85em !important;
 }
 .stApp:has(.derma-chat-ui-marker) [data-testid="stChatMessage"]:has(.derma-msg-ai) [data-testid="stChatMessageContent"] hr {
     border: none !important;
-    border-top: 1px solid #EADDD6 !important;
+    border-top: 1px solid #DCCBC0 !important;
     margin: 0.65rem 0 !important;
 }
 
@@ -238,14 +238,14 @@ _CHAT_UI_CSS = """<style>
     justify-content: center !important;
     overflow: hidden !important;
     flex-shrink: 0 !important;
-    box-shadow: 0 4px 12px rgba(102, 37, 23, 0.16) !important;
-    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(64, 48, 43, 0.16) !important;
+    border: 2px solid #FBF8F3 !important;
     box-sizing: border-box !important;
     pointer-events: none !important;
 }
 .derma-msg-avatar--ai {
     left: -48px !important;
-    background: linear-gradient(135deg, #B84C4C 0%, #9E3E3E 100%) !important;
+    background: linear-gradient(135deg, #A95E55 0%, #8F4840 100%) !important;
 }
 
 /* Sender micro-label inside bubble for editorial clarity */
@@ -294,9 +294,9 @@ _CHAT_UI_CSS = """<style>
     width: 18px;
     height: 18px;
     border-radius: 999px;
-    border: 2.2px solid #F1D9D6;
-    border-top-color: #B84C4C;
-    border-right-color: #D49A93;
+    border: 2.2px solid #E5D7CA;
+    border-top-color: #A95E55;
+    border-right-color: #C99B91;
     animation: dermaChatSpin 0.85s linear infinite;
     flex-shrink: 0;
 }
@@ -317,7 +317,7 @@ _CHAT_UI_CSS = """<style>
     width: 4px;
     height: 4px;
     border-radius: 999px;
-    background: #B84C4C;
+    background: #A95E55;
     display: inline-block;
     animation: dermaDotBounce 1.25s ease-in-out infinite;
 }
@@ -339,17 +339,17 @@ _CHAT_UI_CSS = """<style>
 
 /* Welcome card responsive grid (matches existing desktop styling) */
 .derma-chat-welcome-card {
-    background: rgba(255, 252, 250, 0.96);
-    border: 1px solid #EADDD6;
+    background: rgba(251, 248, 243, 0.98);
+    border: 1px solid #DCCBC0;
     border-radius: 22px;
-    padding: 1.6rem 1.8rem;
+    padding: 1.45rem 1.65rem;
     display: grid;
     grid-template-columns: 1.35fr 0.85fr;
-    gap: 1.25rem;
+    gap: 1.15rem;
     align-items: center;
-    margin: 0.35rem 0 0.65rem 0;
+    margin: 0.25rem 0 0.5rem 0;
     box-sizing: border-box;
-    box-shadow: 0 6px 22px rgba(102, 37, 23, 0.045);
+    box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065);
 }
 .derma-chat-welcome-media {
     border-radius: 16px;

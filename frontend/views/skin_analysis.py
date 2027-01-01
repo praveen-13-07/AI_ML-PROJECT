@@ -87,15 +87,15 @@ def render_skin_analysis_page() -> None:
 
     client = get_api_client()
 
-    col_guide, col_upload = st.columns([1, 1.35], vertical_alignment="top")
+    col_guide, col_upload = st.columns([1, 1.35], gap="medium", vertical_alignment="top")
     with col_guide:
         ref_uri = get_image_data_uri("hero_model.jpg")
         st.html(
-            f'<div style="background:#FFFFFF;border:1px solid #E5D9C8;border-radius:18px;overflow:hidden;">'
-            f'<img src="{ref_uri}" alt="Natural daylight portrait example" style="width:100%;height:185px;object-fit:cover;object-position:center 20%;display:block;" />'
-            f'<div style="padding:0.95rem 1.05rem;">'
+            f'<div style="background:var(--derma-white);border:1px solid var(--derma-border);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(64,48,43,0.065);">'
+            f'<img src="{ref_uri}" alt="Natural daylight portrait example" style="width:100%;height:158px;object-fit:cover;object-position:center 20%;display:block;" />'
+            f'<div style="padding:0.85rem 1rem;">'
             f'<div class="derma-eyebrow">Photo Guidance</div>'
-            f'<div style="font-size:0.86rem;color:#6C5850;line-height:1.45;">'
+            f'<div style="font-size:0.86rem;color:#65534B;line-height:1.45;">'
             f'Capture a clear, front-facing photo in soft natural daylight. Avoid heavy filters '
             f'or harsh colored lighting for reliable surface texture readings.'
             f'</div></div></div>'
@@ -119,7 +119,7 @@ def render_skin_analysis_page() -> None:
             )
 
     if uploaded is not None:
-        col_img, col_act = st.columns([1, 1.25], vertical_alignment="top")
+        col_img, col_act = st.columns([0.85, 1.15], gap="medium", vertical_alignment="center")
         with col_img:
             with st.container(border=True):
                 st.image(uploaded, caption=uploaded.name, use_container_width=True)
@@ -133,39 +133,39 @@ def render_skin_analysis_page() -> None:
                 )
                 run_clicked = st.button("Run Skin Analysis", type="primary", use_container_width=True)
 
-            if run_clicked:
-                skeleton_slot = st.empty()
-                with skeleton_slot.container():
-                    render_skeleton_analysis_report()
-                try:
-                    raw_bytes = uploaded.getvalue()
-                    result = client.analyze_image(
-                        filename=uploaded.name,
-                        file_bytes=raw_bytes,
-                        content_type=uploaded.type or "image/png",
-                        consent_to_store_image=consent_to_store,
-                        allow_close_up_skin=allow_close_up,
-                    )
-                    thumb_uri = _encode_session_thumbnail(raw_bytes)
-                    if thumb_uri:
-                        st.session_state.setdefault("analysis_images", {})[result["id"]] = thumb_uri
-                    face_box = _detect_face_box_normalized(raw_bytes)
-                    if face_box is not None:
-                        st.session_state.setdefault("analysis_face_boxes", {})[result["id"]] = face_box
-                    st.session_state["last_analysis"] = result
-                    st.session_state["selected_analysis_id"] = result["id"]
-                    skeleton_slot.empty()
-                    st.success(f"Analysis #{result['id']} completed and saved.")
-                except APIError as exc:
-                    skeleton_slot.empty()
-                    handle_api_error(exc)
+        if run_clicked:
+            skeleton_slot = st.empty()
+            with skeleton_slot.container():
+                render_skeleton_analysis_report()
+            try:
+                raw_bytes = uploaded.getvalue()
+                result = client.analyze_image(
+                    filename=uploaded.name,
+                    file_bytes=raw_bytes,
+                    content_type=uploaded.type or "image/png",
+                    consent_to_store_image=consent_to_store,
+                    allow_close_up_skin=allow_close_up,
+                )
+                thumb_uri = _encode_session_thumbnail(raw_bytes)
+                if thumb_uri:
+                    st.session_state.setdefault("analysis_images", {})[result["id"]] = thumb_uri
+                face_box = _detect_face_box_normalized(raw_bytes)
+                if face_box is not None:
+                    st.session_state.setdefault("analysis_face_boxes", {})[result["id"]] = face_box
+                st.session_state["last_analysis"] = result
+                st.session_state["selected_analysis_id"] = result["id"]
+                skeleton_slot.empty()
+                st.success(f"Analysis #{result['id']} completed and saved.")
+            except APIError as exc:
+                skeleton_slot.empty()
+                handle_api_error(exc)
 
     last_res = st.session_state.get("last_analysis")
     if last_res:
         st.markdown(f"### Latest Analysis Result (#{last_res['id']})")
         session_imgs = st.session_state.get("analysis_images") or {}
         session_boxes = st.session_state.get("analysis_face_boxes") or {}
-        col_scan, col_details = st.columns([1.0, 1.15], vertical_alignment="top")
+        col_scan, col_details = st.columns([1.0, 1.15], gap="medium", vertical_alignment="center")
         with col_scan:
             render_interactive_facial_scanner(
                 predictions=last_res.get("predictions", []),
@@ -178,24 +178,27 @@ def render_skin_analysis_page() -> None:
                 animate_scan=True,
             )
         with col_details:
-            with st.container(border=True):
-                st.write(format_analysis_summary(last_res))
-                for p in last_res.get("predictions", []):
-                    key = p["concern_name"]
-                    name = format_attribute_name(key)
-                    if key == "textures_flat":
-                        status = "Even Surface" if p["is_detected"] else "Moderate"
-                    else:
-                        status = "Needs Attention" if p["is_detected"] else "Balanced"
-                    desc = ATTRIBUTE_LABELS.get(key, {}).get("explanation", "")
-                    st.markdown(
-                        f"**{name}** — {int(round(float(p['probability']) * 100))}% ({status})  \n"
-                        f"<span style='font-size:0.84rem;color:#6C5850;'>{desc}</span>",
-                        unsafe_allow_html=True,
-                    )
             render_scin_bar_chart(last_res.get("predictions", []), title=f"Scan #{last_res['id']} Attribute Scores")
 
-        c_nav1, c_nav2, c_nav3 = st.columns(3)
+        # Full-width summary card below the balanced scanner + Attribute Scores row
+        with st.container(border=True):
+            st.markdown("#### Observable Attribute Summary")
+            st.write(format_analysis_summary(last_res))
+            for p in last_res.get("predictions", []):
+                key = p["concern_name"]
+                name = format_attribute_name(key)
+                if key == "textures_flat":
+                    status = "Even Surface" if p["is_detected"] else "Moderate"
+                else:
+                    status = "Needs Attention" if p["is_detected"] else "Balanced"
+                desc = ATTRIBUTE_LABELS.get(key, {}).get("explanation", "")
+                st.markdown(
+                    f"**{name}** — {int(round(float(p['probability']) * 100))}% ({status})  \n"
+                    f"<span style='font-size:0.84rem;color:#65534B;'>{desc}</span>",
+                    unsafe_allow_html=True,
+                )
+
+        c_nav1, c_nav2, c_nav3 = st.columns(3, gap="small", vertical_alignment="center")
         with c_nav1:
             if st.button("Back to Dashboard", use_container_width=True):
                 ref = st.session_state.get("page_refs", {}).get("dashboard")

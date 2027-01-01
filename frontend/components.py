@@ -231,18 +231,18 @@ def inject_theme_css() -> None:
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-    --derma-ivory: #FAF7F2;
-    --derma-cream: #F8F5F0;
-    --derma-beige: #E8DCCB;
-    --derma-rose: #D49A93;
-    --derma-rose-soft: #F4E6E3;
-    --derma-terracotta: #B84C4C;
-    --derma-brown: #662517;
-    --derma-white: #FFFFFF;
+    --derma-ivory: #F3ECE5;
+    --derma-cream: #EEE3D9;
+    --derma-beige: #E5D7CA;
+    --derma-rose: #C99B91;
+    --derma-rose-soft: #F2E4E0;
+    --derma-terracotta: #A95E55;
+    --derma-brown: #40302B;
+    --derma-white: #FBF8F3;
     --derma-gold: #D6B75C;
-    --derma-ink: #150604;
-    --derma-muted: #6C5850;
-    --derma-border: #E5D9C8;
+    --derma-ink: #40302B;
+    --derma-muted: #65534B;
+    --derma-border: #DCCBC0;
     --derma-sage: #5E8068;
     --derma-sage-soft: #E9F0EA;
 }
@@ -257,12 +257,10 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 
 .stApp {
     background-image:
-        radial-gradient(58% 46% at 10% 6%, rgba(247, 232, 229, 0.92) 0%, rgba(247, 232, 229, 0) 68%),
-        radial-gradient(54% 44% at 92% 10%, rgba(241, 217, 214, 0.78) 0%, rgba(241, 217, 214, 0) 66%),
-        radial-gradient(48% 40% at 52% 24%, rgba(232, 201, 195, 0.34) 0%, rgba(232, 201, 195, 0) 70%),
-        radial-gradient(60% 52% at 88% 88%, rgba(247, 232, 229, 0.68) 0%, rgba(247, 232, 229, 0) 68%),
-        radial-gradient(52% 46% at 8% 84%, rgba(241, 217, 214, 0.52) 0%, rgba(241, 217, 214, 0) 65%),
-        linear-gradient(155deg, #FBF5F0 0%, #F7E8E5 48%, #FBF5F0 78%, #F1D9D6 100%) !important;
+        radial-gradient(58% 46% at 10% 6%, rgba(201, 155, 145, 0.22) 0%, rgba(201, 155, 145, 0) 68%),
+        radial-gradient(54% 44% at 92% 10%, rgba(201, 155, 145, 0.16) 0%, rgba(201, 155, 145, 0) 66%),
+        radial-gradient(60% 52% at 88% 88%, rgba(229, 215, 202, 0.34) 0%, rgba(229, 215, 202, 0) 68%),
+        linear-gradient(155deg, #F3ECE5 0%, #EFE5DC 48%, #F3ECE5 78%, #ECE0D5 100%) !important;
 }
 
 /* Subtle fixed ambient background decorations (strictly behind content, never intercepts input) */
@@ -286,7 +284,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     left: -4%;
     width: 108%;
     pointer-events: none;
-    opacity: 0.62;
+    opacity: 0.24;
 }
 .derma-ambient-wave-top {
     top: -14px;
@@ -305,14 +303,14 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     right: -70px;
     width: 340px;
     height: 340px;
-    background: radial-gradient(circle, rgba(232, 201, 195, 0.34) 0%, rgba(232, 201, 195, 0) 72%);
+    background: radial-gradient(circle, rgba(201, 155, 145, 0.16) 0%, rgba(201, 155, 145, 0) 72%);
 }
 .derma-ambient-orb-blush {
     bottom: 14%;
     left: -65px;
     width: 320px;
     height: 320px;
-    background: radial-gradient(circle, rgba(241, 217, 214, 0.42) 0%, rgba(241, 217, 214, 0) 72%);
+    background: radial-gradient(circle, rgba(201, 155, 145, 0.18) 0%, rgba(201, 155, 145, 0) 72%);
 }
 .derma-ambient-sunlight {
     position: absolute;
@@ -320,7 +318,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     left: 22%;
     width: 58vw;
     height: 420px;
-    background: radial-gradient(ellipse at center, rgba(255, 250, 246, 0.62) 0%, rgba(251, 245, 240, 0) 70%);
+    background: radial-gradient(ellipse at center, rgba(251, 248, 243, 0.34) 0%, rgba(243, 236, 229, 0) 70%);
     pointer-events: none;
 }
 .derma-ambient-leaf {
@@ -351,19 +349,19 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 .derma-ambient-petal-1 {
     top: 19%;
     right: 6%;
-    opacity: 0.36;
+    opacity: 0.18;
     animation: dermaBotanicalDriftA 13s ease-in-out infinite;
 }
 .derma-ambient-petal-2 {
     top: 62%;
     left: 3.5%;
-    opacity: 0.28;
+    opacity: 0.14;
     animation: dermaBotanicalDriftB 15s ease-in-out infinite;
 }
 .derma-ambient-petal-3 {
     bottom: 16%;
     right: 9%;
-    opacity: 0.25;
+    opacity: 0.13;
     animation: dermaBotanicalDriftC 17s ease-in-out infinite;
 }
 .derma-ambient-drop {
@@ -374,13 +372,13 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 .derma-ambient-drop-1 {
     top: 34%;
     right: 2.8%;
-    opacity: 0.5;
+    opacity: 0.24;
     animation: dermaBotanicalDriftB 14.5s ease-in-out infinite;
 }
 .derma-ambient-drop-2 {
     bottom: 30%;
     left: 2.2%;
-    opacity: 0.42;
+    opacity: 0.2;
     animation: dermaBotanicalDriftA 16.5s ease-in-out infinite;
 }
 .derma-ambient-leaf-1 {
@@ -464,10 +462,10 @@ header[data-testid="stHeader"] svg {
 }
 
 .block-container {
-    padding-top: 2.95rem !important;
-    padding-bottom: 2.25rem !important;
-    padding-left: 1.75rem !important;
-    padding-right: 1.75rem !important;
+    padding-top: 2.25rem !important;
+    padding-bottom: 1.5rem !important;
+    padding-left: 1.65rem !important;
+    padding-right: 1.65rem !important;
     max-width: 100% !important;
     width: 100% !important;
     box-sizing: border-box !important;
@@ -475,7 +473,7 @@ header[data-testid="stHeader"] svg {
 
 @media (max-width: 900px) {
     .block-container {
-        padding-top: 2.75rem !important;
+        padding-top: 2.2rem !important;
         padding-left: 0.9rem !important;
         padding-right: 0.9rem !important;
     }
@@ -483,24 +481,24 @@ header[data-testid="stHeader"] svg {
 
 .stApp h2 {
     font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif !important;
-    font-size: 1.78rem !important;
+    font-size: 1.72rem !important;
     font-weight: 400 !important;
     letter-spacing: -0.02em !important;
     line-height: 1.15 !important;
-    color: var(--derma-ink) !important;
+    color: var(--derma-brown) !important;
 }
 
 .stApp h3 {
     font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif !important;
-    font-size: 1.32rem !important;
+    font-size: 1.28rem !important;
     font-weight: 500 !important;
     letter-spacing: -0.015em !important;
-    line-height: 1.24 !important;
-    color: var(--derma-ink) !important;
+    line-height: 1.22 !important;
+    color: var(--derma-brown) !important;
 }
 
 [data-testid="stVerticalBlock"] {
-    gap: 0.78rem !important;
+    gap: 0.62rem !important;
 }
 
 section[data-testid="stSidebar"] {
@@ -652,8 +650,8 @@ section[data-testid="stSidebar"] h4 {
     background-color: var(--derma-white) !important;
     border: 1px solid var(--derma-border) !important;
     border-radius: 18px !important;
-    box-shadow: 0 4px 18px rgba(102, 37, 23, 0.04) !important;
-    padding: 1rem 1.15rem !important;
+    box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065) !important;
+    padding: 0.9rem 1.05rem !important;
     box-sizing: border-box !important;
     max-width: 100% !important;
     overflow: hidden !important;
@@ -663,8 +661,8 @@ section[data-testid="stSidebar"] h4 {
     background-color: var(--derma-white) !important;
     border: 1px solid var(--derma-border) !important;
     border-radius: 18px !important;
-    padding: 1.05rem 1.15rem !important;
-    box-shadow: 0 4px 18px rgba(102, 37, 23, 0.04) !important;
+    padding: 0.95rem 1.1rem !important;
+    box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065) !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stForm"] {
@@ -683,7 +681,7 @@ section[data-testid="stSidebar"] [data-testid="stForm"] {
 [data-baseweb="textarea"] textarea {
     background-color: var(--derma-white) !important;
     color: var(--derma-ink) !important;
-    border-color: #DCD0BF !important;
+    border-color: var(--derma-border) !important;
     -webkit-text-fill-color: var(--derma-ink) !important;
 }
 
@@ -692,7 +690,7 @@ section[data-testid="stSidebar"] [data-testid="stForm"] {
 [data-baseweb="textarea"],
 [data-baseweb="select"] > div {
     background-color: var(--derma-white) !important;
-    border: 1px solid #DCD0BF !important;
+    border: 1px solid var(--derma-border) !important;
     border-radius: 10px !important;
     color: var(--derma-ink) !important;
 }
@@ -720,21 +718,21 @@ button[data-testid="stBaseButton-primary"],
 div[data-testid="stFormSubmitButton"] button[kind="primary"],
 div[data-testid="stFormSubmitButton"] button {
     background-color: var(--derma-terracotta) !important;
-    color: var(--derma-white) !important;
+    color: #FFFFFF !important;
     border: 1px solid var(--derma-terracotta) !important;
     border-radius: 999px !important;
     font-weight: 600 !important;
     font-size: 0.86rem !important;
     letter-spacing: 0.02em !important;
     padding: 0.48rem 1.15rem !important;
-    box-shadow: 0 3px 12px rgba(184, 76, 76, 0.2) !important;
+    box-shadow: 0 3px 12px rgba(169, 94, 85, 0.24) !important;
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.24s ease !important;
 }
 
 button[kind="primary"] *,
 button[data-testid="stBaseButton-primary"] *,
 div[data-testid="stFormSubmitButton"] button * {
-    color: var(--derma-white) !important;
+    color: #FFFFFF !important;
 }
 
 button[kind="primary"]:hover,
@@ -743,7 +741,7 @@ div[data-testid="stFormSubmitButton"] button:hover {
     background-color: var(--derma-brown) !important;
     border-color: var(--derma-brown) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 8px 22px rgba(102, 37, 23, 0.24) !important;
+    box-shadow: 0 8px 22px rgba(73, 51, 46, 0.22) !important;
 }
 
 button[kind="secondary"],
@@ -751,7 +749,7 @@ button[data-testid="stBaseButton-secondary"],
 .stButton > button:not([kind="primary"]) {
     background-color: var(--derma-white) !important;
     color: var(--derma-ink) !important;
-    border: 1px solid var(--derma-beige) !important;
+    border: 1px solid var(--derma-border) !important;
     border-radius: 999px !important;
     font-weight: 600 !important;
     font-size: 0.85rem !important;
@@ -769,7 +767,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
     background-color: var(--derma-beige) !important;
     border-color: var(--derma-brown) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 16px rgba(102, 37, 23, 0.08) !important;
+    box-shadow: 0 6px 16px rgba(73, 51, 46, 0.09) !important;
 }
 
 [data-testid="stRadio"] label,
@@ -839,9 +837,9 @@ button[data-testid="stBaseButton-secondary"]:hover {
 
 [data-testid="stChatInput"] {
     background-color: var(--derma-white) !important;
-    border: 1px solid #DCD0BF !important;
+    border: 1px solid var(--derma-border) !important;
     border-radius: 999px !important;
-    box-shadow: 0 6px 20px rgba(21, 6, 4, 0.06) !important;
+    box-shadow: 0 6px 20px rgba(56, 42, 38, 0.07) !important;
 }
 
 @keyframes derma-shimmer {
@@ -850,7 +848,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
 }
 
 .sk-box {
-    background: linear-gradient(90deg, #EFE9DF 25%, #F9F6F1 50%, #EFE9DF 75%);
+    background: linear-gradient(90deg, #E5D7CA 25%, #F3ECE5 50%, #E5D7CA 75%);
     background-size: 200% 100%;
     animation: derma-shimmer 1.45s ease-in-out infinite;
     border-radius: 10px;
@@ -897,12 +895,12 @@ button[data-testid="stBaseButton-secondary"]:hover {
 .nue-hero-h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.55rem; font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; color: #FFFFFF !important; margin: 0 0 0.9rem 0; }
 .nue-hero-h1 em { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; color: #F7E8B5 !important; font-size: 2.85rem; }
 .nue-hero-desc { font-size: 0.95rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92) !important; margin: 0 0 1.45rem 0; max-width: 470px; }
-.nue-hero-pill-bar { background-color: #FFFFFF; color: var(--derma-ink); border-radius: 999px; padding: 0.76rem 1.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+.nue-hero-pill-bar { background-color: var(--derma-white); color: var(--derma-ink); border-radius: 999px; padding: 0.76rem 1.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
 .nue-hero-right { position: relative; border-radius: 24px; overflow: hidden; min-height: 385px; background-color: var(--derma-beige); }
 .nue-hero-img { width: 100%; height: 100%; min-height: 385px; max-height: 430px; object-fit: cover; object-position: center 22%; display: block; }
 .nue-hero-tags { position: absolute; bottom: 1rem; left: 1rem; display: flex; gap: 0.4rem; flex-wrap: wrap; z-index: 2; }
 .nue-glass-tag { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.55); color: #FFFFFF !important; border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.75rem; font-weight: 600; }
-.nue-glass-tag-active { background: #FFFFFF; color: var(--derma-ink) !important; border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.75rem; font-weight: 700; }
+.nue-glass-tag-active { background: var(--derma-white); color: var(--derma-ink) !important; border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.75rem; font-weight: 700; }
 .nue-floating-card { position: absolute; bottom: 1rem; right: 1rem; width: 205px; max-width: 46%; background: rgba(110, 86, 68, 0.62); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 16px; padding: 0.7rem; color: #FFFFFF; z-index: 3; box-shadow: 0 10px 26px rgba(21, 6, 4, 0.22); }
 .nue-floating-card-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.8rem; font-weight: 700; color: #FFFFFF !important; margin-bottom: 0.2rem; }
 .nue-floating-card-sub { font-size: 0.68rem; line-height: 1.3; color: rgba(255, 255, 255, 0.88) !important; margin-bottom: 0.5rem; }
@@ -926,29 +924,30 @@ button[data-testid="stBaseButton-secondary"]:hover {
 .nue-pillar-copy { font-size: 0.78rem; line-height: 1.4; color: var(--derma-muted); }
 .nue-collage-right { position: relative; border-radius: 22px; overflow: hidden; min-height: 280px; background-color: var(--derma-beige); }
 .nue-collage-bg { width: 100%; height: 100%; min-height: 280px; max-height: 310px; object-fit: cover; display: block; }
-.nue-collage-inset { position: absolute; top: 0.9rem; right: 0.9rem; width: 120px; height: 120px; border-radius: 14px; object-fit: cover; border: 3px solid #FFFFFF; box-shadow: 0 10px 24px rgba(21, 6, 4, 0.22); }
+.nue-collage-inset { position: absolute; top: 0.9rem; right: 0.9rem; width: 120px; height: 120px; border-radius: 14px; object-fit: cover; border: 3px solid var(--derma-white); box-shadow: 0 10px 24px rgba(56, 42, 38, 0.22); }
 .nue-collage-bottom-pills { position: absolute; bottom: 0.9rem; left: 0.9rem; right: 0.9rem; display: flex; gap: 0.45rem; flex-wrap: wrap; }
-.nue-white-pill { background: rgba(255, 255, 255, 0.94); color: var(--derma-ink) !important; border-radius: 999px; padding: 0.32rem 0.8rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 4px 12px rgba(21, 6, 4, 0.12); }
+.nue-white-pill { background: rgba(248, 243, 237, 0.94); color: var(--derma-ink) !important; border-radius: 999px; padding: 0.32rem 0.8rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 4px 12px rgba(56, 42, 38, 0.12); }
 
-.nue-page-banner { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.15rem; align-items: center; background-color: var(--derma-white); border: 1px solid var(--derma-border); border-radius: 22px; overflow: hidden; margin-bottom: 0.35rem; box-shadow: 0 6px 22px rgba(102, 37, 23, 0.04); width: 100%; box-sizing: border-box; }
-@media (max-width: 800px) { .nue-page-banner { grid-template-columns: 1fr; } }
-.nue-page-banner-copy { padding: 1.25rem 1.65rem; min-width: 0; }
-.nue-page-banner-img { width: 100%; height: 158px; object-fit: cover; object-position: center 24%; display: block; }
+.nue-page-banner { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.15rem; align-items: center; min-height: clamp(300px, 22vw, 330px); background-color: var(--derma-white); border: 1px solid var(--derma-border); border-radius: 22px; overflow: hidden; margin-bottom: 0.35rem; box-shadow: 0 6px 22px rgba(73, 51, 46, 0.06); width: 100%; box-sizing: border-box; }
+.nue-page-banner-copy { padding: 1.5rem 1.85rem; min-width: 0; }
+.nue-page-banner-img { width: 100%; height: clamp(300px, 22vw, 330px); object-fit: cover; object-position: center 24%; display: block; }
+@media (max-width: 800px) { .nue-page-banner { grid-template-columns: 1fr; min-height: 260px; } .nue-page-banner-img { height: 220px; } }
+@media (max-width: 480px) { .nue-page-banner { min-height: 230px; } .nue-page-banner-img { height: 196px; } }
 
-.ft-report-card { background: var(--derma-white); border: 1px solid var(--derma-border); border-radius: 20px; padding: 1.3rem 1.45rem; box-shadow: 0 4px 18px rgba(102, 37, 23, 0.04); width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden; margin-bottom: 0.35rem; }
-.ft-rings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 0.65rem; text-align: center; margin-top: 0.75rem; width: 100%; box-sizing: border-box; }
-.ft-ring-item { background: var(--derma-cream); border: 1px solid var(--derma-border); border-radius: 16px; padding: 0.8rem 0.55rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 138px; box-sizing: border-box; min-width: 0; }
-.ft-ring-outer { width: 72px; height: 72px; border-radius: 999px; display: flex; align-items: center; justify-content: center; margin: 0 auto; flex-shrink: 0; }
-.ft-ring-inner { width: 56px; height: 56px; border-radius: 999px; background: var(--derma-cream); display: flex; align-items: center; justify-content: center; font-size: 0.92rem; font-weight: 700; color: var(--derma-ink); }
-.ft-ring-label { font-size: 0.75rem; font-weight: 600; color: var(--derma-ink); line-height: 1.25; margin-top: 0.45rem; word-break: break-word; }
-.ft-ring-status { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.25rem; }
+.ft-report-card { background: var(--derma-white); border: 1px solid var(--derma-border); border-radius: 18px; padding: 1.05rem 1.2rem; box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065); width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden; margin-bottom: 0; }
+.ft-rings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 0.65rem; text-align: center; margin-top: 0.65rem; width: 100%; box-sizing: border-box; }
+.ft-ring-item { background: var(--derma-cream); border: 1px solid var(--derma-border); border-radius: 14px; padding: 0.7rem 0.5rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.28rem; min-height: 0; box-sizing: border-box; min-width: 0; }
+.ft-ring-outer { width: 68px; height: 68px; border-radius: 999px; display: flex; align-items: center; justify-content: center; margin: 0 auto; flex-shrink: 0; }
+.ft-ring-inner { width: 52px; height: 52px; border-radius: 999px; background: var(--derma-cream); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; color: var(--derma-ink); }
+.ft-ring-label { font-size: 0.75rem; font-weight: 600; color: var(--derma-ink); line-height: 1.25; margin-top: 0.2rem; word-break: break-word; }
+.ft-ring-status { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.05rem; }
 
-.ft-slider-row { padding: 0.58rem 0; border-bottom: 1px solid #F1EAE0; }
-.ft-slider-row:last-child { border-bottom: none; padding-bottom: 0.1rem; }
-.ft-slider-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; margin-bottom: 0.35rem; }
-.ft-slider-track { position: relative; height: 7px; border-radius: 999px; background: #EFE7DC; width: 100%; }
+.ft-slider-row { padding: 0.5rem 0; border-bottom: 1px solid var(--derma-beige); }
+.ft-slider-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ft-slider-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; margin-bottom: 0.3rem; }
+.ft-slider-track { position: relative; height: 7px; border-radius: 999px; background: #E2D4C8; width: 100%; }
 .ft-slider-fill { height: 100%; border-radius: 999px; }
-.ft-slider-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 11px; height: 11px; border-radius: 999px; background: var(--derma-ink); border: 2px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.ft-slider-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 11px; height: 11px; border-radius: 999px; background: var(--derma-ink); border: 2px solid var(--derma-white); box-shadow: 0 1px 4px rgba(56, 42, 38, 0.22); }
 
 .ft-rec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.6rem; width: 100%; box-sizing: border-box; }
 @media (max-width: 900px) { .ft-rec-grid { grid-template-columns: 1fr; } }
@@ -959,22 +958,22 @@ button[data-testid="stBaseButton-secondary"]:hover {
 .ft-face-frame { position: relative; border-radius: 18px; overflow: hidden; background: var(--derma-cream); border: 1px solid var(--derma-border); width: 100%; box-sizing: border-box; }
 .ft-face-img { width: 100%; height: 320px; object-fit: cover; object-position: center 20%; display: block; }
 .ft-face-scale { padding: 0.8rem 0.95rem; background: var(--derma-white); border-top: 1px solid var(--derma-border); }
-.ft-scale-bar { height: 7px; border-radius: 999px; background: linear-gradient(90deg, #6E8B74 0%, #D6B75C 50%, #B84C4C 100%); margin: 0.35rem 0; }
+.ft-scale-bar { height: 7px; border-radius: 999px; background: linear-gradient(90deg, #6E8B74 0%, #D6B75C 50%, #A95E55 100%); margin: 0.35rem 0; }
 
-.nue-routine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.75rem; margin-top: 0.55rem; width: 100%; box-sizing: border-box; }
-.nue-routine-col { background: var(--derma-cream); border: 1px solid var(--derma-border); border-radius: 14px; padding: 0.8rem 0.9rem; box-sizing: border-box; min-width: 0; }
-.nue-routine-col-title { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--derma-brown); margin-bottom: 0.45rem; }
-.nue-routine-step { font-size: 0.81rem; line-height: 1.4; color: var(--derma-ink); margin-bottom: 0.42rem; word-break: break-word; }
+.nue-routine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.7rem; margin-top: 0.5rem; width: 100%; box-sizing: border-box; }
+.nue-routine-col { background: var(--derma-cream); border: 1px solid var(--derma-border); border-radius: 14px; padding: 0.72rem 0.85rem; box-sizing: border-box; min-width: 0; }
+.nue-routine-col-title { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--derma-brown); margin-bottom: 0.38rem; }
+.nue-routine-step { font-size: 0.81rem; line-height: 1.38; color: var(--derma-ink); margin-bottom: 0.36rem; word-break: break-word; }
 .nue-routine-step:last-child { margin-bottom: 0; }
 
-.nue-product-card { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(102, 37, 23, 0.04); margin-bottom: 0.35rem; width: 100%; box-sizing: border-box; }
-.nue-product-media { position: relative; background-color: var(--derma-cream); height: 195px; overflow: hidden; border-bottom: 1px solid var(--derma-border); }
+.nue-product-card { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(64, 48, 43, 0.065); margin-bottom: 0; width: 100%; box-sizing: border-box; }
+.nue-product-media { position: relative; background-color: var(--derma-cream); height: 185px; overflow: hidden; border-bottom: 1px solid var(--derma-border); }
 .nue-product-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .nue-product-media.packshot { background-color: #FFFFFF; padding: 0.65rem; box-sizing: border-box; }
 .nue-product-media.packshot img { object-fit: contain; }
-.nue-product-float-cat { position: absolute; top: 0.7rem; left: 0.7rem; background: rgba(250, 247, 242, 0.96); color: var(--derma-brown); border: 1px solid var(--derma-border); border-radius: 999px; padding: 0.22rem 0.65rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.nue-product-float-cat { position: absolute; top: 0.7rem; left: 0.7rem; background: rgba(251, 248, 243, 0.96); color: var(--derma-brown); border: 1px solid var(--derma-border); border-radius: 999px; padding: 0.22rem 0.65rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .nue-product-float-price { position: absolute; top: 0.7rem; right: 0.7rem; background: var(--derma-gold); color: var(--derma-ink); border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.78rem; font-weight: 700; }
-.nue-product-body { padding: 0.95rem 1.1rem 1.05rem 1.1rem; }
+.nue-product-body { padding: 0.85rem 1rem 0.95rem 1rem; }
 .nue-product-title { font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.012em; color: var(--derma-ink); line-height: 1.22; margin: 0 0 0.25rem 0; word-break: break-word; }
 .nue-product-meta { font-size: 0.78rem; color: var(--derma-terracotta); font-weight: 600; margin-bottom: 0.45rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .nue-product-rating { color: #6E5410; background: #FBF6E6; border: 1px solid #EBD794; border-radius: 999px; padding: 0.08rem 0.48rem; font-size: 0.72rem; font-weight: 700; }
@@ -986,16 +985,16 @@ button[data-testid="stBaseButton-secondary"]:hover {
 
 .derma-page-header { padding-bottom: 0.65rem; margin-bottom: 0.45rem; border-bottom: 1px solid var(--derma-border); }
 .derma-eyebrow { display: inline-block; color: var(--derma-terracotta); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.22rem; }
-.derma-page-title { margin: 0 0 0.22rem 0; font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 2.35rem; font-weight: 400; color: #1C1612; letter-spacing: -0.025em; line-height: 1.08; }
-.derma-page-sub { margin: 0; font-size: 0.94rem; color: #564840; line-height: 1.54; }
-.derma-disclaimer { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-left: 3px solid var(--derma-gold); border-radius: 12px; padding: 0.55rem 0.95rem; color: var(--derma-muted); font-size: 0.84rem; line-height: 1.45; width: 100%; box-sizing: border-box; }
+.derma-page-title { margin: 0 0 0.22rem 0; font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 2.35rem; font-weight: 400; color: var(--derma-brown); letter-spacing: -0.025em; line-height: 1.08; }
+.derma-page-sub { margin: 0; font-size: 0.94rem; color: var(--derma-muted); line-height: 1.54; }
+.derma-disclaimer { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-left: 3px solid var(--derma-gold); border-radius: 12px; padding: 0.5rem 0.9rem; color: var(--derma-muted); font-size: 0.83rem; line-height: 1.42; width: 100%; box-sizing: border-box; }
 .derma-disclaimer strong { color: var(--derma-ink); }
-.derma-notice-card { background-color: var(--derma-white); border: 1px solid var(--derma-beige); border-left: 3px solid var(--derma-terracotta); border-radius: 16px; padding: 1rem 1.2rem; color: var(--derma-ink); font-size: 0.94rem; line-height: 1.5; width: 100%; box-sizing: border-box; }
+.derma-notice-card { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-left: 3px solid var(--derma-terracotta); border-radius: 16px; padding: 0.95rem 1.15rem; color: var(--derma-ink); font-size: 0.93rem; line-height: 1.5; width: 100%; box-sizing: border-box; }
 
-.derma-metric { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-top: 3px solid var(--derma-terracotta); border-radius: 18px; padding: 1.05rem 1.2rem; box-shadow: 0 4px 16px rgba(102, 37, 23, 0.04); min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: 100%; min-width: 0; }
+.derma-metric { background-color: var(--derma-white); border: 1px solid var(--derma-border); border-top: 3px solid var(--derma-terracotta); border-radius: 16px; padding: 0.85rem 1.05rem; box-shadow: 0 6px 18px rgba(64, 48, 43, 0.065); min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: 100%; min-width: 0; }
 .derma-metric-label { font-size: 0.72rem; font-weight: 600; color: var(--derma-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.derma-metric-value { font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 1.78rem; font-weight: 400; letter-spacing: -0.02em; color: #1C1612; margin: 0.22rem 0; line-height: 1.14; word-break: break-word; }
-.derma-metric-helper { font-size: 0.82rem; color: var(--derma-muted); }
+.derma-metric-value { font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-size: 1.68rem; font-weight: 400; letter-spacing: -0.02em; color: var(--derma-brown); margin: 0.16rem 0; line-height: 1.14; word-break: break-word; }
+.derma-metric-helper { font-size: 0.8rem; color: var(--derma-muted); }
 
 /* Global top-right application header bar */
 .derma-top-header-kicker { font-size: 0.82rem; font-weight: 600; color: var(--derma-muted); letter-spacing: 0.03em; line-height: 1.2; }
@@ -1019,8 +1018,8 @@ button[data-testid="stBaseButton-secondary"]:hover {
     border-radius: 999px !important;
     padding: 0 !important;
     background: linear-gradient(135deg, var(--derma-terracotta) 0%, var(--derma-brown) 100%) !important;
-    border: 2px solid #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(102, 37, 23, 0.22) !important;
+    border: 2px solid var(--derma-white) !important;
+    box-shadow: 0 4px 14px rgba(73, 51, 46, 0.22) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1041,10 +1040,10 @@ button[data-testid="stBaseButton-secondary"]:hover {
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) {
     max-width: 1060px !important;
     margin: 0.35rem auto 1rem auto !important;
-    background-color: #FFFFFF !important;
+    background-color: var(--derma-white) !important;
     border: 1px solid var(--derma-border) !important;
     border-radius: 26px !important;
-    box-shadow: 0 22px 54px rgba(102, 37, 23, 0.09) !important;
+    box-shadow: 0 22px 54px rgba(73, 51, 46, 0.1) !important;
     padding: 1.65rem 1.75rem !important;
 }
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) [data-testid="stForm"] {
@@ -1055,31 +1054,31 @@ button[data-testid="stBaseButton-secondary"]:hover {
 }
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) [data-baseweb="input"],
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) [data-baseweb="base-input"] {
-    background-color: #F6F4F0 !important;
-    border: 1px solid #E5DDD2 !important;
+    background-color: var(--derma-ivory) !important;
+    border: 1px solid var(--derma-border) !important;
     border-radius: 12px !important;
 }
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) .stTextInput input {
-    background-color: #F6F4F0 !important;
+    background-color: var(--derma-ivory) !important;
     padding-top: 0.56rem !important;
     padding-bottom: 0.56rem !important;
 }
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) div[data-testid="stFormSubmitButton"] button {
-    background-color: #150604 !important;
-    border-color: #150604 !important;
+    background-color: var(--derma-terracotta) !important;
+    border-color: var(--derma-terracotta) !important;
     color: #FFFFFF !important;
     border-radius: 12px !important;
     padding: 0.62rem 1.2rem !important;
     font-size: 0.92rem !important;
     font-weight: 600 !important;
-    box-shadow: 0 8px 20px rgba(21, 6, 4, 0.16) !important;
+    box-shadow: 0 8px 20px rgba(73, 51, 46, 0.18) !important;
 }
 [data-testid="stVerticalBlockBorderWrapper"]:has(.derma-auth-anchor) div[data-testid="stFormSubmitButton"] button:hover {
     background-color: var(--derma-brown) !important;
     border-color: var(--derma-brown) !important;
 }
 .derma-auth-head { text-align: center; padding: 0.15rem 0 0.7rem 0; }
-.derma-auth-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.72rem; font-weight: 700; color: var(--derma-ink); letter-spacing: -0.02em; margin: 0.55rem 0 0.25rem 0; line-height: 1.18; }
+.derma-auth-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.72rem; font-weight: 700; color: var(--derma-brown); letter-spacing: -0.02em; margin: 0.55rem 0 0.25rem 0; line-height: 1.18; }
 .derma-auth-sub { font-size: 0.88rem; color: var(--derma-muted); line-height: 1.45; margin: 0; }
 .derma-auth-hero-card { position: relative; border-radius: 20px; overflow: hidden; min-height: 510px; background-color: var(--derma-beige); box-shadow: inset 0 0 0 1px rgba(21, 6, 4, 0.06); }
 .derma-auth-hero-img { width: 100%; height: 510px; object-fit: cover; object-position: center 22%; display: block; }
@@ -1099,7 +1098,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
 .derma-user-avatar { width: 32px; height: 32px; border-radius: 999px; background-color: var(--derma-terracotta); color: #FFFFFF; font-size: 0.76rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
 .derma-pill-tag { display: inline-block; background-color: var(--derma-cream); color: var(--derma-brown); border: 1px solid var(--derma-beige); padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 0.12rem 0.28rem 0.12rem 0; }
-.derma-pill-accent { display: inline-block; background-color: #FAEEEE; color: var(--derma-terracotta); border: 1px solid #E8C5C5; padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 0.12rem 0.28rem 0.12rem 0; }
+.derma-pill-accent { display: inline-block; background-color: var(--derma-rose-soft); color: #8F4840; border: 1px solid var(--derma-rose); padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 0.12rem 0.28rem 0.12rem 0; }
 .derma-pill-gold { display: inline-block; background-color: #FBF6E6; color: #6E5410; border: 1px solid var(--derma-gold); padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 0.12rem 0.28rem 0.12rem 0; }
 .derma-pill-sage { display: inline-block; background-color: #EEF4EF; color: #3D5C47; border: 1px solid #C8DBC9; padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 0.12rem 0.28rem 0.12rem 0; }
 
@@ -1174,7 +1173,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     position: sticky !important;
     top: 0 !important;
     z-index: 999 !important;
-    background: rgba(250, 247, 242, 0.92) !important;
+    background: rgba(245, 238, 231, 0.92) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     border-bottom: 1px solid var(--derma-border) !important;
@@ -1183,7 +1182,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     width: calc(100% + 3.7rem) !important;
     max-width: none !important;
     align-items: center !important;
-    box-shadow: 0 4px 20px rgba(21, 6, 4, 0.04) !important;
+    box-shadow: 0 4px 20px rgba(73, 51, 46, 0.05) !important;
     animation: dermaNavDropIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 [data-testid="stHorizontalBlock"]:has(.derma-public-nav-anchor) [data-testid="stElementContainer"] {
@@ -1221,11 +1220,11 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
 
 /* Public Hero Section */
 .lux-hero-shell {
-    background: linear-gradient(135deg, #FAF7F2 0%, #F2E9DC 56%, #F4E6E3 100%);
+    background: linear-gradient(135deg, #FBF8F3 0%, #EEE3D9 56%, #F2E4E0 100%);
     border: 1px solid var(--derma-border);
     border-radius: 28px;
     padding: 2.35rem 2.5rem;
-    box-shadow: 0 18px 48px rgba(102, 37, 23, 0.06);
+    box-shadow: 0 18px 48px rgba(73, 51, 46, 0.07);
     animation: dermaPageFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .lux-hero-eyebrow {
@@ -1301,7 +1300,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(248, 243, 237, 0.88);
     border: 1px solid var(--derma-border);
     border-radius: 999px;
     padding: 0.34rem 0.82rem;
@@ -1342,13 +1341,13 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     top: 1.25rem;
     right: 1.25rem;
     width: 186px;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(248, 243, 237, 0.9);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(217, 197, 186, 0.88);
     border-radius: 18px;
     padding: 0.65rem;
-    box-shadow: 0 14px 32px rgba(21, 6, 4, 0.14);
+    box-shadow: 0 14px 32px rgba(56, 42, 38, 0.14);
     animation: dermaCardPopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both, dermaFloatSerum 5.5s ease-in-out 1.08s infinite;
     z-index: 3;
 }
@@ -1357,16 +1356,16 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     bottom: 1.25rem;
     left: 1.25rem;
     width: 214px;
-    background: rgba(250, 247, 242, 0.9);
+    background: rgba(245, 238, 231, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(232, 220, 203, 0.95);
+    border: 1px solid rgba(217, 197, 186, 0.92);
     border-radius: 18px;
     padding: 0.7rem;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    box-shadow: 0 14px 32px rgba(21, 6, 4, 0.16);
+    box-shadow: 0 14px 32px rgba(56, 42, 38, 0.16);
     animation: dermaCardPopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both, dermaFloatMoisturizer 6.2s ease-in-out 1.18s infinite;
     z-index: 3;
 }
@@ -1553,7 +1552,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 8px 28px rgba(102, 37, 23, 0.04);
+    box-shadow: 0 8px 28px rgba(73, 51, 46, 0.06);
 }
 .lux-pillar-list {
     display: grid;
@@ -1591,7 +1590,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     align-items: stretch;
 }
 .lux-ai-steps-card {
-    background: linear-gradient(155deg, #FFFFFF 0%, #FAF5EE 100%);
+    background: linear-gradient(155deg, #FBF8F3 0%, #EEE3D9 100%);
     border: 1px solid var(--derma-border);
     border-radius: 24px;
     padding: 2rem 2.1rem;
@@ -1605,7 +1604,7 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     align-items: flex-start;
     padding: 0.82rem 0.95rem;
     border-radius: 16px;
-    background: rgba(250, 247, 242, 0.85);
+    background: rgba(245, 238, 231, 0.88);
     border: 1px solid var(--derma-border);
     margin-bottom: 0.72rem;
     transition: transform 0.25s ease, border-color 0.25s ease;
@@ -1663,10 +1662,10 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     bottom: 1.1rem;
     left: 1.1rem;
     right: 1.1rem;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(248, 243, 237, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(229, 217, 200, 0.9);
+    border: 1px solid rgba(217, 197, 186, 0.92);
     border-radius: 18px;
     padding: 0.9rem 1.05rem;
     display: flex;
@@ -1693,14 +1692,14 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
     border: 1px solid var(--derma-border);
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(102, 37, 23, 0.04);
+    box-shadow: 0 6px 20px rgba(73, 51, 46, 0.06);
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
     display: flex;
     flex-direction: column;
 }
 .lux-prod-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 18px 36px rgba(102, 37, 23, 0.1);
+    box-shadow: 0 18px 36px rgba(73, 51, 46, 0.12);
 }
 .lux-prod-media {
     position: relative;
@@ -1729,12 +1728,12 @@ hr { margin: 0.7rem 0 !important; border-color: var(--derma-border) !important; 
 
 /* Bottom Editorial CTA */
 .lux-cta-banner {
-    background: linear-gradient(125deg, #662517 0%, #8C3B35 55%, #B84C4C 100%);
+    background: linear-gradient(125deg, #40302B 0%, #75453E 55%, #A95E55 100%);
     border-radius: 26px;
     padding: 2.3rem 2.5rem;
     color: #FFFFFF;
     text-align: center;
-    box-shadow: 0 18px 42px rgba(102, 37, 23, 0.18);
+    box-shadow: 0 18px 42px rgba(64, 48, 43, 0.18);
 }
 .lux-cta-banner h2 {
     font-family: 'Cormorant Garamond', Georgia, serif !important;
@@ -2172,12 +2171,12 @@ def render_ambient_page_decor() -> None:
         '<div class="derma-ambient-orb derma-ambient-orb-blush"></div>'
         # Soft flowing blush & cream wave ribbons
         '<svg class="derma-ambient-wave derma-ambient-wave-top" viewBox="0 0 1440 190" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
-        '<path d="M0 94C250 32 490 148 780 86C1060 28 1240 112 1440 58V0H0V94Z" fill="rgba(241,217,214,0.48)"/>'
-        '<path d="M0 124C290 62 540 156 850 96C1120 44 1290 120 1440 82" stroke="rgba(232,201,195,0.68)" stroke-width="1.35" fill="none"/>'
+        '<path d="M0 94C250 32 490 148 780 86C1060 28 1240 112 1440 58V0H0V94Z" fill="rgba(229,215,202,0.34)"/>'
+        '<path d="M0 124C290 62 540 156 850 96C1120 44 1290 120 1440 82" stroke="rgba(201,155,145,0.36)" stroke-width="1.2" fill="none"/>'
         '</svg>'
         '<svg class="derma-ambient-wave derma-ambient-wave-bottom" viewBox="0 0 1440 190" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'
-        '<path d="M0 108C270 50 530 152 840 94C1130 40 1290 118 1440 72V190H0V108Z" fill="rgba(247,232,229,0.58)"/>'
-        '<path d="M0 84C310 138 590 40 890 98C1150 146 1310 74 1440 98" stroke="rgba(232,201,195,0.52)" stroke-width="1.2" fill="none"/>'
+        '<path d="M0 108C270 50 530 152 840 94C1130 40 1290 118 1440 72V190H0V108Z" fill="rgba(229,215,202,0.36)"/>'
+        '<path d="M0 84C310 138 590 40 890 98C1150 146 1310 74 1440 98" stroke="rgba(201,155,145,0.3)" stroke-width="1.1" fill="none"/>'
         '</svg>'
         # Soft blurred botanical shadows
         '<svg class="derma-ambient-shadow derma-ambient-shadow-1" width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -2267,7 +2266,7 @@ def render_routine_preview_card(am_steps: list[dict[str, Any]], pm_steps: list[d
     """Render an overflow-safe two-column Morning & Evening routine preview card."""
     def _steps_html(steps: list[dict[str, Any]], empty_msg: str) -> str:
         if not steps:
-            return f'<div style="font-size:0.8rem;color:#6C5850;">{html.escape(empty_msg)}</div>'
+            return f'<div style="font-size:0.8rem;color:#65534B;">{html.escape(empty_msg)}</div>'
         rows = []
         for s in steps[:4]:
             rows.append(
@@ -2281,7 +2280,7 @@ def render_routine_preview_card(am_steps: list[dict[str, Any]], pm_steps: list[d
     st.html(
         f'<div class="ft-report-card">'
         f'<div class="derma-eyebrow">Daily Ritual</div>'
-        f'<h3 style="margin:0 0 0.25rem 0;font-size:1.25rem;color:#150604;">AM &amp; PM Routine Preview</h3>'
+        f'<h3 style="margin:0 0 0.25rem 0;font-size:1.25rem;color:#40302B;">AM &amp; PM Routine Preview</h3>'
         f'<div class="nue-routine-grid">'
         f'<div class="nue-routine-col"><div class="nue-routine-col-title">Morning (AM)</div>{_steps_html(am_steps, "No AM steps yet.")}</div>'
         f'<div class="nue-routine-col"><div class="nue-routine-col-title">Evening (PM)</div>{_steps_html(pm_steps, "No PM steps yet.")}</div>'
@@ -2400,9 +2399,9 @@ def render_circular_score_rings(predictions: list[dict[str, Any]], title: str = 
             status_txt = "Even Surface" if is_elevated else "Moderate"
             status_color = "#3D5C47"
         elif is_elevated:
-            stroke_color = "#B84C4C"
+            stroke_color = "#A95E55"
             status_txt = "Needs Care"
-            status_color = "#B84C4C"
+            status_color = "#8F4840"
         else:
             stroke_color = "#D6B75C"
             status_txt = "Balanced"
@@ -2411,7 +2410,7 @@ def render_circular_score_rings(predictions: list[dict[str, Any]], title: str = 
         label = html.escape(format_attribute_name(key))
         ring_el = (
             f'<div class="ft-ring-outer" role="img" aria-label="{label}: {pct}%" '
-            f'style="background:conic-gradient({stroke_color} {deg}deg, #E8DCCB {deg}deg 360deg);">'
+            f'style="background:conic-gradient({stroke_color} {deg}deg, #E2D4C8 {deg}deg 360deg);">'
             f'<div class="ft-ring-inner">{pct}%</div>'
             f'</div>'
         )
@@ -2427,7 +2426,7 @@ def render_circular_score_rings(predictions: list[dict[str, Any]], title: str = 
     st.html(
         f'<div class="ft-report-card">'
         f'<div class="derma-eyebrow">{html.escape(title)}</div>'
-        f'<div style="font-size:0.86rem;color:#6C5850;">Observable skin attribute scores at a glance</div>'
+        f'<div style="font-size:0.84rem;color:#65534B;">Observable skin attribute scores at a glance</div>'
         f'<div class="ft-rings-grid">{"".join(rings_html)}</div>'
         f'</div>'
     )
@@ -2455,7 +2454,7 @@ def render_attribute_sliders_card(
             badge_cls = "derma-pill-sage"
             badge_txt = "Even Surface" if is_elevated else "Moderate"
         elif is_elevated:
-            fill_color = "#B84C4C"
+            fill_color = "#A95E55"
             badge_cls = "derma-pill-accent"
             badge_txt = "Needs Attention"
         else:
@@ -2466,22 +2465,22 @@ def render_attribute_sliders_card(
         rows_html.append(
             f'<div class="ft-slider-row">'
             f'<div class="ft-slider-head">'
-            f'<div><strong style="color:#150604;">{label}</strong>'
+            f'<div><strong style="color:#40302B;">{label}</strong>'
             f'<span class="{badge_cls}" style="margin-left:0.4rem;">{badge_txt}</span></div>'
-            f'<strong style="color:#150604;">{pct}%</strong>'
+            f'<strong style="color:#40302B;">{pct}%</strong>'
             f'</div>'
             f'<div class="ft-slider-track">'
             f'<div class="ft-slider-fill" style="width:{pct}%;background-color:{fill_color};"></div>'
             f'<div class="ft-slider-dot" style="left:{dot_pct}%;"></div>'
             f'</div>'
-            f'<div style="font-size:0.78rem;color:#6C5850;margin-top:0.32rem;">{expl}</div>'
+            f'<div style="font-size:0.78rem;color:#65534B;margin-top:0.28rem;">{expl}</div>'
             f'</div>'
         )
 
     st.html(
         f'<div class="ft-report-card">'
         f'<div class="derma-eyebrow">{html.escape(title)}</div>'
-        f'<div style="font-size:0.86rem;color:#6C5850;margin-bottom:0.35rem;">Observable surface characteristics translated into everyday skincare terms</div>'
+        f'<div style="font-size:0.84rem;color:#65534B;margin-bottom:0.25rem;">Observable surface characteristics translated into everyday skincare terms</div>'
         f'{"".join(rows_html)}'
         f'</div>'
     )
@@ -2707,14 +2706,14 @@ html, body {{
     padding: 0;
     background: transparent;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #150604;
+    color: #40302B;
 }}
 .scanner-shell {{
-    background: #FFFFFF;
-    border: 1px solid #D7E8EE;
-    border-radius: 20px;
-    padding: 14px;
-    box-shadow: 0 8px 24px rgba(34, 92, 112, 0.08);
+    background: #FBF8F3;
+    border: 1px solid #DCCBC0;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065);
 }}
 .scanner-topbar {{
     display: flex;
@@ -2744,9 +2743,9 @@ html, body {{
     background: #3B9DB5;
 }}
 .replay-btn {{
-    background: #F8F5F0;
-    color: #150604;
-    border: 1px solid #E2D6C5;
+    background: #EEE3D9;
+    color: #40302B;
+    border: 1px solid #DCCBC0;
     border-radius: 999px;
     padding: 4px 11px;
     font-size: 11px;
@@ -2761,8 +2760,8 @@ html, body {{
 .viewport {{
     position: relative;
     width: 100%;
-    height: 375px;
-    border-radius: 16px;
+    height: 340px;
+    border-radius: 14px;
     overflow: hidden;
     background: radial-gradient(circle at 50% 35%, #F2FAFC 0%, #D9EFF5 68%, #C6E5EE 100%);
     border: 1px solid #C5E2EC;
@@ -2910,7 +2909,7 @@ html, body {{
     gap: 8px;
     margin: 10px 0 8px 0;
     font-size: 11px;
-    color: #6C5850;
+    color: #65534B;
 }}
 .legend-items {{
     display: flex;
@@ -2938,13 +2937,13 @@ html, body {{
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: #F8F5F0;
-    border: 1px solid #E5D9C8;
+    background: #EEE3D9;
+    border: 1px solid #DCCBC0;
     border-radius: 999px;
     padding: 4px 9px;
     font-size: 11px;
     font-weight: 600;
-    color: #150604;
+    color: #40302B;
     cursor: pointer;
     transition: all 0.15s ease;
 }}
@@ -2963,10 +2962,10 @@ html, body {{
     border-radius: 999px;
 }}
 .inspector-card {{
-    background: #F8F5F0;
-    border: 1px solid #E5D9C8;
+    background: #EEE3D9;
+    border: 1px solid #DCCBC0;
     border-radius: 14px;
-    padding: 11px 13px;
+    padding: 10px 12px;
 }}
 .insp-head {{
     display: flex;
@@ -2985,7 +2984,7 @@ html, body {{
 .insp-score {{
     font-size: 18px;
     font-weight: 800;
-    color: #150604;
+    color: #40302B;
 }}
 .insp-title-row {{
     display: flex;
@@ -2997,7 +2996,7 @@ html, body {{
 .insp-title {{
     font-size: 14px;
     font-weight: 700;
-    color: #150604;
+    color: #40302B;
 }}
 .insp-badge {{
     border-radius: 999px;
@@ -3007,15 +3006,15 @@ html, body {{
 }}
 .insp-desc {{
     font-size: 12px;
-    color: #5C4B44;
+    color: #65534B;
     line-height: 1.42;
 }}
 .insp-summary {{
     font-size: 11.5px;
-    color: #6C5850;
+    color: #65534B;
     margin-top: 8px;
     padding-top: 7px;
-    border-top: 1px solid #E6DDD0;
+    border-top: 1px solid #DCCBC0;
     line-height: 1.38;
 }}
 @keyframes scanSweep {{
@@ -3175,7 +3174,7 @@ html, body {{
 </body>
 </html>"""
 
-    components.html(scanner_doc, height=625, scrolling=False)
+    components.html(scanner_doc, height=585, scrolling=False)
 
 
 def render_ai_care_recommendations(predictions: list[dict[str, Any]]) -> None:
@@ -3208,7 +3207,7 @@ def render_ai_care_recommendations(predictions: list[dict[str, Any]]) -> None:
     st.html(
         f'<div class="ft-report-card">'
         f'<div class="derma-eyebrow">AI Recommendations</div>'
-        f'<div style="font-size:0.86rem;color:#6C5850;">Focused cosmetic actions tailored to your current scan</div>'
+        f'<div style="font-size:0.84rem;color:#65534B;">Focused cosmetic actions tailored to your current scan</div>'
         f'<div class="ft-rec-grid">{tiles_html}</div>'
         f'</div>'
     )
@@ -3406,7 +3405,7 @@ def render_product_showcase_card(
 
     meta_parts = [f"<span>{safe_brand}</span>"]
     if product_size:
-        meta_parts.append(f'<span style="color:#6C5850;">· {html.escape(product_size)}</span>')
+        meta_parts.append(f'<span style="color:#65534B;">· {html.escape(product_size)}</span>')
     if rating is not None and float(rating) > 0:
         meta_parts.append(f'<span class="nue-product-rating">&#9733; {float(rating):.1f}</span>')
 
@@ -3634,10 +3633,10 @@ def render_progress_chart(timeline_items: list[dict[str, Any]]) -> None:
         st.info("No attribute scores found in progress history.")
         return
 
-    palette = ["#B84C4C", "#662517", "#5E8068", "#D6B75C", "#8C6D46"]
+    palette = ["#A95E55", "#40302B", "#5E8068", "#D6B75C", "#8C6D46"]
     fig, ax = plt.subplots(figsize=(7.6, 3.5), dpi=120)
-    fig.patch.set_facecolor("#FFFFFF")
-    ax.set_facecolor("#FFFFFF")
+    fig.patch.set_facecolor("#FBF8F3")
+    ax.set_facecolor("#FBF8F3")
 
     for idx, col in enumerate(attr_cols):
         ax.plot(
@@ -3651,19 +3650,19 @@ def render_progress_chart(timeline_items: list[dict[str, Any]]) -> None:
         )
 
     ax.set_ylim(0.0, 1.05)
-    ax.set_ylabel("Attribute Score", fontsize=9, color="#6C5850")
-    ax.set_title("Historical Skin Attribute Trends", fontsize=10.5, fontweight="bold", color="#150604", pad=10)
-    ax.tick_params(axis="x", rotation=20, labelsize=8, colors="#150604")
-    ax.tick_params(axis="y", labelsize=8.5, colors="#150604")
-    ax.grid(True, linestyle="--", alpha=0.35, color="#E8DCCB")
+    ax.set_ylabel("Attribute Score", fontsize=9, color="#65534B")
+    ax.set_title("Historical Skin Attribute Trends", fontsize=10.5, fontweight="bold", color="#40302B", pad=10)
+    ax.tick_params(axis="x", rotation=20, labelsize=8, colors="#40302B")
+    ax.tick_params(axis="y", labelsize=8.5, colors="#40302B")
+    ax.grid(True, linestyle="--", alpha=0.45, color="#DCCBC0")
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
     for spine in ("bottom", "left"):
-        ax.spines[spine].set_color("#E5D9C8")
+        ax.spines[spine].set_color("#DCCBC0")
 
-    leg = ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8, facecolor="#FFFFFF", edgecolor="#E5D9C8")
+    leg = ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8, facecolor="#FBF8F3", edgecolor="#DCCBC0")
     for txt in leg.get_texts():
-        txt.set_color("#150604")
+        txt.set_color("#40302B")
 
     fig.tight_layout()
     with st.container(border=True):

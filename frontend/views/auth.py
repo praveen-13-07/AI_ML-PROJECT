@@ -55,15 +55,15 @@ def _brand_emblem_html() -> str:
     """Return centered minimalist DermaAI droplet mark for the auth card header."""
     return (
         '<div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;">'
-        '<div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#B84C4C 0%,#662517 100%);'
-        'display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,76,76,0.22);">'
+        '<div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#A95E55 0%,#40302B 100%);'
+        'display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(64,48,43,0.18);">'
         '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
         '<path d="M12 3C12 3 17.5 9.4 17.5 13.8C17.5 16.9 15.0 19.5 12 19.5C9.0 19.5 6.5 16.9 6.5 13.8C6.5 9.4 12 3 12 3Z" '
         'stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
         '<circle cx="12" cy="14" r="1.6" fill="#D6B75C"/>'
         '</svg>'
         '</div>'
-        '<div style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6C5850;">'
+        '<div style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#65534B;">'
         'dermaAI · Skin Intelligence'
         '</div>'
         '</div>'

@@ -43,13 +43,13 @@ def _inject_progress_tracker_css() -> None:
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 1.68rem;
     font-weight: 700;
-    color: #150604;
+    color: var(--derma-brown);
     line-height: 1.15;
     margin: 0 0 0.18rem 0;
 }
 .pt-section-sub {
     font-size: 0.88rem;
-    color: #6C5850;
+    color: #6A5A53;
     margin: 0;
     line-height: 1.45;
 }
@@ -70,11 +70,11 @@ def _inject_progress_tracker_css() -> None:
     .pt-overview-grid { grid-template-columns: 1fr; }
 }
 .pt-kpi-card {
-    background: #FFFFFF;
-    border: 1px solid #E5D9C8;
+    background: var(--derma-white);
+    border: 1px solid var(--derma-border);
     border-radius: 18px;
     padding: 1.05rem 1.15rem;
-    box-shadow: 0 4px 18px rgba(102, 37, 23, 0.04);
+    box-shadow: 0 4px 18px rgba(73, 51, 46, 0.06);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -93,7 +93,7 @@ def _inject_progress_tracker_css() -> None:
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6C5850;
+    color: #65534B;
 }
 .pt-kpi-icon {
     width: 32px;
@@ -108,24 +108,24 @@ def _inject_progress_tracker_css() -> None:
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 1.85rem;
     font-weight: 700;
-    color: #150604;
+    color: var(--derma-brown);
     line-height: 1.1;
 }
 .pt-kpi-desc {
     font-size: 0.81rem;
-    color: #6C5850;
+    color: #6A5A53;
     line-height: 1.38;
 }
 
 /* 2. Skin Insights card */
 .pt-insights-card {
-    background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F2 100%);
-    border: 1px solid #E5D9C8;
+    background: linear-gradient(135deg, #FBF8F3 0%, #EEE3D9 100%);
+    border: 1px solid var(--derma-border);
     border-left: 4px solid #5E8068;
     border-radius: 18px;
-    padding: 1.15rem 1.3rem;
-    box-shadow: 0 4px 18px rgba(102, 37, 23, 0.04);
-    margin: 0.35rem 0 0.85rem 0;
+    padding: 1.05rem 1.2rem;
+    box-shadow: 0 6px 20px rgba(64, 48, 43, 0.065);
+    margin: 0.25rem 0 0.7rem 0;
 }
 .pt-insights-head {
     display: flex;
@@ -137,7 +137,7 @@ def _inject_progress_tracker_css() -> None:
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 1.4rem;
     font-weight: 700;
-    color: #150604;
+    color: var(--derma-brown);
     margin: 0;
 }
 .pt-insight-list {
@@ -151,7 +151,7 @@ def _inject_progress_tracker_css() -> None:
     gap: 0.6rem;
     font-size: 0.9rem;
     line-height: 1.48;
-    color: #150604;
+    color: var(--derma-ink);
 }
 .pt-insight-dot {
     width: 8px;
@@ -174,11 +174,11 @@ def _inject_progress_tracker_css() -> None:
     .pt-attr-grid { grid-template-columns: 1fr; }
 }
 .pt-attr-card {
-    background: #FFFFFF;
-    border: 1px solid #E5D9C8;
+    background: var(--derma-white);
+    border: 1px solid var(--derma-border);
     border-radius: 18px;
     padding: 1.1rem 1.2rem;
-    box-shadow: 0 4px 18px rgba(102, 37, 23, 0.04);
+    box-shadow: 0 4px 18px rgba(73, 51, 46, 0.06);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -194,12 +194,12 @@ def _inject_progress_tracker_css() -> None:
 .pt-attr-name {
     font-size: 0.98rem;
     font-weight: 700;
-    color: #150604;
+    color: #40302B;
     line-height: 1.25;
 }
 .pt-attr-expl {
     font-size: 0.79rem;
-    color: #6C5850;
+    color: #65534B;
     line-height: 1.38;
     margin-top: 0.16rem;
 }
@@ -220,21 +220,21 @@ def _inject_progress_tracker_css() -> None:
     border: 1px solid #C8DBC9;
 }
 .pt-status-stable {
-    background: #F8F5F0;
-    color: #6C5850;
-    border: 1px solid #E5D9C8;
+    background: var(--derma-cream);
+    color: #6A5A53;
+    border: 1px solid var(--derma-border);
 }
 .pt-status-attention {
-    background: #FAEEEE;
-    color: #B84C4C;
-    border: 1px solid #E8C5C5;
+    background: var(--derma-rose-soft);
+    color: #8F4840;
+    border: 1px solid var(--derma-rose);
 }
 .pt-bars-stack {
     display: flex;
     flex-direction: column;
     gap: 0.52rem;
-    background: #FAF7F2;
-    border: 1px solid #EFE7DC;
+    background: var(--derma-ivory);
+    border: 1px solid var(--derma-beige);
     border-radius: 13px;
     padding: 0.75rem 0.85rem;
 }
@@ -246,16 +246,16 @@ def _inject_progress_tracker_css() -> None:
     margin-bottom: 0.24rem;
 }
 .pt-bar-lbl {
-    color: #6C5850;
+    color: #65534B;
     font-weight: 600;
 }
 .pt-bar-lbl-strong {
-    color: #150604;
+    color: #40302B;
     font-weight: 700;
 }
 .pt-bar-val {
     font-weight: 700;
-    color: #150604;
+    color: #40302B;
 }
 .pt-bar-track {
     width: 100%;
@@ -293,13 +293,13 @@ def _inject_progress_tracker_css() -> None:
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 1.32rem;
     font-weight: 700;
-    color: #150604;
+    color: #40302B;
     line-height: 1.1;
 }
 .pt-timeline-date {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #6C5850;
+    color: #65534B;
 }
 .pt-timeline-changes {
     display: flex;
@@ -434,7 +434,7 @@ def _render_progress_overview(filtered: list[dict[str, Any]], evaluations: list[
     if total_attrs == 0:
         overall_label = "Recorded"
         overall_desc = "Scans saved in your timeline."
-        overall_bg, overall_fg = "#F8F5F0", "#6C5850"
+        overall_bg, overall_fg = "#EEE3D9", "#65534B"
     elif imp_count > att_count and imp_count > 0:
         overall_label = "Improving"
         overall_desc = f"{imp_count} of {total_attrs} skin areas trending better."
@@ -442,15 +442,15 @@ def _render_progress_overview(filtered: list[dict[str, Any]], evaluations: list[
     elif att_count > imp_count:
         overall_label = "Needs Focus"
         overall_desc = f"{att_count} of {total_attrs} areas need extra care."
-        overall_bg, overall_fg = "#FAEEEE", "#B84C4C"
+        overall_bg, overall_fg = "#F2E4E0", "#8F4840"
     elif imp_count == 0 and att_count == 0:
         overall_label = "Stable"
         overall_desc = f"All {len(stable)} tracked areas held steady."
-        overall_bg, overall_fg = "#F8F5F0", "#6C5850"
+        overall_bg, overall_fg = "#EEE3D9", "#65534B"
     else:
         overall_label = "Balanced Mix"
         overall_desc = f"{imp_count} improving, {att_count} needing attention."
-        overall_bg, overall_fg = "#F8F5F0", "#662517"
+        overall_bg, overall_fg = "#EEE3D9", "#40302B"
 
     earliest_date = _format_short_date(filtered[0].get("recorded_at", ""))
     latest_date = _format_short_date(filtered[-1].get("recorded_at", ""))
@@ -469,7 +469,7 @@ def _render_progress_overview(filtered: list[dict[str, Any]], evaluations: list[
         if att_count > 2:
             att_names += f" +{att_count - 2} more"
         att_desc = att_names
-        att_bg, att_fg = "#FAEEEE", "#B84C4C"
+        att_bg, att_fg = "#F2E4E0", "#8F4840"
     else:
         att_desc = "All tracked areas look steady or better."
         att_bg, att_fg = "#E9F0EA", "#3D5C47"
@@ -479,7 +479,7 @@ def _render_progress_overview(filtered: list[dict[str, Any]], evaluations: list[
             "label": "Total Skin Scans",
             "value": str(total_scans),
             "desc": scans_desc,
-            "icon": _svg_icon("scans", "#662517"),
+            "icon": _svg_icon("scans", "#40302B"),
             "icon_bg": "#F4E6E3",
         },
         {
@@ -583,7 +583,7 @@ def _generate_dynamic_insights(
         ev = attention[0]
         insights.append(
             (
-                "#B84C4C",
+                "#A95E55",
                 f"{ev['label']} needs more attention, shifting from {ev['prev_pct']}% to {ev['latest_pct']}%.",
             )
         )
@@ -591,7 +591,7 @@ def _generate_dynamic_insights(
         names = ", ".join(ev["label"].lower() for ev in attention[:-1]) + f" and {attention[-1]['label'].lower()}"
         insights.append(
             (
-                "#B84C4C",
+                "#A95E55",
                 f"Areas needing more attention: {names} rose compared with your earlier scan.",
             )
         )
@@ -610,7 +610,7 @@ def _generate_dynamic_insights(
 
     insights.append(
         (
-            "#6C5850",
+            "#65534B",
             f"Based on {len(filtered)} recorded scans{span_note}, keep following your skincare routine to track future changes.",
         )
     )
@@ -670,9 +670,9 @@ def _render_before_after_cards(earliest: dict[str, Any], latest: dict[str, Any],
             f'<img src="{e_img}" alt="Before scan" style="width:100%;height:210px;object-fit:cover;object-position:center 20%;display:block;" />'
             f'<span style="position:absolute;top:0.75rem;left:0.75rem;background:rgba(21,6,4,0.75);color:#FFFFFF;padding:0.22rem 0.7rem;border-radius:999px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;">EARLIER</span>'
             f'</div>'
-            f'<div style="padding:0.8rem 1rem;background:#FFFFFF;">'
-            f'<div style="font-weight:700;color:#150604;">Scan #{e_id} · {html.escape(_format_short_date(earliest.get("recorded_at", "")))}</div>'
-            f'<div style="font-size:0.8rem;color:#6C5850;">{e_note} · {earliest["detected_count"]} focus areas</div>'
+            f'<div style="padding:0.8rem 1rem;background:var(--derma-white);">'
+            f'<div style="font-weight:700;color:var(--derma-brown);">Scan #{e_id} · {html.escape(_format_short_date(earliest.get("recorded_at", "")))}</div>'
+            f'<div style="font-size:0.8rem;color:#6A5A53;">{e_note} · {earliest["detected_count"]} focus areas</div>'
             f'</div></div>'
         )
     with c_after:
@@ -682,9 +682,9 @@ def _render_before_after_cards(earliest: dict[str, Any], latest: dict[str, Any],
             f'<img src="{l_img}" alt="After scan" style="width:100%;height:210px;object-fit:cover;object-position:center 20%;display:block;" />'
             f'<span style="position:absolute;top:0.75rem;left:0.75rem;background:#5E8068;color:#FFFFFF;padding:0.22rem 0.7rem;border-radius:999px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;">LATEST</span>'
             f'</div>'
-            f'<div style="padding:0.8rem 1rem;background:#FFFFFF;">'
-            f'<div style="font-weight:700;color:#150604;">Scan #{l_id} · {html.escape(_format_short_date(latest.get("recorded_at", "")))}</div>'
-            f'<div style="font-size:0.8rem;color:#6C5850;">{l_note} · {latest["detected_count"]} focus areas</div>'
+            f'<div style="padding:0.8rem 1rem;background:var(--derma-white);">'
+            f'<div style="font-weight:700;color:var(--derma-brown);">Scan #{l_id} · {html.escape(_format_short_date(latest.get("recorded_at", "")))}</div>'
+            f'<div style="font-size:0.8rem;color:#6A5A53;">{l_note} · {latest["detected_count"]} focus areas</div>'
             f'</div></div>'
         )
 
@@ -712,7 +712,7 @@ def _render_attribute_progress_cards(
             badge_icon = "&#10003;"
         elif status == "Needs Attention":
             badge_cls = "pt-status-attention"
-            latest_bar_color = "#B84C4C"
+            latest_bar_color = "#A95E55"
             badge_icon = "!"
         else:
             badge_cls = "pt-status-stable"
@@ -738,7 +738,7 @@ def _render_attribute_progress_cards(
             f'<div>'
             f'<div class="pt-bar-meta">'
             f'<span class="pt-bar-lbl">{prev_label} (#{e_id})</span>'
-            f'<span class="pt-bar-val" style="color:#6C5850;">{ev["prev_pct"]}%</span>'
+            f'<span class="pt-bar-val" style="color:#65534B;">{ev["prev_pct"]}%</span>'
             f'</div>'
             f'<div class="pt-bar-track">'
             f'<div class="pt-bar-fill" style="width:{ev["prev_pct"]}%;background:#C9B9A6;"></div>'
@@ -846,7 +846,7 @@ def _render_scan_history_timeline(
                     f'</div>'
                     f'<span class="pt-timeline-date">{html.escape(date_str)}</span>'
                     f'</div>'
-                    f'<div style="font-size:0.83rem;color:#6C5850;margin-bottom:0.35rem;">'
+                    f'<div style="font-size:0.83rem;color:#65534B;margin-bottom:0.35rem;">'
                     f'{detected_count} focus area{"s" if detected_count != 1 else ""} · {storage_txt} · {html.escape(focus_note)}'
                     f'</div>'
                     f'<div class="pt-timeline-changes">{"".join(changes_pills)}</div>'

@@ -21,7 +21,7 @@ DEFAULT_FALLING_TEXT_CONFIG: dict[str, Any] = {
     "mouseConstraintStiffness": 0.2,
     "cursorPush": 0.5,
     "restoreDelay": 1.5,
-    "accentColor": "#C05252",
+    "accentColor": "#A95E55",
     "backgroundColor": "transparent",
     "wireframes": False,
 }
@@ -113,13 +113,13 @@ _FALLING_BANNER_CSS = """
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(292px, 21vw, 320px);
+  min-height: clamp(300px, 22vw, 330px);
   background: radial-gradient(75% 120% at 14% 18%, color-mix(in srgb, var(--ft-bg, #E6DCCE) 88%, #FFFFFF) 0%, var(--ft-bg, #E6DCCE) 62%, color-mix(in srgb, var(--ft-bg, #E6DCCE) 96%, #000000) 100%);
-  border: 1px solid var(--ft-border, #D8CBB8);
+  border: 1px solid var(--ft-border, #DCCBC0);
   border-radius: 22px;
   overflow: hidden;
-  margin-bottom: 0.45rem;
-  box-shadow: 0 10px 30px rgba(84, 58, 42, 0.055);
+  margin-bottom: 0;
+  box-shadow: 0 8px 24px rgba(64, 48, 43, 0.065);
   width: 100%;
   box-sizing: border-box;
 }
@@ -158,10 +158,10 @@ _FALLING_BANNER_CSS = """
 .nue-page-banner-copy {
   position: relative;
   z-index: 2;
-  padding: 2.5rem 2.75rem;
+  padding: 1.5rem 2.15rem;
   min-width: 0;
   width: min(64%, 720px);
-  min-height: clamp(292px, 21vw, 320px);
+  min-height: clamp(300px, 22vw, 330px);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -183,11 +183,11 @@ _FALLING_BANNER_CSS = """
 }
 
 .derma-page-title {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.45rem 0;
   font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.15rem, 3.25vw, 2.85rem);
+  font-size: clamp(2rem, 3vw, 2.55rem);
   font-weight: 400;
-  color: #1C1612;
+  color: #40302B;
   letter-spacing: -0.025em;
   line-height: 1.07;
 }
@@ -198,13 +198,13 @@ _FALLING_BANNER_CSS = """
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.93rem;
   font-weight: 400;
-  color: #564840;
-  line-height: 1.56;
+  color: #65534B;
+  line-height: 1.52;
 }
 
 @media (max-width: 800px) {
   .nue-page-banner {
-    min-height: 228px;
+    min-height: 260px;
   }
   .nue-page-banner-img {
     width: 100%;
@@ -223,7 +223,7 @@ _FALLING_BANNER_CSS = """
   .nue-page-banner-copy {
     width: 100%;
     max-width: 100%;
-    min-height: 228px;
+    min-height: 260px;
     padding: 1.75rem 1.45rem;
   }
   .derma-page-title {
@@ -233,11 +233,11 @@ _FALLING_BANNER_CSS = """
 
 @media (max-width: 480px) {
   .nue-page-banner {
-    min-height: 192px;
+    min-height: 230px;
     border-radius: 18px;
   }
   .nue-page-banner-copy {
-    min-height: 192px;
+    min-height: 230px;
     padding: 1.35rem 1.1rem;
   }
   .derma-page-title {
@@ -252,14 +252,25 @@ _FALLING_BANNER_CSS = """
     max-width: 100%;
     overflow-wrap: break-word;
   }
+  .falling-text--banner .falling-text__piece {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nue-page-banner-copy {
+    touch-action: manipulation;
+    cursor: pointer;
+  }
 }
 
 @media (max-width: 374px) {
   .nue-page-banner {
-    min-height: 176px;
+    min-height: 210px;
   }
   .nue-page-banner-copy {
-    min-height: 176px;
+    min-height: 210px;
     padding: 1.15rem 0.9rem;
   }
   .derma-page-title {
@@ -635,7 +646,7 @@ export default function(component) {
       blockEntries.forEach(({ bt }) => {
         if (bt) {
           bt.style.minHeight = `${bt.offsetHeight}px`;
-          bt.style.minWidth = `${bt.offsetWidth}px`;
+          bt.style.minWidth = `${Math.min(bt.offsetWidth, stage.clientWidth)}px`;
         }
       });
 
@@ -741,13 +752,65 @@ export default function(component) {
       wake();
     };
 
-    const onEnter = () => {
+    const onEnter = event => {
+      if (event.pointerType !== 'mouse') return;
       ctrl.inside = true;
       if (ctrl.settings.trigger === 'hover') fall();
     };
 
-    const onLeave = () => {
+    const onLeave = event => {
+      if (event.pointerType !== 'mouse') return;
       ctrl.inside = false;
+    };
+
+    const onDown = event => {
+      const point = local(event);
+      ctrl.pointer.x = point.x;
+      ctrl.pointer.y = point.y;
+      ctrl.pointer.vx = 0;
+      ctrl.pointer.vy = 0;
+      ctrl.pointer.time = performance.now();
+      ctrl.inside = true;
+      if (ctrl.phase === 'idle') fall();
+      else if (ctrl.phase === 'falling' && event.pointerType !== 'mouse') {
+        // Gentle tap impulse so mobile users can also scatter settled words
+        let touched = false;
+        const push = clamp(ctrl.settings.cursorPush, 0, 2);
+        for (const piece of ctrl.pieces) {
+          if (!piece.released) continue;
+          const { body } = piece;
+          const dx = body.position.x - point.x;
+          const dy = body.position.y - point.y;
+          const reach = Math.max(piece.w, piece.h) / 2 + 48;
+          const distance = Math.hypot(dx, dy);
+          if (distance > reach) continue;
+          const falloff = 1 - (distance / reach) ** 2;
+          const kick = Math.min(12, Math.max(3, 8 * push * falloff));
+          const nx = distance > 0.01 ? dx / distance : (Math.random() - 0.5);
+          Matter.Sleeping.set(body, false);
+          Matter.Body.setVelocity(body, {
+            x: body.velocity.x + nx * kick * 0.65,
+            y: body.velocity.y - kick,
+          });
+          Matter.Body.setAngularVelocity(body, body.angularVelocity + (Math.random() - 0.5) * 0.08 * push);
+          touched = true;
+        }
+        if (touched) wake();
+      }
+    };
+
+    const onUpOrCancel = event => {
+      if (event.pointerType !== 'mouse') {
+        ctrl.inside = false;
+        ctrl.pointer.time = 0;
+        ctrl.pointer.vx = 0;
+        ctrl.pointer.vy = 0;
+        if (ctrl.phase === 'falling') wake();
+      }
+    };
+
+    const onClick = () => {
+      if (ctrl.phase === 'idle') fall();
     };
 
     const onMove = event => {
@@ -765,8 +828,10 @@ export default function(component) {
       ctrl.pointer.x = point.x;
       ctrl.pointer.y = point.y;
       ctrl.pointer.time = now;
-      ctrl.inside = true;
-      if (ctrl.phase === 'idle' && ctrl.settings.trigger === 'hover') fall();
+      if (event.pointerType === 'mouse') {
+        ctrl.inside = true;
+        if (ctrl.phase === 'idle' && ctrl.settings.trigger === 'hover') fall();
+      }
       if (ctrl.phase !== 'falling') return;
 
       const push = clamp(ctrl.settings.cursorPush, 0, 2);
@@ -804,17 +869,28 @@ export default function(component) {
           });
     observer?.observe(stage);
 
+    let lastStageW = stage.clientWidth;
     const resizeObserver = new ResizeObserver(() => {
+      const nextW = stage.clientWidth;
       if (ctrl.phase === 'falling') {
-        placeWalls();
-        wake();
+        if (Math.abs(nextW - lastStageW) > 36) {
+          reset();
+        } else {
+          placeWalls();
+          wake();
+        }
       }
+      lastStageW = nextW;
     });
     resizeObserver.observe(stage);
 
     stage.addEventListener('pointerenter', onEnter);
     stage.addEventListener('pointerleave', onLeave);
-    stage.addEventListener('pointermove', onMove);
+    stage.addEventListener('pointermove', onMove, { passive: true });
+    stage.addEventListener('pointerdown', onDown, { passive: true });
+    stage.addEventListener('pointerup', onUpOrCancel, { passive: true });
+    stage.addEventListener('pointercancel', onUpOrCancel, { passive: true });
+    stage.addEventListener('click', onClick);
 
     ctrl.reset = reset;
     ctrl.destroy = () => {
@@ -823,6 +899,10 @@ export default function(component) {
       stage.removeEventListener('pointerenter', onEnter);
       stage.removeEventListener('pointerleave', onLeave);
       stage.removeEventListener('pointermove', onMove);
+      stage.removeEventListener('pointerdown', onDown);
+      stage.removeEventListener('pointerup', onUpOrCancel);
+      stage.removeEventListener('pointercancel', onUpOrCancel);
+      stage.removeEventListener('click', onClick);
       reset();
     };
   } else {

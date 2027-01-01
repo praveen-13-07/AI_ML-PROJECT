@@ -210,25 +210,31 @@ _CIRCULAR_GALLERY_CSS = """
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.15rem;
-  padding: 0.28rem 0.85rem;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding: 0.62rem 1.45rem;
+  min-height: 42px;
+  max-width: min(100%, 38rem);
+  box-sizing: border-box;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: #6C5850;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(229, 217, 200, 0.75);
+  letter-spacing: 0.015em;
+  color: #49332E;
+  background: #F2E8E0;
+  border: 1px solid rgba(182, 92, 89, 0.28);
+  box-shadow: 0 4px 14px rgba(73, 51, 46, 0.06);
 }
 
 .derma-cg-hint-pill {
   font-weight: 600;
-  color: #662517;
+  color: #B65C59;
 }
 
 .derma-cg-hint-sep {
-  opacity: 0.5;
+  color: #B65C59;
+  opacity: 0.55;
 }
 
 .derma-cg-fallback {
